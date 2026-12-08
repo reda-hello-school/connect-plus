@@ -40,7 +40,7 @@
   <p class="kicker">Connect Plus · Primary 1</p>
   <h1>Unit 1 · This is me</h1>
   <p class="by">Miss Reda · drawn preview</p>
-  <a href="tests/" style="display:inline-block;margin-top:10px;color:#fff;text-decoration:none;font:700 13px/1 inherit;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);padding:10px 14px;border-radius:12px">Test yourself →</a>
+  <div style="display:flex;gap:8px;margin-top:10px"><a href="tests/" style="color:#fff;text-decoration:none;font:700 13px/1 inherit;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);padding:10px 14px;border-radius:12px">Test yourself →</a><a href="classic.html" style="color:#C9DCEA;text-decoration:none;font:600 12px/1 inherit;border:1.5px solid rgba(255,255,255,.2);padding:10px 12px;border-radius:12px">Full book</a></div>
 </header>
 <div class="tabs" role="tablist">
   <button class="tab on" id="tab-words" role="tab">Words</button>
@@ -49,119 +49,55 @@
 <main>
   <section id="view-words">
     <div class="grid">
-      <button class="card" data-key="book" aria-label="book">
-        <img src="assets/book.webp" alt="">
-        <span class="w">book</span>
-      </button>
-      <button class="card" data-key="bag" aria-label="bag">
-        <img src="assets/bag.webp" alt="">
-        <span class="w">bag</span>
-      </button>
-      <button class="card" data-key="pencil" aria-label="pencil">
-        <img src="assets/pencil.webp" alt="">
-        <span class="w">pencil</span>
-      </button>
-      <button class="card" data-key="chair" aria-label="chair">
-        <img src="assets/chair.webp" alt="">
-        <span class="w">chair</span>
-      </button>
-      <button class="card" data-key="table" aria-label="table">
-        <img src="assets/table.webp" alt="">
-        <span class="w">table</span>
-      </button>
-      <button class="card" data-key="desk" aria-label="desk">
-        <img src="assets/desk.webp" alt="">
-        <span class="w">desk</span>
-      </button>
-      <button class="card" data-key="board" aria-label="board">
-        <img src="assets/board.webp" alt="">
-        <span class="w">board</span>
-      </button>
-      <button class="card" data-key="tree" aria-label="tree">
-        <img src="assets/tree.webp" alt="">
-        <span class="w">tree</span>
-      </button>
-      <button class="card" data-key="tomato" aria-label="tomato">
-        <img src="assets/tomato.webp" alt="">
-        <span class="w">tomato</span>
-      </button>
-      <button class="card" data-key="tiger" aria-label="tiger">
-        <img src="assets/tiger.webp" alt="">
-        <span class="w">tiger</span>
-      </button>
-      <button class="card" data-key="teacher" aria-label="teacher">
-        <img src="assets/teacher.webp" alt="">
-        <span class="w">teacher</span>
-      </button>
-      <button class="card" data-key="friends" aria-label="friends">
-        <img src="assets/friends.webp" alt="">
-        <span class="w">friends</span>
-      </button>
+      <button class="card" data-key="hello" aria-label="hello"><img src="assets/hello.webp" alt=""><span class="w">hello</span></button>
+      <button class="card" data-key="goodbye" aria-label="goodbye"><img src="assets/goodbye.webp" alt=""><span class="w">goodbye</span></button>
+      <button class="card" data-key="shake" aria-label="shake"><img src="assets/shake.webp" alt=""><span class="w">shake</span></button>
+      <button class="card" data-key="friends" aria-label="friends"><img src="assets/friends.webp" alt=""><span class="w">friends</span></button>
+      <button class="card" data-key="play" aria-label="play"><img src="assets/play.webp" alt=""><span class="w">play</span></button>
+      <button class="card" data-key="teacher" aria-label="teacher"><img src="assets/teacher.webp" alt=""><span class="w">teacher</span></button>
+      <button class="card" data-key="board" aria-label="board"><img src="assets/board.webp" alt=""><span class="w">board</span></button>
+      <button class="card" data-key="desk" aria-label="desk"><img src="assets/desk.webp" alt=""><span class="w">desk</span></button>
+      <button class="card" data-key="chair" aria-label="chair"><img src="assets/chair.webp" alt=""><span class="w">chair</span></button>
+      <button class="card" data-key="book" aria-label="book"><img src="assets/book.webp" alt=""><span class="w">book</span></button>
+      <button class="card" data-key="pencil" aria-label="pencil"><img src="assets/pencil.webp" alt=""><span class="w">pencil</span></button>
+      <button class="card" data-key="bag" aria-label="bag"><img src="assets/bag.webp" alt=""><span class="w">bag</span></button>
+      <button class="card" data-key="table" aria-label="table"><img src="assets/table.webp" alt=""><span class="w">table</span></button>
+      <button class="card" data-key="tomato" aria-label="tomato"><img src="assets/tomato.webp" alt=""><span class="w">tomato</span></button>
+      <button class="card" data-key="tiger" aria-label="tiger"><img src="assets/tiger.webp" alt=""><span class="w">tiger</span></button>
+      <button class="card" data-key="tree" aria-label="tree"><img src="assets/tree.webp" alt=""><span class="w">tree</span></button>
+      <button class="card" data-key="standup" aria-label="standup"><img src="assets/standup.webp" alt=""><span class="w">standup</span></button>
+      <button class="card" data-key="sitdown" aria-label="sitdown"><img src="assets/sitdown.webp" alt=""><span class="w">sitdown</span></button>
+      <button class="card" data-key="openbook" aria-label="openbook"><img src="assets/openbook.webp" alt=""><span class="w">openbook</span></button>
+      <button class="card" data-key="ink" aria-label="ink"><img src="assets/ink.webp" alt=""><span class="w">ink</span></button>
+      <button class="card" data-key="insect" aria-label="insect"><img src="assets/insect.webp" alt=""><span class="w">insect</span></button>
+      <button class="card" data-key="ill" aria-label="ill"><img src="assets/ill.webp" alt=""><span class="w">ill</span></button>
     </div>
     <p class="hint">Tap a picture to hear the word.</p>
   </section>
   <section id="view-lang" class="hidden">
     <div class="rows">
-      <button class="row" data-key="book" aria-label="Open your book.">
-        <img src="assets/book.webp" alt="">
-        <span class="s">Open your book.</span>
-        <span class="spk" aria-hidden="true">🔊</span>
-      </button>
-      <button class="row" data-key="bag" aria-label="This is my bag.">
-        <img src="assets/bag.webp" alt="">
-        <span class="s">This is my bag.</span>
-        <span class="spk" aria-hidden="true">🔊</span>
-      </button>
-      <button class="row" data-key="pencil" aria-label="This is my pencil.">
-        <img src="assets/pencil.webp" alt="">
-        <span class="s">This is my pencil.</span>
-        <span class="spk" aria-hidden="true">🔊</span>
-      </button>
-      <button class="row" data-key="chair" aria-label="This is a chair.">
-        <img src="assets/chair.webp" alt="">
-        <span class="s">This is a chair.</span>
-        <span class="spk" aria-hidden="true">🔊</span>
-      </button>
-      <button class="row" data-key="table" aria-label="The book is on the table.">
-        <img src="assets/table.webp" alt="">
-        <span class="s">The book is on the table.</span>
-        <span class="spk" aria-hidden="true">🔊</span>
-      </button>
-      <button class="row" data-key="desk" aria-label="This is my desk.">
-        <img src="assets/desk.webp" alt="">
-        <span class="s">This is my desk.</span>
-        <span class="spk" aria-hidden="true">🔊</span>
-      </button>
-      <button class="row" data-key="board" aria-label="Look at the board.">
-        <img src="assets/board.webp" alt="">
-        <span class="s">Look at the board.</span>
-        <span class="spk" aria-hidden="true">🔊</span>
-      </button>
-      <button class="row" data-key="tree" aria-label="The tree is big.">
-        <img src="assets/tree.webp" alt="">
-        <span class="s">The tree is big.</span>
-        <span class="spk" aria-hidden="true">🔊</span>
-      </button>
-      <button class="row" data-key="tomato" aria-label="I like tomatoes.">
-        <img src="assets/tomato.webp" alt="">
-        <span class="s">I like tomatoes.</span>
-        <span class="spk" aria-hidden="true">🔊</span>
-      </button>
-      <button class="row" data-key="tiger" aria-label="The tiger is big.">
-        <img src="assets/tiger.webp" alt="">
-        <span class="s">The tiger is big.</span>
-        <span class="spk" aria-hidden="true">🔊</span>
-      </button>
-      <button class="row" data-key="teacher" aria-label="This is my teacher.">
-        <img src="assets/teacher.webp" alt="">
-        <span class="s">This is my teacher.</span>
-        <span class="spk" aria-hidden="true">🔊</span>
-      </button>
-      <button class="row" data-key="friends" aria-label="We are friends.">
-        <img src="assets/friends.webp" alt="">
-        <span class="s">We are friends.</span>
-        <span class="spk" aria-hidden="true">🔊</span>
-      </button>
+      <button class="row" data-key="hello" aria-label="Hello, Miss Reda!"><img src="assets/hello.webp" alt=""><span class="s">Hello, Miss Reda!</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="goodbye" aria-label="Goodbye, see you tomorrow!"><img src="assets/goodbye.webp" alt=""><span class="s">Goodbye, see you tomorrow!</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="shake" aria-label="We shake hands."><img src="assets/shake.webp" alt=""><span class="s">We shake hands.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="friends" aria-label="We are friends."><img src="assets/friends.webp" alt=""><span class="s">We are friends.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="play" aria-label="Let's play!"><img src="assets/play.webp" alt=""><span class="s">Let's play!</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="teacher" aria-label="This is my teacher."><img src="assets/teacher.webp" alt=""><span class="s">This is my teacher.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="board" aria-label="Look at the board."><img src="assets/board.webp" alt=""><span class="s">Look at the board.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="desk" aria-label="This is my desk."><img src="assets/desk.webp" alt=""><span class="s">This is my desk.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="chair" aria-label="This is a chair."><img src="assets/chair.webp" alt=""><span class="s">This is a chair.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="book" aria-label="Open your book."><img src="assets/book.webp" alt=""><span class="s">Open your book.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="pencil" aria-label="This is my pencil."><img src="assets/pencil.webp" alt=""><span class="s">This is my pencil.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="bag" aria-label="This is my bag."><img src="assets/bag.webp" alt=""><span class="s">This is my bag.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="table" aria-label="The book is on the table."><img src="assets/table.webp" alt=""><span class="s">The book is on the table.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="tomato" aria-label="I like tomatoes."><img src="assets/tomato.webp" alt=""><span class="s">I like tomatoes.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="tiger" aria-label="The tiger is big."><img src="assets/tiger.webp" alt=""><span class="s">The tiger is big.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="tree" aria-label="The tree is big."><img src="assets/tree.webp" alt=""><span class="s">The tree is big.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="standup" aria-label="Stand up, please."><img src="assets/standup.webp" alt=""><span class="s">Stand up, please.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="sitdown" aria-label="Sit down, please."><img src="assets/sitdown.webp" alt=""><span class="s">Sit down, please.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="openbook" aria-label="Open your book, please."><img src="assets/openbook.webp" alt=""><span class="s">Open your book, please.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="ink" aria-label="The ink is blue."><img src="assets/ink.webp" alt=""><span class="s">The ink is blue.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="insect" aria-label="I see a small insect."><img src="assets/insect.webp" alt=""><span class="s">I see a small insect.</span><span class="spk" aria-hidden="true">🔊</span></button>
+      <button class="row" data-key="ill" aria-label="I am ill today."><img src="assets/ill.webp" alt=""><span class="s">I am ill today.</span><span class="spk" aria-hidden="true">🔊</span></button>
     </div>
     <p class="hint">Tap a line to hear the sentence.</p>
   </section>
