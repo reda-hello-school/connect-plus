@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F3A63">
+<title>Connect Plus · Unit 1 test</title>
+<style>
+  :root{--navy:#1F3A63;--teal:#2A9D8F;--coral:#E76F51;--ink:#22303F;--page:#F7F2EA;--line:#E4DCCD;--ok:#2A9D8F;--no:#C44536}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:26px}
+  header{background:var(--navy);color:#fff;padding:16px 18px 15px;border-radius:0 0 22px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#BBD3E6;margin:0 0 5px}
+  h1{margin:0;font-size:19px}
+  .back{color:#C9DCEA;text-decoration:none;font:600 13px/1 inherit;border:1.5px solid rgba(255,255,255,.28);padding:9px 12px;border-radius:11px}
+  .bar{display:flex;align-items:center;gap:10px;margin:14px 16px 0;font:600 13px/1 inherit;color:#6B6250}
+  .track{flex:1;height:8px;background:#E7DECE;border-radius:99px;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--teal);transition:width .25s}
+  main{padding:14px 16px 0}
+  .q{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px 14px 14px;margin:0 0 12px}
+  .q[hidden]{display:none}
+  .qn{margin:0 0 10px;font:600 12px/1 inherit;color:#8A8271;letter-spacing:.04em;text-transform:uppercase}
+  .big{display:block;width:150px;height:150px;object-fit:contain;margin:0 auto 12px}
+  .prompt{margin:6px 0 14px;text-align:center;font:700 26px/1.1 inherit;color:var(--navy);letter-spacing:-.01em}
+  .opts{display:grid;gap:9px}
+  .opt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 12px;font:700 17px/1 inherit;color:var(--navy);text-align:center}
+  .opt.pic{display:flex;align-items:center;gap:12px;padding:8px 12px;text-align:left}
+  .opt.pic img{width:54px;height:54px;object-fit:contain}
+  .opt.pic span{font:700 16px/1 inherit;color:var(--navy)}
+  .opt.right{border-color:var(--ok);background:#EAF6F3}
+  .opt.wrong{border-color:var(--no);background:#FBEDEA}
+  .opt[disabled]{opacity:.92}
+  .result{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:22px 16px;text-align:center}
+  .result h2{margin:0 0 6px;font-size:20px;color:var(--navy)}
+  .score{font:800 44px/1 inherit;color:var(--teal);margin:10px 0 2px}
+  .score small{font:600 14px/1 inherit;color:#8A8271}
+  .again{margin-top:16px;border:0;background:var(--navy);color:#fff;font:700 15px/1 inherit;padding:14px 20px;border-radius:14px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div><p class="kicker">Connect Plus · Primary 1</p><h1>Unit 1 test</h1></div>
+  <a class="back" href="../">Words</a>
+</header>
+<div class="bar"><span id="prog">0 / 10</span><span class="track"><span class="fill" id="fill"></span></span><span id="score">0</span></div>
+<main>
+  <section class="q" data-i="0" data-ans="book" data-mode="pic2word">
+    <p class="qn">Question 1 of 10</p>
+    <img class="big" src="../assets/book.webp" alt="">
+    <div class="opts"><button class="opt" data-ok="1" data-w="book">book</button><button class="opt" data-ok="0" data-w="bag">bag</button><button class="opt" data-ok="0" data-w="pencil">pencil</button></div>
+  </section>
+  <section class="q" data-i="1" data-ans="tiger" data-mode="word2pic">
+    <p class="qn">Question 2 of 10</p>
+    <p class="prompt">tiger</p>
+    <div class="opts"><button class="opt pic" data-ok="1" data-w="tiger"><img src="../assets/tiger.webp" alt=""><span>tiger</span></button><button class="opt pic" data-ok="0" data-w="tomato"><img src="../assets/tomato.webp" alt=""><span>tomato</span></button><button class="opt pic" data-ok="0" data-w="tree"><img src="../assets/tree.webp" alt=""><span>tree</span></button></div>
+  </section>
+  <section class="q" data-i="2" data-ans="teacher" data-mode="pic2word">
+    <p class="qn">Question 3 of 10</p>
+    <img class="big" src="../assets/teacher.webp" alt="">
+    <div class="opts"><button class="opt" data-ok="1" data-w="teacher">teacher</button><button class="opt" data-ok="0" data-w="friends">friends</button><button class="opt" data-ok="0" data-w="desk">desk</button></div>
+  </section>
+  <section class="q" data-i="3" data-ans="pencil" data-mode="word2pic">
+    <p class="qn">Question 4 of 10</p>
+    <p class="prompt">pencil</p>
+    <div class="opts"><button class="opt pic" data-ok="1" data-w="pencil"><img src="../assets/pencil.webp" alt=""><span>pencil</span></button><button class="opt pic" data-ok="0" data-w="book"><img src="../assets/book.webp" alt=""><span>book</span></button><button class="opt pic" data-ok="0" data-w="chair"><img src="../assets/chair.webp" alt=""><span>chair</span></button></div>
+  </section>
+  <section class="q" data-i="4" data-ans="tree" data-mode="pic2word">
+    <p class="qn">Question 5 of 10</p>
+    <img class="big" src="../assets/tree.webp" alt="">
+    <div class="opts"><button class="opt" data-ok="1" data-w="tree">tree</button><button class="opt" data-ok="0" data-w="tomato">tomato</button><button class="opt" data-ok="0" data-w="board">board</button></div>
+  </section>
+  <section class="q" data-i="5" data-ans="bag" data-mode="word2pic">
+    <p class="qn">Question 6 of 10</p>
+    <p class="prompt">bag</p>
+    <div class="opts"><button class="opt pic" data-ok="1" data-w="bag"><img src="../assets/bag.webp" alt=""><span>bag</span></button><button class="opt pic" data-ok="0" data-w="desk"><img src="../assets/desk.webp" alt=""><span>desk</span></button><button class="opt pic" data-ok="0" data-w="table"><img src="../assets/table.webp" alt=""><span>table</span></button></div>
+  </section>
+  <section class="q" data-i="6" data-ans="chair" data-mode="pic2word">
+    <p class="qn">Question 7 of 10</p>
+    <img class="big" src="../assets/chair.webp" alt="">
+    <div class="opts"><button class="opt" data-ok="1" data-w="chair">chair</button><button class="opt" data-ok="0" data-w="board">board</button><button class="opt" data-ok="0" data-w="pencil">pencil</button></div>
+  </section>
+  <section class="q" data-i="7" data-ans="tomato" data-mode="word2pic">
+    <p class="qn">Question 8 of 10</p>
+    <p class="prompt">tomato</p>
+    <div class="opts"><button class="opt pic" data-ok="1" data-w="tomato"><img src="../assets/tomato.webp" alt=""><span>tomato</span></button><button class="opt pic" data-ok="0" data-w="tiger"><img src="../assets/tiger.webp" alt=""><span>tiger</span></button><button class="opt pic" data-ok="0" data-w="tree"><img src="../assets/tree.webp" alt=""><span>tree</span></button></div>
+  </section>
+  <section class="q" data-i="8" data-ans="desk" data-mode="pic2word">
+    <p class="qn">Question 9 of 10</p>
+    <img class="big" src="../assets/desk.webp" alt="">
+    <div class="opts"><button class="opt" data-ok="1" data-w="desk">desk</button><button class="opt" data-ok="0" data-w="table">table</button><button class="opt" data-ok="0" data-w="chair">chair</button></div>
+  </section>
+  <section class="q" data-i="9" data-ans="friends" data-mode="word2pic">
+    <p class="qn">Question 10 of 10</p>
+    <p class="prompt">friends</p>
+    <div class="opts"><button class="opt pic" data-ok="1" data-w="friends"><img src="../assets/friends.webp" alt=""><span>friends</span></button><button class="opt pic" data-ok="0" data-w="teacher"><img src="../assets/teacher.webp" alt=""><span>teacher</span></button><button class="opt pic" data-ok="0" data-w="bag"><img src="../assets/bag.webp" alt=""><span>bag</span></button></div>
+  </section>
+  <section class="result hidden" id="result">
+    <h2>Well done!</h2>
+    <p class="score"><span id="final">0</span><small> / 10</small></p>
+    <p id="line" style="margin:0;color:#6B6250">Tap the button to try again.</p>
+    <button class="again" id="again">Try again</button>
+  </section>
+</main>
+<script>
+(function(){
+  var qs=[].slice.call(document.querySelectorAll('.q')), i=0, score=0, answered=false;
+  var audio=new Audio(); audio.preload='auto';
+  function show(n){ qs.forEach(function(q,k){ q.hidden = k!==n; }); }
+  function upd(){ document.getElementById('prog').textContent=i+' / 10'; document.getElementById('score').textContent=score; document.getElementById('fill').style.width=(i*10)+'%'; }
+  show(0); upd();
+  qs.forEach(function(q){
+    [].slice.call(q.querySelectorAll('.opt')).forEach(function(b){
+      b.addEventListener('click',function(){
+        if(answered) return; answered=true;
+        var ok=b.dataset.ok==='1';
+        if(ok){ score++; b.classList.add('right'); }
+        else { b.classList.add('wrong');
+          [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){ if(o.dataset.ok==='1') o.classList.add('right'); });
+        }
+        [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){ o.disabled=true; });
+        var w=b.dataset.w;
+        audio.src='../assets/word-'+w+'.mp3'; audio.play().catch(function(){});
+        i++; upd();
+        setTimeout(function(){
+          answered=false;
+          if(i<qs.length){ show(i); }
+          else {
+            document.getElementById('final').textContent=score;
+            document.getElementById('line').textContent = score>=9 ? 'Excellent work!' : (score>=6 ? 'Good job - keep practising.' : 'Let us try once more together.');
+            document.getElementById('result').classList.remove('hidden');
+            document.getElementById('fill').style.width='100%';
+          }
+        }, 1100);
+      });
+    });
+  });
+  document.getElementById('again').addEventListener('click',function(){
+    score=0;i=0;answered=false;
+    qs.forEach(function(q){ [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){ o.disabled=false; o.classList.remove('right','wrong'); }); });
+    document.getElementById('result').classList.add('hidden'); show(0); upd();
+  });
+})();
+</script>
+</body>
+</html>
