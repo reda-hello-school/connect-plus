@@ -15,7 +15,7 @@
   .back{color:#C9DCEA;text-decoration:none;font:600 13px/1 inherit;border:1.5px solid rgba(255,255,255,.28);padding:9px 12px;border-radius:11px}
   .bar{display:flex;align-items:center;gap:10px;margin:14px 16px 0;font:600 13px/1 inherit;color:#6B6250}
   .track{flex:1;height:8px;background:#E7DECE;border-radius:99px;overflow:hidden}
-  .fill{height:100%;width:0;background:var(--teal);transition:width .25s}
+  .fill{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
   main{padding:14px 16px 0}
   .q{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px 14px 14px;margin:0 0 12px}
   .q[hidden]{display:none}
@@ -128,6 +128,7 @@
           else {
             document.getElementById('final').textContent=score;
             document.getElementById('line').textContent = score>=9 ? 'Excellent work!' : (score>=6 ? 'Good job - keep practising.' : 'Let us try once more together.');
+            qs.forEach(function(q){ q.hidden=true; });
             document.getElementById('result').classList.remove('hidden');
             document.getElementById('fill').style.width='100%';
           }
@@ -138,7 +139,7 @@
   document.getElementById('again').addEventListener('click',function(){
     score=0;i=0;answered=false;
     qs.forEach(function(q){ [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){ o.disabled=false; o.classList.remove('right','wrong'); }); });
-    document.getElementById('result').classList.add('hidden'); show(0); upd();
+    document.getElementById('result').classList.add('hidden'); qs.forEach(function(q){q.hidden=false;}); show(0); upd();
   });
 })();
 </script>
