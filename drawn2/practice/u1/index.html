@@ -73,6 +73,15 @@ var D=[
    {text:'I have 2 eyes.',src:'من المراجعة ص١٩'},
    {text:'What\'s your name?',src:'من المراجعة ص٥٤'}]}
 ];
+function rec(right,total){
+  try{
+    var m=location.pathname.match(/\/(?:practice|tests)\/(u[123]|story)\//); if(!m) return;
+    var K='cp.progress'; var p={}; try{p=JSON.parse(localStorage.getItem(K)||'{}');}catch(e){}
+    var u=p[m[1]]||{tries:0,right:0,total:0,wrong:0,last:null};
+    u.tries++; u.right+=right; u.total+=total; u.wrong+=Math.max(0,total-right); u.last=new Date().toISOString();
+    p[m[1]]=u; localStorage.setItem(K,JSON.stringify(p));
+  }catch(e){}
+}
 var main=document.getElementById('main');
 function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 /* audio: created up front, unlocked on the first tap so a phone never blocks it */
@@ -155,7 +164,7 @@ chk.onclick=function(){
       total++; if(fb.classList.contains('good'))right++;
     }
   });
-  try{ if(window.CP&&CP.record) CP.record(right,total); }catch(e){}
+  rec(right,total);
   out.textContent=right+' / '+total;
   var sc=document.getElementById('cp-score'); if(!sc){sc=h('div','score');sc.id='cp-score';main.appendChild(sc);}
   sc.textContent=right+' / '+total;
