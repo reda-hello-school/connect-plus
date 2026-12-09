@@ -360,6 +360,7 @@
         right+=mark(document.querySelector('.q[data-ex="'+ex.n+'"][data-i="0"]'),norm(state.copy)===norm(ex.text));
       }
     });
+    try{ if(window.CP&&CP.record) CP.record(right,total); }catch(e){}
     var sc=document.getElementById('score');
     sc.innerHTML=right+'<small>of '+total+'</small>';
     sc.style.color=right===total?'#2A9D8F':'#1F3A63';

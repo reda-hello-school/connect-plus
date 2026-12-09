@@ -1,5 +1,5 @@
 (function(){
-  var K_DONE='cp.done', K_LAST='cp.last', K_FONT='cp.font';
+  var K_DONE='cp.done', K_LAST='cp.last', K_FONT='cp.font', K_PROG='cp.progress';
   function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
   function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   var path=location.pathname;
@@ -132,6 +132,19 @@
     window.addEventListener('hashchange',function(){ var w=fromHash(); if(w) show(w); });
   }
 
+
+  /* progress: one record per unit, written whenever an exercise is checked */
+  function record(right,total){
+    var key=null, m;
+    if((m=path.match(/\/(?:practice|tests)\/(u[123]|story)\//))) key=m[1];
+    else if((m=path.match(/\/(?:drawn2|drawn3)\/(u[123])\//))) key=m[1];
+    else if(/\/drill\//.test(path)) key='drill';
+    if(!key) return;
+    var prog=ls(K_PROG,{}); var u=prog[key]||{tries:0,right:0,total:0,wrong:0,last:null};
+    u.tries++; u.right+=right; u.total+=total; u.wrong+=Math.max(0,total-right); u.last=new Date().toISOString();
+    prog[key]=u; ss(K_PROG,prog);
+  }
+  window.CP={record:record};
   ready(function(){
     var main=document.querySelector('main'); if(!main) return;
     var last=ls(K_LAST,null);

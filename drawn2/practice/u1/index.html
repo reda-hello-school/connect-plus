@@ -155,6 +155,7 @@ chk.onclick=function(){
       total++; if(fb.classList.contains('good'))right++;
     }
   });
+  try{ if(window.CP&&CP.record) CP.record(right,total); }catch(e){}
   out.textContent=right+' / '+total;
   var sc=document.getElementById('cp-score'); if(!sc){sc=h('div','score');sc.id='cp-score';main.appendChild(sc);}
   sc.textContent=right+' / '+total;

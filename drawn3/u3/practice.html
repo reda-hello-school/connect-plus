@@ -91,6 +91,7 @@ ROUNDS.forEach(function(block,bi){
   var rounds=block.rounds, i=0, right=0, locked=false;
   function sayIt(k){ spk.pause(); spk.currentTime=0; spk.src=A+k+'.mp3'; spk.play().catch(function(){}); }
   function finish(){
+    try{ if(window.CP&&CP.record) CP.record(right,rounds.length); }catch(e){}
     optsEl.innerHTML=''; picWrap.innerHTML=''; spkBtn.classList.add('hidden');
     doneEl.classList.remove('hidden');
     doneEl.textContent='Finished · '+right+' of '+rounds.length;

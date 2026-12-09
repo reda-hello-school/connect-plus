@@ -96,6 +96,7 @@ function buildSet(){
 var items=[], idx=0, right=0, wrongs=[], locked=false;
 
 function renderEnd(){
+  try{ if(window.CP&&CP.record) CP.record(right,items.length); }catch(e){}
   main.innerHTML='';
   var c=h('div','card end');
   c.appendChild(h('p','count','You finished'));

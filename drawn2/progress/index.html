@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FBF6E9">
+<title>My progress · Hello English G1</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--navy:#1F3A63;--gold:#C79A2E;--green:#14624F;--line:#EFE6D2;--page:#FBF6E9;--meta:#6b6558;--red:#B3261E}
+body{margin:0;background:var(--page);color:var(--navy);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 8px;text-align:center}
+h1{margin:0;font:800 22px/1.25 inherit;color:var(--gold)}
+.sub{margin:6px 0 0;font:700 13.5px/1.4 inherit;color:var(--meta)}
+main{padding:8px 14px 90px;max-width:620px;margin:0 auto}
+.card{background:#fff;border-radius:20px;padding:15px;margin:0 0 12px;box-shadow:0 4px 14px rgba(31,58,99,.08)}
+.card h2{margin:0 0 2px;font:800 17px/1.25 inherit}
+.card .tag{margin:0 0 10px;font:700 12.5px/1.3 inherit;color:var(--meta)}
+.row{display:flex;justify-content:space-between;align-items:baseline;font:800 14px/1.3 inherit;margin-top:7px}
+.row .n{font:800 15px/1 inherit}
+.row .n.bad{color:var(--red)}
+.row .n.good{color:var(--green)}
+.bar{height:12px;background:#F0E7D2;border-radius:999px;overflow:hidden;margin-top:9px}
+.fill{height:100%;background:linear-gradient(90deg,#14624F,#2A9D8F);border-radius:999px}
+.empty{text-align:center;font:800 15px/1.5 inherit;color:var(--meta);padding:10px 0 4px}
+.empty .ar{display:block;font:700 13px/1.6 inherit;margin-top:6px}
+.total{background:#1F3A63;color:#fff}
+.total h2,.total .tag{color:#fff}
+.total .row{color:#F3E7C8}
+.total .n{color:#fff}
+.total .bar{background:rgba(255,255,255,.22)}
+a.btn{display:block;text-align:center;text-decoration:none;background:var(--green);color:#fff;border-radius:14px;padding:15px;font:800 15px/1 inherit;margin-top:6px}
+footer{padding:0 16px 26px;text-align:center;font:600 12px/1.5 inherit;color:#8a8272}
+</style>
+<link rel="stylesheet" href="../cp/cp.css">
+</head>
+<body>
+<header>
+  <h1>تقدمي</h1>
+  <p class="sub">My progress · what she has finished and what needs another try</p>
+</header>
+<main id="main"></main>
+<footer>Miss Reda · Hello English G1 · Primary 1</footer>
+<script src="../cp/cp.js"></script>
+<script>
+var UNITS=[['u1','Unit 1','This is me'],['u2','Unit 2','Meet my family'],['u3','Unit 3','In my community'],['story','The story','The Little Red Hen'],['drill','Random practice','All units']];
+function read(){
+  try{ return JSON.parse(localStorage.getItem('cp.progress')||'{}'); }catch(e){ return {}; }
+}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var prog=read();
+var main=document.getElementById('main');
+var any=false, tTries=0,tRight=0,tTotal=0,tWrong=0;
+UNITS.forEach(function(u){
+  var d=prog[u[0]];
+  var card=el('div','card');
+  card.appendChild(el('h2',null,u[1]));
+  card.appendChild(el('p','tag',u[2]));
+  if(!d||!d.tries){
+    var e=el('div','empty','Not started yet');
+    e.appendChild(el('span','ar','لسه ما بدأتيش'));
+    card.appendChild(e);
+  }else{
+    any=true; tTries+=d.tries; tRight+=d.right; tTotal+=d.total; tWrong+=d.wrong;
+    var acc=Math.round(d.right/d.total*100);
+    var r1=el('div','row'); r1.appendChild(el('span',null,'Practices finished')); r1.appendChild(el('span','n good',String(d.tries))); card.appendChild(r1);
+    var r2=el('div','row'); r2.appendChild(el('span',null,'Questions answered')); r2.appendChild(el('span','n',String(d.total))); card.appendChild(r2);
+    var r3=el('div','row'); r3.appendChild(el('span',null,'Wrong answers')); r3.appendChild(el('span','n'+(d.wrong?' bad':''),String(d.wrong))); card.appendChild(r3);
+    var bar=el('div','bar'); var f=el('div','fill'); f.style.width=Math.max(4,Math.min(100,acc))+'%'; bar.appendChild(f); card.appendChild(bar);
+    var r4=el('div','row'); r4.appendChild(el('span',null,'Right answers')); r4.appendChild(el('span','n',acc+'%')); card.appendChild(r4);
+  }
+  main.appendChild(card);
+});
+if(any){
+  var tot=el('div','card total');
+  tot.appendChild(el('h2',null,'كل الوحدات · All together'));
+  var acc2=Math.round(tRight/tTotal*100);
+  var a=el('div','row'); a.appendChild(el('span',null,'Practices finished')); a.appendChild(el('span','n',String(tTries))); tot.appendChild(a);
+  var b2=el('div','row'); b2.appendChild(el('span',null,'Questions answered')); b2.appendChild(el('span','n',String(tTotal))); tot.appendChild(b2);
+  var c=el('div','row'); c.appendChild(el('span',null,'Wrong answers')); c.appendChild(el('span','n',String(tWrong))); tot.appendChild(c);
+  var bar2=el('div','bar'); var f2=el('div','fill'); f2.style.width=Math.max(4,Math.min(100,acc2))+'%'; bar2.appendChild(f2); tot.appendChild(bar2);
+  var d2=el('div','row'); d2.appendChild(el('span',null,'Right answers')); d2.appendChild(el('span','n',acc2+'%')); tot.appendChild(d2);
+  main.appendChild(tot);
+}
+var go=el('a','btn','Go to the units'); go.href='../nav.html'; main.appendChild(go);
+</script>
+</body></html>
