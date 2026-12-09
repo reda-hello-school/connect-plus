@@ -79,6 +79,39 @@
   function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f);}
 
 
+
+  var PHON={u1:['boy','bus','bag','pan','pen','pencil'],
+            u2:['ship','chair','child','short','teacher'],
+            u3:['throw','yellow','boat','coat','rope','nose']};
+  function tabs(){
+    var words=document.getElementById('view-words'), lang=document.getElementById('view-lang');
+    if(!words||!lang||!unit||!PHON[unit]) return;
+    var cards=[].slice.call(words.querySelectorAll('.card'));
+    var phon=cards.filter(function(c){return PHON[unit].indexOf(c.dataset.k)>=0;});
+    if(!phon.length) return;
+    var sec=document.createElement('section'); sec.id='view-phonics';
+    var g=document.createElement('div'); g.className='grid'; sec.appendChild(g);
+    phon.forEach(function(c){g.appendChild(c);});
+    words.parentNode.insertBefore(sec,lang);
+    var oldTabs=[document.getElementById('tab-words'),document.getElementById('tab-lang')];
+    var bar=document.createElement('div'); bar.className='cp-tabs';
+    function show(which){
+      words.classList.toggle('hidden',which!=='words');
+      sec.classList.toggle('hidden',which!=='phon');
+      lang.classList.toggle('hidden',which!=='lang');
+      [].forEach.call(bar.children,function(b){b.classList.toggle('on',b.dataset.v===which);});
+    }
+    [['words','كلمات'],['phon','حروف'],['lang','قواعد']].forEach(function(pair){
+      var b=document.createElement('button');b.textContent=pair[1];b.dataset.v=pair[0];
+      b.onclick=function(){show(pair[0]);};
+      bar.appendChild(b);
+    });
+    var host=(oldTabs[0]&&oldTabs[0].parentNode)||words.parentNode;
+    host.insertBefore(bar,host.firstChild);
+    oldTabs.forEach(function(t){if(t)t.style.display='none';});
+    show('words');
+  }
+
   ready(function(){
     var main=document.querySelector('main'); if(!main) return;
     var last=ls(K_LAST,null);
@@ -89,5 +122,5 @@
       main.insertBefore(a,main.firstChild);
     }
   });
-  ready(function(){bar();listenRepeat();});
+  ready(function(){bar();listenRepeat();tabs();});
 })();
