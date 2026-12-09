@@ -1,64 +1,104 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1F3A63">
+<meta name="theme-color" content="#FBF6E9">
 <title>Connect Plus · Miss Reda</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--navy:#1F3A63;--coral:#E76F51;--teal:#2A9D8F;--line:#E4DCCD;--card:#FFFFFF;--page:#F7F2EA;--ink:#22303F;--meta:#6b6558}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-header{background:var(--navy);color:#fff;padding:18px 16px 16px;border-radius:0 0 22px 22px}
-.kicker{margin:0;font:700 11.5px/1 inherit;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
-h1{margin:6px 0 0;font-size:23px;line-height:1.2}
-.by{margin:4px 0 0;font-size:12.5px;opacity:.72}
-a.back{display:inline-block;margin-top:10px;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);padding:10px 13px;border-radius:11px;font:700 12.5px/1 inherit}
-main{padding:14px 14px 40px;max-width:760px;margin:0 auto}
-.sect{margin:0 0 18px}
+:root{--page:#FBF6E9;--navy:#1F3A63;--gold:#C79A2E;--green:#14624F;--green2:#0F5342;--line:#EFE6D2;--meta:#6b6558}
+body{margin:0;background:var(--page);color:var(--navy);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 18px 6px;text-align:center}
+.brand{margin:0;font:800 23px/1.2 inherit;color:var(--gold);letter-spacing:.01em}
+.sub{margin:8px 0 0;font:700 14.5px/1.4 inherit;color:var(--navy);direction:rtl}
+main{padding:18px 14px 40px;max-width:760px;margin:0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ucard{background:#fff;border-radius:20px;padding:10px 10px 12px;box-shadow:0 6px 16px rgba(31,58,99,.08),0 1px 2px rgba(31,58,99,.06);display:flex;flex-direction:column}
+.uimg{display:flex;gap:4px;background:linear-gradient(180deg,#FFFDF7,#FBF3E1);border-radius:15px;padding:8px;height:118px;align-items:center;justify-content:center;overflow:hidden}
+.uimg img{flex:1 1 0;min-width:0;max-height:100%;object-fit:contain}
+.un{margin:10px 0 0;text-align:center;font:800 13px/1 inherit;color:var(--gold);letter-spacing:.02em}
+.ut{margin:5px 0 12px;text-align:center;font:800 15.5px/1.25 inherit;color:var(--navy);min-height:38px;display:flex;align-items:center;justify-content:center}
+.btns{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;text-decoration:none;border-radius:13px;padding:12px 8px;font:800 14.5px/1 inherit;direction:rtl;box-shadow:0 2px 0 var(--green2)}
+.btn:active{background:var(--green2)}
+.btn .e{font-size:15px}
+.sect{margin:22px 0 0}
 .sh{display:flex;align-items:baseline;gap:8px;margin:0 0 9px;padding:0 4px}
-.sh .t{font:800 13px/1 inherit;letter-spacing:.09em;text-transform:uppercase;color:var(--coral)}
+.sh .t{font:800 12.5px/1 inherit;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
 .sh .a{font:700 12.5px/1 inherit;color:#8a8272}
-.hub{display:grid;gap:10px}
-.tile{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px;text-decoration:none;color:var(--navy);box-shadow:0 1px 0 rgba(31,58,99,.04)}
-.tile:active{background:#FCFAF6}
-.badge{flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:#FCFAF6;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.badge img{width:100%;height:100%;object-fit:contain;padding:3px}
-.badge .tx{font:800 17px/1 inherit;color:var(--coral);letter-spacing:-.02em}
-.badge .tx.s{font-size:11.5px;letter-spacing:0}
-.tile .tx2{flex:1 1 auto;min-width:0}
-.tile .t{display:block;font:700 15px/1.2 inherit;direction:rtl;text-align:right}
-.tile .m{display:block;font:600 12.5px/1.3 inherit;color:var(--meta);margin-top:2px}
-.tile .go{flex:0 0 auto;color:#B9B09C;font:800 18px/1 inherit}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid2 .tile{flex-direction:column;align-items:stretch;gap:8px;padding:11px}
-.grid2 .tile .top{display:flex;align-items:center;gap:9px}
-.grid2 .badge{width:40px;height:40px;border-radius:12px}
-.grid2 .tile .t{font-size:14px}
-.grid2 .tile .m{font-size:11.5px}
-.hub .tile .t,.hub .tile .m{direction:ltr;text-align:left}
-footer{padding:0 16px 30px;text-align:center;font:600 12px/1.5 inherit;color:#8a8272}
+.row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px;text-decoration:none;color:var(--navy);box-shadow:0 4px 12px rgba(31,58,99,.07);margin-bottom:9px}
+.row .badge{flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:#FBF3E1;display:flex;align-items:center;justify-content:center;font:800 16px/1 inherit;color:var(--gold)}
+.row .tx2{flex:1 1 auto;min-width:0}
+.row .t{display:block;font:700 14.5px/1.25 inherit}
+.row .m{display:block;font:600 12px/1.3 inherit;color:var(--meta);margin-top:2px;direction:rtl;text-align:right}
+.row .go{flex:0 0 auto;color:#C9BFA6;font:800 18px/1 inherit}
+footer{padding:6px 16px 34px;text-align:center;font:600 12px/1.6 inherit;color:#8a8272}
+.pill{display:inline-flex;align-items:center;gap:7px;margin:14px auto 0;background:#fff;border:1.5px solid #F0E4C8;border-radius:999px;padding:8px 16px;font:800 14px/1 inherit;color:var(--navy);box-shadow:0 3px 10px rgba(31,58,99,.08);cursor:pointer}
+.pill:active{background:#FFFDF7}
+.pill .e{font-size:15px}
 </style>
 </head>
 <body>
 <header>
-  <p class="kicker">Connect Plus · Primary 1</p>
-  <h1>Miss Reda · English</h1>
-  <p class="by">كل حاجة على بعد دوسة واحدة</p>
+  <p class="brand">English · Grade 1</p>
+  <p class="sub">الصف الأول الابتدائي · منهج Connect Plus</p>
+  <div style="text-align:center"><button class="pill" id="namepill" aria-label="الاسم"><span class="nm">مس رضا</span> <span class="e">✨</span></button></div>
 </header>
 <main>
-  <div class="sect">
-    <div class="sh"><span class="t">Units</span><span class="a">الوحدات</span></div>
-    <div class="hub"><a class="tile" href="nav-u1.html"><span class="badge"><span class="tx">1</span></span><span class="tx2"><span class="t">Unit 1 · This is me</span><span class="m">5 lessons · 5 practices</span></span><span class="go">›</span></a><a class="tile" href="nav-u2.html"><span class="badge"><span class="tx">2</span></span><span class="tx2"><span class="t">Unit 2 · Meet my family</span><span class="m">5 lessons · 5 practices</span></span><span class="go">›</span></a><a class="tile" href="nav-u3.html"><span class="badge"><span class="tx">3</span></span><span class="tx2"><span class="t">Unit 3 · In my community</span><span class="m">5 lessons · 5 practices</span></span><span class="go">›</span></a></div>
+  <div class="grid">
+      <div class="ucard">
+        <div class="uimg"><img src="assets/browneyes.webp" alt=""><img src="assets/curlyhair.webp" alt=""><img src="assets/playtogether.webp" alt=""></div>
+        <p class="un">Unit 1</p>
+        <p class="ut">This is me</p>
+        <div class="btns">
+          <a class="btn" href="nav-u1.html">الشرح <span class="e">📖</span></a>
+          <a class="btn" href="tests/u1/">التدريبات <span class="e">✏️</span></a>
+        </div>
+      </div>
+      <div class="ucard">
+        <div class="uimg"><img src="assets/mom.webp" alt=""><img src="assets/family.webp" alt=""><img src="assets/tidy.webp" alt=""></div>
+        <p class="un">Unit 2</p>
+        <p class="ut">Meet my family</p>
+        <div class="btns">
+          <a class="btn" href="nav-u2.html">الشرح <span class="e">📖</span></a>
+          <a class="btn" href="tests/u2/">التدريبات <span class="e">✏️</span></a>
+        </div>
+      </div>
+      <div class="ucard">
+        <div class="uimg"><img src="assets/playground.webp" alt=""><img src="assets/bike.webp" alt=""><img src="assets/bakery.webp" alt=""></div>
+        <p class="un">Unit 3</p>
+        <p class="ut">In my community</p>
+        <div class="btns">
+          <a class="btn" href="nav-u3.html">الشرح <span class="e">📖</span></a>
+          <a class="btn" href="tests/u3/">التدريبات <span class="e">✏️</span></a>
+        </div>
+      </div>
   </div>
   <div class="sect">
-    <div class="sh"><span class="t">Tests</span><span class="a">الاختبارات</span></div>
-    <div class="hub"><a class="tile" href="tests/u1/"><span class="badge"><span class="tx">1</span></span><span class="tx2"><span class="t">Sample Test 1</span><span class="m">اختبار الوحدة زي ما هو</span></span><span class="go">›</span></a><a class="tile" href="tests/u2/"><span class="badge"><span class="tx">2</span></span><span class="tx2"><span class="t">Sample Test 2</span><span class="m">اختبار الوحدة زي ما هو</span></span><span class="go">›</span></a><a class="tile" href="tests/u3/"><span class="badge"><span class="tx">3</span></span><span class="tx2"><span class="t">Sample Test 3</span><span class="m">اختبار الوحدة زي ما هو</span></span><span class="go">›</span></a></div>
+    <div class="sh"><span class="a">الاختبارات</span><span class="t">Tests</span></div>
+      <a class="row" href="tests/u1/"><span class="badge">1</span><span class="tx2"><span class="t">Sample Test 1</span><span class="m">اختبار الوحدة زي ما هو</span></span><span class="go">›</span></a>
+      <a class="row" href="tests/u2/"><span class="badge">2</span><span class="tx2"><span class="t">Sample Test 2</span><span class="m">اختبار الوحدة زي ما هو</span></span><span class="go">›</span></a>
+      <a class="row" href="tests/u3/"><span class="badge">3</span><span class="tx2"><span class="t">Sample Test 3</span><span class="m">اختبار الوحدة زي ما هو</span></span><span class="go">›</span></a>
   </div>
   <div class="sect">
-    <div class="sh"><span class="t">Story</span><span class="a">القصة</span></div>
-    <div class="hub"><a class="tile" href="story/"><span class="badge"><span class="tx">📖</span></span><span class="tx2"><span class="t">The Little Red Hen</span><span class="m">قاموس الصور · خريطة القصة · ٢٦ جملة</span></span><span class="go">›</span></a></div>
+    <div class="sh"><span class="a">القصة</span><span class="t">Story</span></div>
+    <a class="row" href="story/"><span class="badge">📖</span><span class="tx2"><span class="t">The Little Red Hen</span><span class="m">قاموس الصور · خريطة القصة · ٢٦ جملة</span></span><span class="go">›</span></a>
   </div>
 </main>
 <footer>Miss Reda · Connect Plus · Primary 1 · كل الكلمات والجمل من كتاب الطالب</footer>
+<script>
+(function(){
+  var K='connectplus.name', DEF='مس رضا';
+  var el=document.getElementById('namepill'), nm=el.querySelector('.nm');
+  try{ var s=localStorage.getItem(K); if(s&&s.trim()) nm.textContent=s; }catch(e){}
+  el.addEventListener('click',function(){
+    var v=window.prompt('اكتبي الاسم', nm.textContent);
+    if(v===null) return;
+    v=v.trim(); if(!v) v=DEF;
+    nm.textContent=v;
+    try{ localStorage.setItem(K,v); }catch(e){}
+  });
+})();
+</script>
 </body></html>
