@@ -88,7 +88,7 @@ ROUNDS.forEach(function(block,bi){
   var doneEl=h('div','done hidden'); card.appendChild(doneEl);
   var again=h('button','again','Practice again'); again.classList.add('hidden'); card.appendChild(again);
   main.appendChild(card);
-  var rounds=block.rounds, i=0, right=0, locked=false;
+  var rounds=block.rounds, all=block.rounds, i=0, right=0, locked=false, missed=[], retrying=false;
   function sayIt(k){ spk.pause(); spk.currentTime=0; spk.src=A+k+'.mp3'; spk.play().catch(function(){}); }
   function finish(){
     try{ if(window.CP&&CP.record) CP.record(right,rounds.length); }catch(e){}
@@ -121,14 +121,14 @@ ROUNDS.forEach(function(block,bi){
         if(ok){ b.classList.add('ok'); locked=true; right++;
           b.appendChild(h('span','fbp good','✓ Correct')); cheer();
           setTimeout(function(){ i++; show(); },1000); }
-        else { b.classList.add('no'); b.disabled=true; b.appendChild(h('span','fbp bad','✕ Try again')); play(NE);
+        else { b.classList.add('no'); b.disabled=true; b.appendChild(h('span','fbp bad','✕ Try again')); play(NE); missed.push(r);
           [].forEach.call(optsEl.children,function(c){ if(String(c.dataset.v)===String(r.a)) c.classList.add('right'); }); }
       };
       optsEl.appendChild(b);
     });
   }
   spkBtn.onclick=function(){ var r=rounds[i]; if(!r) return; if(r.type==='qa') sayIt('s-'+r.q); else sayIt(r.q); };
-  again.onclick=function(){ i=0; right=0; doneEl.classList.add('hidden'); again.classList.add('hidden'); show(); };
+  again.onclick=function(){ i=0; right=0; missed=[]; retrying=false; rounds=all; doneEl.classList.add('hidden'); again.classList.add('hidden'); show(); };
   show();
 });
 </script>
