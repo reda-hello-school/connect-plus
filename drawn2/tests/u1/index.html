@@ -299,6 +299,21 @@
   function norm(s){return (s||'').toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();}
   function mark(node,ok){node.classList.remove('ok','bad');node.classList.add(ok?'ok':'bad');return ok?1:0;}
 
+
+  /* encouragement: a voice line plus applause, played when the test is checked */
+  var praiseV=null, praiseA=null;
+  function playPraise(perfect, any){
+    if(!any) return;
+    try{
+      if(praiseA){ try{praiseA.pause();praiseA.currentTime=0;}catch(e){} }
+      praiseA=new Audio(A+'applause.mp3'); praiseA.volume=perfect?0.95:0.55;
+      var pa=praiseA.play(); if(pa&&pa.catch) pa.catch(function(){});
+      if(praiseV){ try{praiseV.pause();praiseV.currentTime=0;}catch(e){} }
+      praiseV=new Audio(A+'praise-voice.mp3'); praiseV.volume=1;
+      var pv=praiseV.play(); if(pv&&pv.catch) pv.catch(function(){});
+    }catch(e){}
+  }
+
   document.getElementById('check').addEventListener('click',function(){
     var right=0,total=0;
     D.forEach(function(ex){
@@ -333,6 +348,7 @@
     sc.innerHTML=right+'<small>of '+total+'</small>';
     sc.style.color=right===total?'#2A9D8F':'#1F3A63';
     try{localStorage.setItem('cp-test-u1', right+'/'+total)}catch(e){}
+    try{playPraise(right===total, right>0);}catch(e){}
     window.scrollTo({top:0,behavior:'smooth'});
   });
 
