@@ -43,13 +43,18 @@ footer{padding:0 16px 30px;text-align:center;font:600 12px/1.5 inherit;color:#8a
 var A='../../assets/';
 var D=[
  {n:1,en:'Complete the missing letter.',ar:'أكمل الحرف الناقص',type:'letter',items:[
-   {img:'bag',pre:'b',post:'g',ans:'a',chips:['a','e','i'],src:'Final Revision p32'},
-   {img:'pencil',pre:'penc',post:'l',ans:'i',chips:['i','e','a'],src:'Final Revision p38'},
-   {img:'boy',pre:'b',post:'y',ans:'o',chips:['o','a','u'],src:'Final Revision p34'},
-   {img:'redhair',pre:'r',post:'d',ans:'e',chips:['e','a','i'],src:'Final Revision p37'}]},
+   {img:'bag',pre:'b',post:'g',ans:'a',chips:['a','e','i'],src:'من المراجعة ص٣٢'},
+   {img:'pencil',pre:'penc',post:'l',ans:'i',chips:['i','e','a'],src:'من المراجعة ص٣٨'},
+   {img:'boy',pre:'b',post:'y',ans:'o',chips:['o','a','u'],src:'من المراجعة ص٣٤'},
+   {img:'redhair',pre:'r',post:'d',ans:'e',chips:['e','a','i'],src:'من المراجعة ص٣٧'},
+   {img:'greeneyes',pre:'gr',post:'en',ans:'e',chips:['e','a','i'],src:'من المراجعة ص٤٠'},
+   {img:'blueeyes',pre:'blu',post:'',ans:'e',chips:['e','a','i'],src:'من المراجعة ص٤٦'},
+   {img:'makefriends',pre:'frie',post:'ds',ans:'n',chips:['n','m','r'],src:'من المراجعة ص٤٢'},
+   {img:'brownhair',pre:'h',post:'ir',ans:'a',chips:['a','e','i'],src:'من المراجعة ص٤٧'},
+   {img:'',pre:'b',post:'rd',ans:'i',chips:['i','e','a'],src:'من المراجعة ص٤٧'}]},
  {n:2,en:'Copy the following sentence.',ar:'انسخ الجملة',type:'copy',items:[
-   {text:'I have 2 eyes.',src:'Final Revision p19'},
-   {text:"What's your name?",src:'Final Revision p54'}]}
+   {text:'I have 2 eyes.',src:'من المراجعة ص١٩'},
+   {text:"What's your name?",src:'من المراجعة ص٥٤'}]}
 ];
 var main=document.getElementById('main');
 function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
@@ -60,7 +65,7 @@ D.forEach(function(ex){
   if(ex.type==='letter'){
     var g=h('div','grid4');
     ex.items.forEach(function(it,idx){
-      var q=h('div','q'); var im=document.createElement('img'); im.src=A+it.img+'.webp'; im.alt=''; q.appendChild(im);
+      var q=h('div','q'); if(it.img){var im=document.createElement('img'); im.src=A+it.img+'.webp'; im.alt=''; q.appendChild(im);}
       var w=h('div','word'); w.appendChild(h('span',null,it.pre)); w.appendChild(h('span','blank','_'));
       w.appendChild(h('span',null,it.post)); q.appendChild(w);
       var ch=h('div','chips');
@@ -70,7 +75,7 @@ D.forEach(function(ex){
         ch.appendChild(b);
       });
       q.appendChild(ch);
-      q.appendChild(h('p','src','from '+it.src));
+      q.appendChild(h('p','src',it.src));
       g.appendChild(q);
     });
     box.appendChild(g);
@@ -81,7 +86,7 @@ D.forEach(function(ex){
       q.appendChild(h('div','word',it.text));
       var inp=h('textarea','copybox'); inp.placeholder='اكتبي الجملة هنا'; inp.oninput=function(){state.copy[ex.n+'-'+idx]=inp.value;};
       q.appendChild(inp);
-      q.appendChild(h('p','src','from '+it.src));
+      q.appendChild(h('p','src',it.src));
       box.appendChild(q);
     });
   }
