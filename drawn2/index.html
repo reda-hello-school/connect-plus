@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F3A63">
+<title>Connect Plus · Unit 1 · This is me</title>
+<style>
+  :root{--navy:#1F3A63;--teal:#2A9D8F;--sand:#E9D8A6;--coral:#E76F51;--ink:#22303F;--page:#F7F2EA;--card:#FFFFFF;--line:#E4DCCD;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font:400 15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:28px}
+  header{background:var(--navy);color:#fff;padding:18px 18px 16px;border-radius:0 0 22px 22px}
+  .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#BBD3E6;margin:0 0 6px}
+  h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .by{margin:6px 0 0;font-size:12.5px;color:#C9DCEA}
+  .tabs{display:flex;gap:8px;margin:14px 18px 0;background:#EFE7DA;border-radius:14px;padding:4px}
+  .tab{flex:1;border:0;background:transparent;color:#6B6250;font:600 14px/1 inherit;padding:11px 0;border-radius:11px}
+  .tab.on{background:var(--navy);color:#fff}
+  main{padding:14px 14px 0}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .card{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:10px 6px 9px;box-shadow:0 1px 0 rgba(31,58,99,.04)}
+  .card img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+  .card .w{font:700 12.5px/1.1 inherit;color:var(--navy);letter-spacing:.01em}
+  .card.on{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,157,143,.16)}
+  .rows{display:flex;flex-direction:column;gap:9px}
+  .row{display:flex;align-items:center;gap:11px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px 12px 8px 8px;text-align:left}
+  .row img{width:56px;height:56px;object-fit:contain;flex:0 0 auto}
+  .row .s{flex:1;font:600 14px/1.3 inherit;color:var(--ink)}
+  .row .spk{font-size:15px;opacity:.55}
+  .row.on{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,157,143,.16)}
+  .hint{margin:12px 2px 0;font-size:12px;color:#7A7263}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--coral);color:#fff;font:600 13px/1 inherit;padding:10px 14px;border-radius:12px;opacity:0;transition:opacity .18s}
+  .toast.show{opacity:1}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">Connect Plus · Primary 1 · pages 4-5</p>
+  <h1>Unit 1 · This is me</h1>
+  <p class="by">Miss Reda · drawn preview</p>
+</header>
+<div class="tabs" role="tablist">
+  <button class="tab on" id="tab-words" role="tab">Words</button>
+  <button class="tab" id="tab-lang" role="tab">Language</button>
+</div>
+<main>
+  <section id="view-words">
+    <div class="grid">
+      <button class="card" data-k="browneyes" aria-label="brown eyes"><img src="assets/browneyes.webp" alt=""><span class="w">brown eyes</span></button>
+      <button class="card" data-k="blueeyes" aria-label="blue eyes"><img src="assets/blueeyes.webp" alt=""><span class="w">blue eyes</span></button>
+      <button class="card" data-k="greeneyes" aria-label="green eyes"><img src="assets/greeneyes.webp" alt=""><span class="w">green eyes</span></button>
+      <button class="card" data-k="brownhair" aria-label="brown hair"><img src="assets/brownhair.webp" alt=""><span class="w">brown hair</span></button>
+      <button class="card" data-k="blondhair" aria-label="blond hair"><img src="assets/blondhair.webp" alt=""><span class="w">blond hair</span></button>
+      <button class="card" data-k="blackhair" aria-label="black hair"><img src="assets/blackhair.webp" alt=""><span class="w">black hair</span></button>
+      <button class="card" data-k="longhair" aria-label="long hair"><img src="assets/longhair.webp" alt=""><span class="w">long hair</span></button>
+      <button class="card" data-k="shorthair" aria-label="short hair"><img src="assets/shorthair.webp" alt=""><span class="w">short hair</span></button>
+      <button class="card" data-k="glasses" aria-label="glasses"><img src="assets/glasses.webp" alt=""><span class="w">glasses</span></button>
+      <button class="card" data-k="curlyhair" aria-label="curly hair"><img src="assets/curlyhair.webp" alt=""><span class="w">curly hair</span></button>
+      <button class="card" data-k="straighthair" aria-label="straight hair"><img src="assets/straighthair.webp" alt=""><span class="w">straight hair</span></button>
+      <button class="card" data-k="redhair" aria-label="red hair"><img src="assets/redhair.webp" alt=""><span class="w">red hair</span></button>
+      <button class="card" data-k="sharetoys" aria-label="share toys"><img src="assets/sharetoys.webp" alt=""><span class="w">share toys</span></button>
+      <button class="card" data-k="smile" aria-label="smile"><img src="assets/smile.webp" alt=""><span class="w">smile</span></button>
+      <button class="card" data-k="shakehands" aria-label="shake hands"><img src="assets/shakehands.webp" alt=""><span class="w">shake hands</span></button>
+      <button class="card" data-k="playtogether" aria-label="play together"><img src="assets/playtogether.webp" alt=""><span class="w">play together</span></button>
+      <button class="card" data-k="saygoodbye" aria-label="Say goodbye."><img src="assets/saygoodbye.webp" alt=""><span class="w">Say goodbye.</span></button>
+      <button class="card" data-k="sayhello" aria-label="Say hello."><img src="assets/sayhello.webp" alt=""><span class="w">Say hello.</span></button>
+      <button class="card" data-k="makefriends" aria-label="make friends"><img src="assets/makefriends.webp" alt=""><span class="w">make friends</span></button>
+      <button class="card" data-k="adult" aria-label="adult"><img src="assets/adult.webp" alt=""><span class="w">adult</span></button>
+    </div>
+    <p class="hint">Tap a picture to hear the word.</p>
+  </section>
+  <section id="view-lang" class="hidden">
+    <div class="rows">
+<div class="grid">
+      <button class="card" data-k="boy" aria-label="boy"><img src="assets/boy.webp" alt=""><span class="w">boy</span></button>
+      <button class="card" data-k="bus" aria-label="bus"><img src="assets/bus.webp" alt=""><span class="w">bus</span></button>
+      <button class="card" data-k="bag" aria-label="bag"><img src="assets/bag.webp" alt=""><span class="w">bag</span></button>
+      <button class="card" data-k="pan" aria-label="pan"><img src="assets/pan.webp" alt=""><span class="w">pan</span></button>
+      <button class="card" data-k="pen" aria-label="pen"><img src="assets/pen.webp" alt=""><span class="w">pen</span></button>
+      <button class="card" data-k="pencil" aria-label="pencil"><img src="assets/pencil.webp" alt=""><span class="w">pencil</span></button>
+    </div>
+    <div class="rows" style="margin-top:12px">
+      <button class="row" data-k="whatsyourname" aria-label="What's your name?"><span class="s">What's your name?</span><span class="spk">🔊</span></button>
+      <button class="row" data-k="howoldareyou" aria-label="How old are you?"><span class="s">How old are you?</span><span class="spk">🔊</span></button>
+      <button class="row" data-k="ihaveblueeyes" aria-label="I have blue eyes."><span class="s">I have blue eyes.</span><span class="spk">🔊</span></button>
+      <button class="row" data-k="hehascurlyhair" aria-label="He has curly hair."><span class="s">He has curly hair.</span><span class="spk">🔊</span></button>
+    </div>
+    </div>
+    <p class="hint">Tap a line to hear the sentence.</p>
+  </section>
+</main>
+<div class="toast" id="toast">Tap again to hear it</div>
+<script>
+(function(){
+  var audio=new Audio(); audio.preload='auto';
+  var cur=null, toast=document.getElementById('toast'), tt=null;
+  function say(src, el){
+    if(cur) cur.classList.remove('on');
+    cur=el; el.classList.add('on');
+    audio.pause(); audio.currentTime=0; audio.src=src;
+    var pr=audio.play();
+    if(pr&&pr.catch) pr.catch(function(){ if(el) el.classList.remove('on'); toast.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('show');},1800); });
+  }
+  audio.addEventListener('ended',function(){ if(cur) cur.classList.remove('on'); });
+  document.querySelectorAll('.card').forEach(function(el){
+    el.addEventListener('click',function(){ say('assets/'+el.dataset.k+'.mp3', el); });
+  });
+  document.querySelectorAll('.row').forEach(function(el){
+    el.addEventListener('click',function(){ say('assets/s-'+el.dataset.k+'.mp3', el); });
+  });
+  var tw=document.getElementById('tab-words'), tl=document.getElementById('tab-lang');
+  tw.onclick=function(){tw.classList.add('on');tl.classList.remove('on');document.getElementById('view-words').classList.remove('hidden');document.getElementById('view-lang').classList.add('hidden');};
+  tl.onclick=function(){tl.classList.add('on');tw.classList.remove('on');document.getElementById('view-lang').classList.remove('hidden');document.getElementById('view-words').classList.add('hidden');};
+  var prim=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=');
+  document.addEventListener('touchstart',function(){prim.play().catch(function(){});},{once:true});
+})();
+</script>
+</body>
+</html>
