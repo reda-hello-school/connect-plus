@@ -68,7 +68,7 @@
   <p class="kicker">Connect Plus · Primary 1 · pages 10-11</p>
   <h1>Sample Test 2 · On Unit 2</h1>
   <p class="by">Miss Reda · solve it and press Check</p>
-  <a class="back" href="../../">← Unit 1 words</a>
+  <a class="back" href="../../u2/">← Unit 2 words</a>
   <a class="back" href="../" style="margin-left:8px">All tests</a>
 </header>
 <main id="main"></main>
@@ -301,7 +301,7 @@
   function mark(node,ok){node.classList.remove('ok','bad');node.classList.add(ok?'ok':'bad');return ok?1:0;}
 
 
-  /* encouragement: a voice line plus applause, played when the test is checked */
+  /* encouragement: one of two praise lines plus applause, played when the test is checked */
   var praiseV=null, praiseA=null;
   function playPraise(perfect, any){
     if(!any) return;
@@ -310,7 +310,8 @@
       praiseA=new Audio(A+'applause.mp3'); praiseA.volume=perfect?0.95:0.55;
       var pa=praiseA.play(); if(pa&&pa.catch) pa.catch(function(){});
       if(praiseV){ try{praiseV.pause();praiseV.currentTime=0;}catch(e){} }
-      praiseV=new Audio(A+'praise-voice.mp3'); praiseV.volume=1;
+      var n=1+Math.floor(Math.random()*2);
+      praiseV=new Audio(A+'praise-'+n+'.mp3'); praiseV.volume=1;
       var pv=praiseV.play(); if(pv&&pv.catch) pv.catch(function(){});
     }catch(e){}
   }
