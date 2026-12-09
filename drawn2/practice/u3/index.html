@@ -41,6 +41,21 @@ main{padding:6px 14px 90px;max-width:760px;margin:0 auto}
 .fb .en{display:block;font:800 13px/1.2 inherit;margin-top:3px}
 .copybox{width:100%;min-height:64px;border:2px dashed var(--line);border-radius:12px;padding:10px;font:700 16px/1.4 inherit;color:var(--navy)}
 .src{margin:8px 0 0;font:600 11.5px/1.4 inherit;color:#8a8272}
+@media print{
+  body{background:#fff}
+  #toast,.fb,.btn,#retryMissed,.toolbar{display:none!important}
+  header{padding:0 0 6px}
+  h1{color:#1F3A63}
+  .ex{box-shadow:none;border:1.5px solid #ccc;page-break-inside:avoid}
+  .q{border:1.5px solid #ccc;background:#fff}
+  .chip{border:1.5px solid #999;color:#1F3A63;background:#fff}
+  .q.ok,.q.no{border-color:#ccc;background:#fff}
+  .chip.ok,.chip.no,.chip.right{background:#fff;color:#1F3A63;border:1.5px solid #999;box-shadow:none}
+  .chip.ok:after,.chip.no:after{content:""}
+  .src{color:#666}
+}
+.toolbar{display:flex;gap:8px;margin:10px 14px 0}
+.toolbar a,.toolbar button{flex:1 1 0;text-align:center;text-decoration:none;border:2px solid var(--green);background:#fff;color:var(--green);border-radius:14px;padding:13px 8px;font:800 14px/1 inherit}
 .btn{display:block;width:100%;margin-top:12px;background:var(--green);color:#fff;border:none;border-radius:14px;padding:16px;font:800 16px/1 inherit}
 .btn.alt{background:#fff;color:var(--green);border:2px solid var(--green)}
 .score{margin:14px 0 0;text-align:center;font:800 15px/1.2 inherit;color:var(--navy)}
@@ -55,6 +70,7 @@ footer{padding:0 16px 30px;text-align:center;font:600 12px/1.5 inherit;color:#8a
   <h1>Extra practice · Unit 3</h1>
   <p class="sub">Unit 3 extra practice · from the Final Revision</p>
 </header>
+<div class="toolbar"><button id="printBtn">Print</button><a id="pdfBtn" href="sheet.pdf" download>Save PDF</a></div>
 <main id="main"></main>
 <footer>Miss Reda · Connect Plus · Primary 1</footer>
 <script>
@@ -169,5 +185,6 @@ chk.onclick=function(){
   } else if(rb){ rb.style.display='none'; }
 };
 main.appendChild(chk); main.appendChild(out);
+document.getElementById('printBtn').onclick=function(){window.print();};
 </script>
 </body></html>
