@@ -91,7 +91,7 @@ var main=document.getElementById('main');
 function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 /* audio: created up front, unlocked on the first tap so a phone never blocks it */
 var AP=new Audio(A+'applause.mp3'); AP.preload='auto'; AP.volume=0.85;
-var WD=new Audio('../well-done.wav'); WD.preload='auto'; WD.volume=1;
+var WD=new Audio(A+'well-done.wav'); WD.preload='auto'; WD.volume=1;
 var NE=new Audio(A+'soft-no.mp3'); NE.preload='auto'; NE.volume=0.8;
 var wdReady=false, wdTried=false;
 WD.addEventListener('canplaythrough',function(){wdReady=true;});

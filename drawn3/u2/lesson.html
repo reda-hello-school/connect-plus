@@ -46,6 +46,10 @@ h2{margin:6px 0 2px;font-size:19px}
 .opt{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px 8px;font:700 14px/1.2 inherit;color:var(--navy);cursor:pointer;text-align:center}
 .opt.pic{padding:5px}
 .opt.pic img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+.opt.right{background:#fff;border:3px solid #14624F;color:#14624F;box-shadow:0 0 0 2px #D6EFE3}
+.fbp{display:block;margin-top:6px;font:800 12px/1.2 inherit;border-radius:9px;padding:4px 6px}
+.fbp.good{background:#E7F5F2;color:#14624F;border:2px solid #9BD9BC}
+.fbp.bad{background:#FDEBE6;color:#B3261E;border:2px solid #EFB3AD}
 .opt.ok{background:#E7F5F2;border-color:var(--teal);color:var(--teal)}
 .opt.no{background:#FDEBE6;border-color:var(--coral);color:var(--coral)}
 .opt[disabled]{cursor:default}
@@ -182,6 +186,11 @@ footer{padding:0 16px 30px;text-align:center;font:600 12px/1.5 inherit;color:#8a
     el.addEventListener('click',function(){ say(A+'s-'+el.dataset.k+'.mp3', el); });
   });
 
+  var FB_AP=new Audio(A+'applause.mp3'); FB_AP.preload='auto'; FB_AP.volume=.85;
+  var FB_WD=new Audio(A+'well-done.wav'); FB_WD.preload='auto'; FB_WD.volume=1;
+  var FB_NE=new Audio(A+'soft-no.mp3'); FB_NE.preload='auto'; FB_NE.volume=.8;
+  function fbPlay(a){ try{a.currentTime=0;a.play().catch(function(){});}catch(e){} }
+  function fbPill(el,txt,good){ var p=document.createElement('span'); p.className='fbp '+(good?'good':'bad'); p.textContent=txt; el.appendChild(p); }
   document.querySelectorAll('.practice').forEach(function(box){
     var rounds=JSON.parse(box.dataset.rounds);
     var i=0, right=0, locked=false;
@@ -218,8 +227,14 @@ footer{padding:0 16px 30px;text-align:center;font:600 12px/1.5 inherit;color:#8a
         b.onclick=function(){
           if(locked) return;
           var ok=(o===r.a);
-          if(ok){ b.classList.add('ok'); locked=true; right++; setTimeout(function(){ i++; show(); }, 620); }
-          else { b.classList.add('no'); b.disabled=true; }
+          if(ok){
+            b.classList.add('ok'); locked=true; right++; fbPill(b,'صح ✓',true);
+            fbPlay(FB_AP); fbPlay(FB_WD);
+            setTimeout(function(){ i++; show(); }, 1000);
+          } else {
+            b.classList.add('no'); b.disabled=true; fbPill(b,'غلط ✕',false); fbPlay(FB_NE);
+            [].forEach.call(optsEl.children,function(c){ if(String(c.dataset.v)===String(r.a)) c.classList.add('right'); });
+          }
         };
         optsEl.appendChild(b);
       });
