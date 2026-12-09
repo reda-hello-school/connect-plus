@@ -79,33 +79,6 @@
   function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f);}
 
 
-  var PHON={u1:['boy','bus','bag','pan','pen','pencil'],
-            u2:['ship','chair','child','short','teacher'],
-            u3:['throw','yellow','boat','coat','rope','nose']};
-  function tabs(){
-    var grid=document.querySelector('.grid'); if(!grid||!unit||!PHON[unit]) return;
-    var wrap=document.createElement('div'); wrap.className='cp-tabs';
-    var cards=[].slice.call(grid.querySelectorAll('.card'));
-    function show(which){
-      cards.forEach(function(c){
-        var isP=PHON[unit].indexOf(c.dataset.k)>=0;
-        c.style.display=(which==='all'||(which==='phon')===isP)?'':'none';
-      });
-      if(which==='lang'){cards.forEach(function(c){c.style.display='';});
-        var t=document.getElementById('tab-lang'); if(t) t.click();}
-      else{var w=document.getElementById('tab-words'); if(w) w.click();}
-      [].forEach.call(wrap.children,function(b){b.classList.toggle('on',b.dataset.v===which);});
-    }
-    [['words','كلمات'],['phon','حروف'],['lang','قواعد']].forEach(function(pair){
-      var b=document.createElement('button');b.textContent=pair[1];b.dataset.v=pair[0];
-      b.onclick=function(){show(pair[0]);};
-      wrap.appendChild(b);
-    });
-    var main=document.querySelector('main')||document.body;
-    main.insertBefore(wrap,main.firstChild);
-    show('words');
-  }
-
   ready(function(){
     var main=document.querySelector('main'); if(!main) return;
     var last=ls(K_LAST,null);
@@ -116,5 +89,5 @@
       main.insertBefore(a,main.firstChild);
     }
   });
-  ready(function(){bar();listenRepeat();tabs();});
+  ready(function(){bar();listenRepeat();});
 })();
