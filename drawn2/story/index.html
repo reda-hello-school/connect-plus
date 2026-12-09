@@ -79,8 +79,10 @@
     <li>9 Dec 2026: built from the book's own pages 28-29, checked against the publisher PDF. Page 28 is the Picture Dictionary with its ten items and their Arabic; page 29 is the Story Map (who, where, the plot in three steps, and the moral).</li>
     <li>The book prints no running story text on these two pages, so the narration reads exactly what is printed: the ten dictionary items, the Story Map lines and the moral. Nothing has been added to the story.</li>
     <li>The story questions are the thirteen tick-or-cross blocks printed on the book's story-questions sheet, all of them, in the book's order, two statements in each block (twenty-six statements in all).</li>
-    <li>9 Dec 2026, audit against pages 28-29: three statements were replaced. "The cat wants to eat the cake with the hen" is not printed in the book (the book says the animals want to help now), so it became "The cat wants to help now". Two statements repeated earlier ones word for word, so they became "The Little Red Hen grows the wheat" and "The cat, the dog and the mouse refuse to help", both printed on the map. Still thirteen blocks and twenty-six statements.</li>
-    <li>One box has no answer marked in the book: "The cat wants to eat the cake with the hen." This page marks it ✓, because the Story Map's End says the cat, the dog and the mouse want to help now.</li>
+    <li>9 Dec 2026, audit against the book: two Arabic meanings on page 28 were wrong. "grow" read نزرع ("we plant") and now reads زرع, as the book prints it; "eat" read ياكل without the hamza and now reads يأكل. Every other one of the ten items matched the book word for word.</li>
+    <li>9 Dec 2026, audit against the story-questions sheet: three statements had been rewritten away from the book's own words and are now printed exactly as the book prints them. Block 7 item 1 is "The cat wants to eat the cake with the hen." (the page had "The cat wants to help now."). Block 10 item 1 is "The mouse waters the plants to help the hen." (the page had "The Little Red Hen grows the wheat."). Block 12 item 2 is "The Little Red Hen waters the plants." (the page had "The cat, the dog and the mouse refuse to help."). Still thirteen blocks and twenty-six statements, in the book's order.</li>
+    <li>9 Dec 2026, audit against page 29: the moral's Arabic now reads يجب أن نساعد بعضنا البعض. exactly as the book prints it (it read يُنبغي أن نساعد بعضنا البعض).</li>
+    <li>The book prints the statements with empty boxes and marks no answer, so the answers are this page's own reading of the printed story. One of them can be read either way: "The cat wants to eat the cake with the hen." is marked ✗ here, because the Story Map's End says the hen makes the cake for herself and the others only want to help now. It is the one answer on this page worth a second look.</li>
     <li>The pictures are drawn for this app; the book's own artwork is not used.</li>
   </ul>
 </div>
@@ -92,7 +94,7 @@
 <script>
 var A = '../assets/';
 var DICT = [
-  ['grow','grow','نزرع'],['eat','eat','ياكل'],['cut','cut','يقطع / يحصد'],['flour','flour','دقيق'],
+  ['grow','grow','زرع'],['eat','eat','يأكل'],['cut','cut','يقطع / يحصد'],['flour','flour','دقيق'],
   ['plant','plant','نبات'],['help','help','يساعد'],['make flour','makeflour','يصنع دقيق'],
   ['water plants','waterplants','يروي النباتات'],['wheat','wheat','قمح'],['cake','cake','كيك']
 ];
@@ -110,12 +112,12 @@ var Q = [
   [['The Little Red Hen waters the plants.',true],['The dog cuts the wheat.',false]],
   [['The cat asks the Little Red Hen for help.',false],['The Little Red Hen makes a cake for herself.',true]],
   [['The Little Red Hen waters the plants.',true],['The cat helps the Little Red Hen make a cake.',false]],
-  [['The cat wants to help now.',true],['The mouse cuts the wheat to help the Little Red Hen.',false]],
+  [['The cat wants to eat the cake with the hen.',false],['The mouse cuts the wheat to help the Little Red Hen.',false]],
   [['The cat and the mouse help the hen.',false],['The Little Red Hen makes a cake.',true]],
   [['The dog and the cat grow some wheat to help the hen.',false],['The Little Red Hen asks her friends to help her.',true]],
-  [['The Little Red Hen grows the wheat.',true],['The cat and the dog make the flour.',false]],
+  [['The mouse waters the plants to help the hen.',false],['The cat and the dog make the flour.',false]],
   [['The Little Red Hen asks the mouse to help her.',true],['The cat helps the Little Red Hen make the flour.',false]],
-  [['The mouse wants to help the Little Red Hen.',true],['The cat, the dog and the mouse refuse to help.',true]],
+  [['The mouse wants to help the Little Red Hen.',true],['The Little Red Hen waters the plants.',true]],
   [['The Little Red Hen wants the mouse to help her.',true],['The cat and the Little Red Hen make the flour.',false]]
 ];
 var EN_NARRATION = "Picture dictionary. grow. eat. cut. flour. plant. help. make flour. water plants. wheat. cake. " +
@@ -227,7 +229,7 @@ PLOT.forEach(function(p){
 var mo = el('div','moral');
 mo.appendChild(el('div','lbl','The moral of the story · المغزى من القصة'));
 mo.appendChild(el('p',null,'We should help each other.'));
-mo.appendChild(el('div','arw','يُنبغي أن نساعد بعضنا البعض'));
+mo.appendChild(el('div','arw','يجب أن نساعد بعضنا البعض.'));
 m.appendChild(mo);
 main.appendChild(m);
 
