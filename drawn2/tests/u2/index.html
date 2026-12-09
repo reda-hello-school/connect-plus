@@ -19,7 +19,7 @@
   .ex{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 12px 14px;margin-bottom:12px}
   .ex h2{margin:0;font-size:15px;color:var(--navy);display:flex;gap:8px;align-items:baseline}
   .ex h2 .num{background:var(--coral);color:#fff;border-radius:8px;font-size:12px;padding:3px 7px;flex:0 0 auto}
-  .ar{margin:5px 0 10px;font-size:12px;color:#7A7263;direction:rtl;text-align:right}
+  .ar{margin:5px 0 10px;font-size:12px;color:#7A7263;text-align:left}
   .pic img{width:100%;display:block;object-fit:contain}
   .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   .q{border:1.5px solid var(--line);border-radius:14px;padding:8px;background:#FCFAF6}
@@ -98,36 +98,36 @@
 (function(){
   var A='../../assets/';
   var D=[
-    {n:1,en:'Listen and write the missing sounds.',ar:'اسمع واكتب الصوت الناقص',type:'letter',items:[
+    {n:1,en:'Listen and write the missing sounds.',ar:'Write the missing letter.',type:'letter',items:[
       {img:'ship',pre:'',post:'ip',ans:'sh',chips:['sh','ch'],audio:'ship'},
       {img:'chair',pre:'',post:'air',ans:'ch',chips:['sh','ch'],audio:'chair'},
       {img:'child',pre:'',post:'ild',ans:'ch',chips:['sh','ch'],audio:'child'},
       {img:'short',pre:'',post:'ort',ans:'sh',chips:['sh','ch'],audio:'short'}]},
-    {n:2,en:'Read and match with the correct picture.',ar:'اقرأ ووصل بالصورة الصحيحة',type:'match',
+    {n:2,en:'Read and match with the correct picture.',ar:'Match the sentence to the picture.',type:'match',
       pairs:[{s:'I tidy my toys.',img:'tidy'},{s:'He is tall.',img:'tall'},{s:'She is my grandma.',img:'grandma'},{s:'They shake hands.',img:'shakehands'}],
       order:[2,1,3,0]},
-    {n:3,en:'Read and circle.',ar:'اقرأ وضع دائرة',type:'choose',items:[
+    {n:3,en:'Read and circle.',ar:'Circle the right word.',type:'choose',items:[
       {img:'grandpa',pre:'This is my',a:'sister',b:'grandpa',post:'.',ans:'grandpa'},
       {img:'tall',pre:'He is',a:'short',b:'tall',post:'.',ans:'tall'},
       {img:'makemybed',pre:'I',a:'make',b:'play',post:'my bed.',ans:'make'},
       {img:'family',pre:'I love my',a:'toys',b:'family',post:'.',ans:'family'}]},
-    {n:4,en:'Read and tick or cross.',ar:'اقرأ وضع علامة صح ✓ أو خطأ ✗',type:'tf',items:[
+    {n:4,en:'Read and tick or cross.',ar:'Tick ✓ or cross ✗.',type:'tf',items:[
       {s:'The Little Red Hen waters the plants.',ans:'tick'},
       {s:'The mouse helps the Little Red Hen.',ans:'cross'}]},
-    {n:5,en:'Choose the correct answer.',ar:'اختر الإجابة الصحيحة',type:'choose',plain:true,items:[
+    {n:5,en:'Choose the correct answer.',ar:'Choose the right word.',type:'choose',plain:true,items:[
       {pre:'Does she',a:'have',b:'has',post:'a cousin ?',ans:'have'},
       {pre:'',a:'This',b:'These',post:'is my grandpa.',ans:'This'},
       {pre:'',a:'Do',b:'Does',post:'you help at home?',ans:'Do'},
       {pre:'These are my',a:'cousin',b:'cousins',post:'.',ans:'cousins'}]},
-    {n:6,en:'Write the words in order.',ar:'رتب الكلمات',type:'build',items:[
+    {n:6,en:'Write the words in order.',ar:'Put the words in order.',type:'build',items:[
       {chips:['Ali','Does','have','uncles','two','?'],ans:'Does Ali have two uncles ?'},
       {chips:['dad','kind','My','is.'],ans:'My dad is kind.'}]},
-    {n:7,en:'Complete the missing letter.',ar:'أكمل الحرف الناقص',type:'letter',items:[
+    {n:7,en:'Complete the missing letter.',ar:'Write the missing letter.',type:'letter',items:[
       {img:'uncle',pre:'un',post:'le',ans:'c',chips:['c','k','g']},
       {img:'brother',pre:'brot',post:'er',ans:'h',chips:['h','n','r']},
       {img:'aunt',pre:'au',post:'t',ans:'n',chips:['n','m','r']},
       {img:'garden',pre:'ga',post:'den',ans:'r',chips:['r','l','n']}]},
-    {n:8,en:'Copy the following sentence.',ar:'انسخ الجملة',type:'copy',text:'Everyone in the family helps.'}
+    {n:8,en:'Copy the following sentence.',ar:'Copy the sentence.',type:'copy',text:'Everyone in the family helps.'}
   ];
   var state={letter:{},opt:{},tf:{},build:{},match:{sel:null,pairs:{}},copy:''};
   var main=document.getElementById('main');
@@ -306,7 +306,7 @@
   function norm(s){return (s||'').toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();}
   function mark(node,ok){if(!node)return ok?1:0;node.classList.remove('ok','bad');node.classList.add(ok?'ok':'bad');
     var p=node.querySelector('.fbpill'); if(!p){p=document.createElement('div');p.className='fbpill';node.appendChild(p);}
-    p.className='fbpill '+(ok?'good':'bad'); p.textContent=ok?'صح ✓':'غلط ✕';
+    p.className='fbpill '+(ok?'good':'bad'); p.textContent=ok?'✓ Correct':'✕ Try again';
     return ok?1:0;}
 
 
@@ -411,7 +411,7 @@ function go(){ var m=document.getElementById('main'); if(!m) return;
   setTimeout(function(){ el.style.boxShadow=''; },1500); }
 window.addEventListener('load',function(){ setTimeout(go,60); }); window.addEventListener('hashchange',go);
 })();</script>
-<a href="../../nav.html" style="position:fixed;left:14px;bottom:14px;z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ الأقسام</a>
+<a href="../../nav.html" style="position:fixed;left:14px;bottom:14px;z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ Sections</a>
 <script src="../../../drawn2/cp/cp.js"></script>
 </body>
 </html>

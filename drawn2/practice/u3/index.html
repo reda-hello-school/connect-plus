@@ -11,12 +11,12 @@
 body{margin:0;background:var(--page);color:var(--navy);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 header{padding:20px 16px 10px;text-align:center}
 h1{margin:0;font:800 20px/1.2 inherit;color:var(--gold)}
-.sub{margin:6px 0 0;font:700 13px/1.4 inherit;direction:rtl}
+.sub{margin:6px 0 0;font:700 13px/1.4 inherit}
 main{padding:6px 14px 90px;max-width:760px;margin:0 auto}
 .ex{background:#fff;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 4px 12px rgba(31,58,99,.07)}
 .ex h2{margin:0;font:800 15px/1.25 inherit;display:flex;gap:8px;align-items:baseline}
 .ex h2 .num{color:var(--gold)}
-.ex .ar{margin:5px 0 10px;font:700 12.5px/1.4 inherit;color:var(--meta);direction:rtl;text-align:right}
+.ex .ar{margin:5px 0 10px;font:700 12.5px/1.4 inherit;color:var(--meta)}
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .q{background:#FCFAF6;border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center;transition:border-color .15s,background .15s}
 .q img{width:100%;max-height:96px;object-fit:contain}
@@ -52,14 +52,14 @@ footer{padding:0 16px 30px;text-align:center;font:600 12px/1.5 inherit;color:#8a
 <div id="toast">Well done! 🎉</div>
 <header>
   <h1>Extra practice · Unit 3</h1>
-  <p class="sub">تمارين زيادة على الوحدة الثالثة · من مراجعة الكتاب</p>
+  <p class="sub">Unit 3 extra practice · from the Final Revision</p>
 </header>
 <main id="main"></main>
 <footer>Miss Reda · Connect Plus · Primary 1</footer>
 <script>
 var A='../../assets/';
 var D=[
- {n:1,en:'Complete the missing letter.',ar:'أكمل الحرف الناقص',type:'letter',items:[
+ {n:1,en:'Complete the missing letter.',ar:'Write the missing letter.',type:'letter',items:[
    {img:'yellow',pre:'ye',post:'ow',ans:'l',chips:['l','r','n'],src:'من المراجعة ص٥٢'},
    {img:'table',pre:'tab',post:'e',ans:'l',chips:['r','n','l'],src:'من المراجعة ص٥٢'},
    {img:'',pre:'flo',post:'er',ans:'w',chips:['n','w','r'],src:'من المراجعة ص٣٩'}]}
@@ -103,12 +103,12 @@ function letterQ(it,key){
       unlock(); if(done)return; done=true;
       var right=(c===it.ans);
       if(right){ b.className='chip ok'; q.className='q ok';
-        fb.className='fb on good'; fb.innerHTML='<span class="key">✓ صح</span><span class="en">Well done!</span>'; cheer();
+        fb.className='fb on good'; fb.innerHTML='<span class="key">✓ Correct</span><span class="en">Well done!</span>'; cheer();
       }else{
         b.className='chip no'; q.className='q no';
         [].forEach.call(ch.children,function(x){ if(x.textContent===it.ans) x.className='chip right'; });
         fb.className='fb on bad';
-        fb.innerHTML='<span class="key">✕ غلط</span><span class="en">الصح: '+it.ans+'</span>'; nope();
+        fb.innerHTML='<span class="key">✕ Try again</span><span class="en">Answer: '+it.ans+'</span>'; nope();
       }
     };
     ch.appendChild(b);
@@ -123,14 +123,14 @@ D.forEach(function(ex){
   if(ex.type==='copy'){
     ex.items.forEach(function(it){
       var q=h('div','q'); q.appendChild(h('div','word',it.text));
-      var ta=h('textarea','copybox'); ta.placeholder='اكتبي الجملة هنا'; q.appendChild(ta);
+      var ta=h('textarea','copybox'); ta.placeholder='Write the sentence here'; q.appendChild(ta);
       var fb=h('div','fb'); q.appendChild(fb); q.appendChild(h('p','src',it.src));
       q._ta=ta; q._fb=fb; q._ans=it.text; box.appendChild(q);
     });
   }
   main.appendChild(box);
 });
-var chk=h('button','btn','تحقق'); var out=h('p','score','');
+var chk=h('button','btn','Check'); var out=h('p','score','');
 chk.onclick=function(){
   unlock();
   var right=0,total=0;
@@ -140,8 +140,8 @@ chk.onclick=function(){
       total++;
       var v=(q._ta.value||'').trim().replace(/\s+/g,' ').toLowerCase();
       var ok=(v===q._ans.toLowerCase());
-      if(ok){right++;q.className='q ok';fb.className='fb on good';fb.innerHTML='<span class="key">✓ صح</span><span class="en">Well done!</span>';cheer();}
-      else{q.className='q no';fb.className='fb on bad';fb.innerHTML='<span class="key">✕ غلط</span><span class="en">الصح: '+q._ans+'</span>';nope();}
+      if(ok){right++;q.className='q ok';fb.className='fb on good';fb.innerHTML='<span class="key">✓ Correct</span><span class="en">Well done!</span>';cheer();}
+      else{q.className='q no';fb.className='fb on bad';fb.innerHTML='<span class="key">✕ Try again</span><span class="en">Answer: '+q._ans+'</span>';nope();}
     }else if(fb&&fb.classList.contains('on')){
       total++; if(fb.classList.contains('good'))right++;
     }

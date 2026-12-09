@@ -115,7 +115,7 @@
       [].forEach.call(bar.children,function(b){b.classList.toggle('on',b.dataset.v===which);});
     }
     if(!bar.children.length){
-      [['words','كلمات'],['phon','حروف'],['lang','قواعد']].forEach(function(pair){
+      [['words','Words'],['phon','Phonics'],['lang','Grammar']].forEach(function(pair){
         var b=document.createElement('button'); b.textContent=pair[1]; b.dataset.v=pair[0];
         b.onclick=function(){ show(pair[0]); };
         bar.appendChild(b);

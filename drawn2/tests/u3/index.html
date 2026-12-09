@@ -19,7 +19,7 @@
   .ex{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 12px 14px;margin-bottom:12px}
   .ex h2{margin:0;font-size:15px;color:var(--navy);display:flex;gap:8px;align-items:baseline}
   .ex h2 .num{background:var(--coral);color:#fff;border-radius:8px;font-size:12px;padding:3px 7px;flex:0 0 auto}
-  .ar{margin:5px 0 10px;font-size:12px;color:#7A7263;direction:rtl;text-align:right}
+  .ar{margin:5px 0 10px;font-size:12px;color:#7A7263;text-align:left}
   .pic img{width:100%;display:block;object-fit:contain}
   .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   .q{border:1.5px solid var(--line);border-radius:14px;padding:8px;background:#FCFAF6}
@@ -97,36 +97,36 @@
 (function(){
   var A='../../assets/';
   var D=[
-    {n:1,en:'Listen and write the missing sounds.',ar:'اسمع واكتب الصوت الناقص',type:'letter',items:[
+    {n:1,en:'Listen and write the missing sounds.',ar:'Write the missing letter.',type:'letter',items:[
       {img:'coat',pre:'c',post:'t',ans:'oa',chips:['oa','ow'],audio:'coat'},
       {img:'throw',pre:'thr',post:'',ans:'ow',chips:['ow','oa'],audio:'throw'},
       {img:'rope',pre:'r',post:'pe',ans:'o',chips:['o','a','e'],audio:'rope'},
       {img:'boat',pre:'b',post:'t',ans:'oa',chips:['oa','ow'],audio:'boat'}]},
-    {n:2,en:'Read and match with the correct picture.',ar:'اقرأ ووصل بالصورة الصحيحة',type:'match',
+    {n:2,en:'Read and match with the correct picture.',ar:'Match the sentence to the picture.',type:'match',
       pairs:[{s:"It's a whiteboard.",img:'whiteboard'},{s:"It's an eraser.",img:'eraser'},{s:'I play on the slide.',img:'slide'},{s:'I ride a bike.',img:'bike'}],
       order:[3,1,0,2]},
-    {n:3,en:'Read and circle.',ar:'اقرأ وضع دائرة',type:'choose',items:[
+    {n:3,en:'Read and circle.',ar:'Circle the right word.',type:'choose',items:[
       {img:'ruler',pre:"It's a",a:'pencil',b:'ruler',post:'.',ans:'ruler'},
       {img:'bakery',pre:'It is a',a:'school',b:'bakery',post:'.',ans:'bakery'},
       {img:'swing',pre:'I play on the',a:'swing',b:'rope',post:'.',ans:'swing'},
       {img:'playground',pre:"It's a",a:'playground',b:'classroom',post:'.',ans:'playground'}]},
-    {n:4,en:'Read and tick or cross.',ar:'اقرأ وضع علامة صح ✓ أو خطأ ✗',type:'tf',items:[
+    {n:4,en:'Read and tick or cross.',ar:'Tick ✓ or cross ✗.',type:'tf',items:[
       {s:'The dog helps the Little Red Hen make the flour.',ans:'cross'},
       {s:'The mouse cuts the wheat.',ans:'cross'}]},
-    {n:5,en:'Choose the correct answer.',ar:'اختر الإجابة الصحيحة',type:'choose',plain:true,items:[
+    {n:5,en:'Choose the correct answer.',ar:'Choose the right word.',type:'choose',plain:true,items:[
       {pre:'',a:'What',b:'Who',post:'is this? - It is a table.',ans:'What'},
       {pre:'I',a:'listening',b:'listen',post:'to my teacher.',ans:'listen'},
       {pre:'',a:"Don't",b:"Isn't",post:'eat in the classroom.',ans:"Don't"},
       {pre:'We',a:'looks',b:'look',post:'at pictures.',ans:'look'}]},
-    {n:6,en:'Write the words in order.',ar:'رتب الكلمات',type:'build',items:[
+    {n:6,en:'Write the words in order.',ar:'Put the words in order.',type:'build',items:[
       {chips:['at','We','the park','play'],ans:'We play at the park'},
       {chips:['coach','our','We','listen to'],ans:'We listen to our coach'}]},
-    {n:7,en:'Complete the missing letter.',ar:'أكمل الحرف الناقص',type:'letter',items:[
+    {n:7,en:'Complete the missing letter.',ar:'Write the missing letter.',type:'letter',items:[
       {img:'sharpener',pre:'shar',post:'ener',ans:'p',chips:['p','b','t']},
       {img:'eat',pre:'e',post:'t',ans:'a',chips:['a','e','i']},
       {img:'chair',pre:'ch',post:'ir',ans:'a',chips:['a','e','i']},
       {img:'litter',pre:'l',post:'tter',ans:'i',chips:['i','e','a']}]},
-    {n:8,en:'Copy the following sentence.',ar:'انسخ الجملة',type:'copy',text:'We buy fruit at the market.'}
+    {n:8,en:'Copy the following sentence.',ar:'Copy the sentence.',type:'copy',text:'We buy fruit at the market.'}
   ];
   var state={letter:{},opt:{},tf:{},build:{},match:{sel:null,pairs:{}},copy:''};
   var main=document.getElementById('main');
@@ -305,7 +305,7 @@
   function norm(s){return (s||'').toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();}
   function mark(node,ok){if(!node)return ok?1:0;node.classList.remove('ok','bad');node.classList.add(ok?'ok':'bad');
     var p=node.querySelector('.fbpill'); if(!p){p=document.createElement('div');p.className='fbpill';node.appendChild(p);}
-    p.className='fbpill '+(ok?'good':'bad'); p.textContent=ok?'صح ✓':'غلط ✕';
+    p.className='fbpill '+(ok?'good':'bad'); p.textContent=ok?'✓ Correct':'✕ Try again';
     return ok?1:0;}
 
 
@@ -410,7 +410,7 @@ function go(){ var m=document.getElementById('main'); if(!m) return;
   setTimeout(function(){ el.style.boxShadow=''; },1500); }
 window.addEventListener('load',function(){ setTimeout(go,60); }); window.addEventListener('hashchange',go);
 })();</script>
-<a href="../../nav.html" style="position:fixed;left:14px;bottom:14px;z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ الأقسام</a>
+<a href="../../nav.html" style="position:fixed;left:14px;bottom:14px;z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ Sections</a>
 <script src="../../../drawn2/cp/cp.js"></script>
 </body>
 </html>

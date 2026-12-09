@@ -19,7 +19,7 @@
   .ex{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 12px 14px;margin-bottom:12px}
   .ex h2{margin:0;font-size:15px;color:var(--navy);display:flex;gap:8px;align-items:baseline}
   .ex h2 .num{background:var(--coral);color:#fff;border-radius:8px;font-size:12px;padding:3px 7px;flex:0 0 auto}
-  .ar{margin:5px 0 10px;font-size:12px;color:#7A7263;direction:rtl;text-align:right}
+  .ar{margin:5px 0 10px;font-size:12px;color:#7A7263;text-align:left}
   .pic img{width:100%;display:block;object-fit:contain}
   .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   .q{border:1.5px solid var(--line);border-radius:14px;padding:8px;background:#FCFAF6}
@@ -97,36 +97,36 @@
 (function(){
   var A='../../assets/';
   var D=[
-    {n:1,en:'Listen and write the missing sounds.',ar:'اسمع واكتب الحرف الناقص',type:'letter',items:[
+    {n:1,en:'Listen and write the missing sounds.',ar:'Write the missing letter.',type:'letter',items:[
       {img:'bus',pre:'',post:'us',ans:'b',chips:['b','p'],audio:'bus'},
       {img:'bag',pre:'',post:'ag',ans:'b',chips:['b','p'],audio:'bag'},
       {img:'pan',pre:'',post:'an',ans:'p',chips:['b','p'],audio:'pan'},
       {img:'pen',pre:'',post:'en',ans:'p',chips:['b','p'],audio:'pen'}]},
-    {n:2,en:'Read and match with the correct picture.',ar:'اقرأ ووصل بالصورة الصحيحة',type:'match',
+    {n:2,en:'Read and match with the correct picture.',ar:'Match the sentence to the picture.',type:'match',
       pairs:[{s:'She has blond hair.',img:'blondgirl'},{s:'I have curly hair.',img:'curlyhair'},{s:'We play together.',img:'playtogether'},{s:'The mouse is small.',img:'mouse'}],
       order:[2,3,0,1]},
-    {n:3,en:'Read and circle.',ar:'اقرأ وضع دائرة',type:'choose',items:[
+    {n:3,en:'Read and circle.',ar:'Circle the right word.',type:'choose',items:[
       {img:'greeneyes',pre:'I have',a:'green',b:'brown',post:'eyes.',ans:'green'},
       {img:'glasses',pre:'He wears',a:'glasses',b:'bags',post:'.',ans:'glasses'},
       {img:'baby',pre:'Nader is a',a:'teenager',b:'baby',post:'.',ans:'baby'},
       {img:'sharetoys',pre:'We',a:'share',b:'say',post:'toys.',ans:'share'}]},
-    {n:4,en:'Read and tick or cross.',ar:'اقرأ وضع علامة صح ✓ أو خطأ ✗',type:'tf',items:[
+    {n:4,en:'Read and tick or cross.',ar:'Tick ✓ or cross ✗.',type:'tf',items:[
       {s:'The Little Red Hen wants to grow some wheat.',ans:'tick'},
       {s:'The cat helps the Little Red Hen.',ans:'cross'}]},
-    {n:5,en:'Choose the correct answer.',ar:'اختر الإجابة الصحيحة',type:'choose',plain:true,items:[
+    {n:5,en:'Choose the correct answer.',ar:'Choose the right word.',type:'choose',plain:true,items:[
       {pre:'I',a:'have',b:'has',post:'blue eyes.',ans:'have'},
       {pre:'',a:'His',b:'Her',post:'name is Salma.',ans:'Her'},
       {pre:'She',a:'have',b:'has',post:'straight hair.',ans:'has'},
       {pre:'',a:'My',b:'I',post:'name is Ali.',ans:'My'}]},
-    {n:6,en:'Write the words in order.',ar:'رتب الكلمات',type:'build',items:[
+    {n:6,en:'Write the words in order.',ar:'Put the words in order.',type:'build',items:[
       {chips:['you?','old','How','are'],ans:'How old are you?'},
       {chips:['name','My','is','Ramy.'],ans:'My name is Ramy.'}]},
-    {n:7,en:'Complete the missing letter.',ar:'أكمل الحرف الناقص',type:'letter',items:[
+    {n:7,en:'Complete the missing letter.',ar:'Write the missing letter.',type:'letter',items:[
       {img:'teen',pre:'tee',post:'ager',ans:'n',chips:['n','o','u']},
       {img:'lion',pre:'li',post:'n',ans:'o',chips:['o','u','m']},
       {img:'mouse',pre:'mo',post:'se',ans:'u',chips:['u','n','m']},
       {img:'smile',pre:'s',post:'ile',ans:'m',chips:['m','o','n']}]},
-    {n:8,en:'Copy the following sentence.',ar:'انسخ الجملة',type:'copy',text:'I can make friends.'}
+    {n:8,en:'Copy the following sentence.',ar:'Copy the sentence.',type:'copy',text:'I can make friends.'}
   ];
   var state={letter:{},opt:{},tf:{},build:{},match:{sel:null,pairs:{}},copy:''};
   var main=document.getElementById('main');
@@ -305,7 +305,7 @@
   function norm(s){return (s||'').toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();}
   function mark(node,ok){if(!node)return ok?1:0;node.classList.remove('ok','bad');node.classList.add(ok?'ok':'bad');
     var p=node.querySelector('.fbpill'); if(!p){p=document.createElement('div');p.className='fbpill';node.appendChild(p);}
-    p.className='fbpill '+(ok?'good':'bad'); p.textContent=ok?'صح ✓':'غلط ✕';
+    p.className='fbpill '+(ok?'good':'bad'); p.textContent=ok?'✓ Correct':'✕ Try again';
     return ok?1:0;}
 
 
@@ -410,7 +410,7 @@ function go(){ var m=document.getElementById('main'); if(!m) return;
   setTimeout(function(){ el.style.boxShadow=''; },1500); }
 window.addEventListener('load',function(){ setTimeout(go,60); }); window.addEventListener('hashchange',go);
 })();</script>
-<a href="../../nav.html" style="position:fixed;left:14px;bottom:14px;z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ الأقسام</a>
+<a href="../../nav.html" style="position:fixed;left:14px;bottom:14px;z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ Sections</a>
 <script src="../../../drawn2/cp/cp.js"></script>
 </body>
 </html>

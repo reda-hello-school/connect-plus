@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FBF6E9">
-<title>Unit 2 · التدريبات</title>
+<title>Unit 2 · Practice</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--navy:#1F3A63;--teal:#14624F;--coral:#B3261E;--line:#EFE6D2;--page:#FBF6E9;--meta:#6b6558}
@@ -17,11 +17,11 @@ a.back{display:inline-block;margin-top:10px;color:#fff;text-decoration:none;back
 main{padding:14px 14px 60px;max-width:620px;margin:0 auto}
 .card{background:#fff;border-radius:20px;padding:15px;margin:0 0 14px;box-shadow:0 4px 14px rgba(31,58,99,.08)}
 .card h2{margin:0 0 2px;font:800 17px/1.25 inherit}
-.card .ar{margin:0 0 10px;font:700 12.5px/1.4 inherit;color:var(--meta);direction:rtl;text-align:right}
+.card .ar{margin:0 0 10px;font:700 12.5px/1.4 inherit;color:var(--meta)}
 .pcount{font:800 12.5px/1 inherit;color:var(--meta)}
 .bar{height:9px;background:#F0E7D2;border-radius:999px;overflow:hidden;margin:8px 0 12px}
 .fill{height:100%;background:linear-gradient(90deg,#14624F,#2A9D8F);border-radius:999px;transition:width .3s}
-.q{font:800 15px/1.35 inherit;text-align:center;direction:rtl;margin:0 0 8px;min-height:20px}
+.q{font:800 15px/1.35 inherit;text-align:center;margin:0 0 8px;min-height:20px}
 .spk{display:block;margin:0 auto 10px;border:none;background:var(--navy);color:#fff;border-radius:12px;padding:11px 16px;font:800 13.5px/1 inherit}
 .spk.hidden{display:none}
 .pic{text-align:center}
@@ -51,18 +51,18 @@ footer{padding:0 16px 26px;text-align:center;font:600 12px/1.5 inherit;color:#8a
 <body>
 <div id="toast">Well done! 🎉</div>
 <header>
-  <p class="kicker">Unit 2 · التدريبات</p>
-  <h1>Unit 2 · التدريبات</h1>
-  <p class="by">تمارين الوحدة كاملة، كل درس لوحده</p>
-  <a class="back" href="lesson.html">‹ الشرح</a>
-  <a class="back" href="index.html">‹ الأقسام</a>
+  <p class="kicker">Unit 2 · Practice</p>
+  <h1>Unit 2 · Practice</h1>
+  <p class="by">All the unit practice, one lesson at a time</p>
+  <a class="back" href="lesson.html">‹ Lesson</a>
+  <a class="back" href="index.html">‹ Sections</a>
 </header>
 <main id="main"></main>
 <footer>Miss Reda · Connect Plus · Primary 1</footer>
 <script src="../../drawn2/cp/cp.js"></script>
 <script>
 var A='../../drawn2/assets/';
-var ROUNDS=[{"title": "Meet my family", "ar": "اختار الإجابة الصح", "rounds": [{"type": "pic", "q": "grandma", "a": "grandma", "opts": ["grandma", "mom", "sister", "baby"]}, {"type": "pic", "q": "grandpa", "a": "grandpa", "opts": ["grandpa", "dad", "brother", "me"]}, {"type": "word", "q": "tidy", "a": "tidy", "opts": ["tidy", "help", "pull", "play"]}, {"type": "word", "q": "makemybed", "a": "make my bed", "opts": ["make my bed", "tidy", "help", "play"]}, {"type": "read", "img": "turnip", "a": "turnip", "opts": ["turnip", "big", "small"]}, {"type": "read", "img": "baby", "a": "baby", "opts": ["baby", "me", "sister"]}]}, {"title": "sh · /ʃ/", "ar": "اختار الإجابة الصح", "rounds": [{"type": "pic", "q": "ship", "a": "ship", "opts": ["ship", "chair", "child", "teacher"]}, {"type": "word", "q": "short", "a": "short", "opts": ["short", "ship", "shake hands", "child"]}, {"type": "pic", "q": "shakehands", "a": "shakehands", "opts": ["shakehands", "ship", "chair", "child"]}, {"type": "read", "img": "ship", "a": "ship", "opts": ["ship", "chair", "child"]}, {"type": "read", "img": "shorthair", "a": "short", "opts": ["short", "chair", "teacher"]}]}, {"title": "ch · /tʃ/", "ar": "اختار الإجابة الصح", "rounds": [{"type": "pic", "q": "teacher", "a": "teacher", "opts": ["teacher", "child", "chair", "ship"]}, {"type": "pic", "q": "child", "a": "child", "opts": ["child", "chair", "teacher", "short"]}, {"type": "word", "q": "chair", "a": "chair", "opts": ["chair", "child", "teacher", "ship"]}, {"type": "read", "img": "teacher", "a": "teacher", "opts": ["teacher", "child", "chair"]}, {"type": "read", "img": "chair", "a": "chair", "opts": ["chair", "child", "ship"]}]}, {"title": "Who is this?", "ar": "اختار الإجابة الصح", "rounds": [{"type": "qa", "q": "whosthis", "a": "This is my sister.", "opts": ["This is my sister.", "These are my cousins.", "Yes, I do."]}, {"type": "qa", "q": "thisismysister", "a": "These are my cousins.", "opts": ["These are my cousins.", "This is my sister.", "No, I do not."]}, {"type": "gram", "s": "___ is my sister.", "a": "This", "opts": ["This", "These"]}, {"type": "gram", "s": "___ are my cousins.", "a": "These", "opts": ["These", "This"]}]}, {"title": "Do you have ...?", "ar": "اختار الإجابة الصح", "rounds": [{"type": "qa", "q": "doyouhaveasister", "a": "Yes, I do.", "opts": ["Yes, I do.", "This is my sister.", "These are my cousins."]}, {"type": "gram", "s": "Do you ___ a sister?", "a": "have", "opts": ["have", "has"]}, {"type": "gram", "s": "Does she ___ a sister?", "a": "have", "opts": ["have", "has"]}, {"type": "gram", "s": "Yes, I ___.", "a": "do", "opts": ["do", "does"]}]}];
+var ROUNDS=[{"title": "Meet my family", "ar": "Choose the right answer.", "rounds": [{"type": "pic", "q": "grandma", "a": "grandma", "opts": ["grandma", "mom", "sister", "baby"]}, {"type": "pic", "q": "grandpa", "a": "grandpa", "opts": ["grandpa", "dad", "brother", "me"]}, {"type": "word", "q": "tidy", "a": "tidy", "opts": ["tidy", "help", "pull", "play"]}, {"type": "word", "q": "makemybed", "a": "make my bed", "opts": ["make my bed", "tidy", "help", "play"]}, {"type": "read", "img": "turnip", "a": "turnip", "opts": ["turnip", "big", "small"]}, {"type": "read", "img": "baby", "a": "baby", "opts": ["baby", "me", "sister"]}]}, {"title": "sh · /ʃ/", "ar": "Choose the right answer.", "rounds": [{"type": "pic", "q": "ship", "a": "ship", "opts": ["ship", "chair", "child", "teacher"]}, {"type": "word", "q": "short", "a": "short", "opts": ["short", "ship", "shake hands", "child"]}, {"type": "pic", "q": "shakehands", "a": "shakehands", "opts": ["shakehands", "ship", "chair", "child"]}, {"type": "read", "img": "ship", "a": "ship", "opts": ["ship", "chair", "child"]}, {"type": "read", "img": "shorthair", "a": "short", "opts": ["short", "chair", "teacher"]}]}, {"title": "ch · /tʃ/", "ar": "Choose the right answer.", "rounds": [{"type": "pic", "q": "teacher", "a": "teacher", "opts": ["teacher", "child", "chair", "ship"]}, {"type": "pic", "q": "child", "a": "child", "opts": ["child", "chair", "teacher", "short"]}, {"type": "word", "q": "chair", "a": "chair", "opts": ["chair", "child", "teacher", "ship"]}, {"type": "read", "img": "teacher", "a": "teacher", "opts": ["teacher", "child", "chair"]}, {"type": "read", "img": "chair", "a": "chair", "opts": ["chair", "child", "ship"]}]}, {"title": "Who is this?", "ar": "Choose the right answer.", "rounds": [{"type": "qa", "q": "whosthis", "a": "This is my sister.", "opts": ["This is my sister.", "These are my cousins.", "Yes, I do."]}, {"type": "qa", "q": "thisismysister", "a": "These are my cousins.", "opts": ["These are my cousins.", "This is my sister.", "No, I do not."]}, {"type": "gram", "s": "___ is my sister.", "a": "This", "opts": ["This", "These"]}, {"type": "gram", "s": "___ are my cousins.", "a": "These", "opts": ["These", "This"]}]}, {"title": "Do you have ...?", "ar": "Choose the right answer.", "rounds": [{"type": "qa", "q": "doyouhaveasister", "a": "Yes, I do.", "opts": ["Yes, I do.", "This is my sister.", "These are my cousins."]}, {"type": "gram", "s": "Do you ___ a sister?", "a": "have", "opts": ["have", "has"]}, {"type": "gram", "s": "Does she ___ a sister?", "a": "have", "opts": ["have", "has"]}, {"type": "gram", "s": "Yes, I ___.", "a": "do", "opts": ["do", "does"]}]}];
 var main=document.getElementById('main');
 function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 var AP=new Audio(A+'applause.mp3'); AP.preload='auto'; AP.volume=.85;
@@ -77,38 +77,38 @@ document.addEventListener('click',unlock,{once:true});
 function cheer(){toast.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('on');},1300);play(AP);play(WD);}
 ROUNDS.forEach(function(block,bi){
   var card=h('div','card'); card.id='p-'+(bi+1);
-  card.appendChild(h('h2',null,'تمرين '+(bi+1)+' · '+block.title));
-  card.appendChild(h('p','ar',block.ar||'اختار الإجابة الصح'));
+  card.appendChild(h('h2',null,'Practice '+(bi+1)+' · '+block.title));
+  card.appendChild(h('p','ar',block.ar||'Choose the right answer.'));
   var pc=h('p','pcount'); card.appendChild(pc);
   var bar=h('div','bar'); var fill=h('div','fill'); bar.appendChild(fill); card.appendChild(bar);
   var qEl=h('p','q'); card.appendChild(qEl);
-  var spkBtn=h('button','spk','🔊 اسمع'); spkBtn.classList.add('hidden'); card.appendChild(spkBtn);
+  var spkBtn=h('button','spk','🔊 Listen'); spkBtn.classList.add('hidden'); card.appendChild(spkBtn);
   var picWrap=h('div','pic'); card.appendChild(picWrap);
   var optsEl=h('div','opts'); card.appendChild(optsEl);
   var doneEl=h('div','done hidden'); card.appendChild(doneEl);
-  var again=h('button','again','أعد التمرين'); again.classList.add('hidden'); card.appendChild(again);
+  var again=h('button','again','Practice again'); again.classList.add('hidden'); card.appendChild(again);
   main.appendChild(card);
   var rounds=block.rounds, i=0, right=0, locked=false;
   function sayIt(k){ spk.pause(); spk.currentTime=0; spk.src=A+k+'.mp3'; spk.play().catch(function(){}); }
   function finish(){
     optsEl.innerHTML=''; picWrap.innerHTML=''; spkBtn.classList.add('hidden');
     doneEl.classList.remove('hidden');
-    doneEl.textContent='خلصت التمرين · '+right+' من '+rounds.length;
+    doneEl.textContent='Finished · '+right+' of '+rounds.length;
     again.classList.remove('hidden');
     if(right===rounds.length){ cheer(); } else { play(NE); }
   }
   function show(){
     if(i>=rounds.length){ finish(); return; }
     var r=rounds[i]; locked=false;
-    pc.textContent='سؤال '+(i+1)+' من '+rounds.length;
+    pc.textContent='Question '+(i+1)+' of '+rounds.length;
     fill.style.width=(i/rounds.length*100)+'%';
     picWrap.innerHTML=''; optsEl.innerHTML='';
-    if(r.type==='pic'){ qEl.textContent='اسمع واختار الصورة الصح'; spkBtn.classList.remove('hidden'); sayIt(r.q); }
-    else if(r.type==='read'){ qEl.textContent='اقرا الكلمة واختار الصورة'; spkBtn.classList.add('hidden');
+    if(r.type==='pic'){ qEl.textContent='Listen and choose the picture.'; spkBtn.classList.remove('hidden'); sayIt(r.q); }
+    else if(r.type==='read'){ qEl.textContent='Read the word and choose the picture.'; spkBtn.classList.add('hidden');
       var im=document.createElement('img'); im.src=A+String(r.img).toLowerCase().replace(/[^a-z]/g,'')+'.webp'; im.alt=''; picWrap.appendChild(im); }
-    else if(r.type==='qa'){ qEl.textContent='اسمع السؤال واختار الرد الصح'; spkBtn.classList.remove('hidden'); sayIt('s-'+r.q); }
+    else if(r.type==='qa'){ qEl.textContent='Listen and choose the answer.'; spkBtn.classList.remove('hidden'); sayIt('s-'+r.q); }
     else if(r.type==='gram'){ qEl.textContent=r.s; spkBtn.classList.add('hidden'); }
-    else { qEl.textContent='اسمع الكلمة واختار الصح'; spkBtn.classList.remove('hidden'); sayIt(r.q); }
+    else { qEl.textContent='Listen and choose the word.'; spkBtn.classList.remove('hidden'); sayIt(r.q); }
     r.opts.forEach(function(o){
       var b=h('button','opt');
       if(r.type==='pic'||r.type==='read'){ b.className='opt pic'; var im2=document.createElement('img'); im2.src=A+String(o).toLowerCase().replace(/[^a-z]/g,'')+'.webp'; im2.alt=''; b.appendChild(im2); }
@@ -118,9 +118,9 @@ ROUNDS.forEach(function(block,bi){
         if(locked) return;
         var ok=(o===r.a);
         if(ok){ b.classList.add('ok'); locked=true; right++;
-          b.appendChild(h('span','fbp good','صح ✓')); cheer();
+          b.appendChild(h('span','fbp good','✓ Correct')); cheer();
           setTimeout(function(){ i++; show(); },1000); }
-        else { b.classList.add('no'); b.disabled=true; b.appendChild(h('span','fbp bad','غلط ✕')); play(NE);
+        else { b.classList.add('no'); b.disabled=true; b.appendChild(h('span','fbp bad','✕ Try again')); play(NE);
           [].forEach.call(optsEl.children,function(c){ if(String(c.dataset.v)===String(r.a)) c.classList.add('right'); }); }
       };
       optsEl.appendChild(b);
