@@ -92,6 +92,7 @@ function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)
 /* audio: created up front, unlocked on the first tap so a phone never blocks it */
 var AP=new Audio(A+'applause.mp3'); AP.preload='auto'; AP.volume=0.85;
 var WD=new Audio('../well-done.wav'); WD.preload='auto'; WD.volume=1;
+var NE=new Audio(A+'soft-no.mp3'); NE.preload='auto'; NE.volume=0.8;
 var wdReady=false, wdTried=false;
 WD.addEventListener('canplaythrough',function(){wdReady=true;});
 WD.addEventListener('error',function(){wdReady=false;wdTried=true;});
@@ -100,6 +101,7 @@ function unlock(){
   if(unlocked)return; unlocked=true;
   try{AP.play().then(function(){AP.pause();AP.currentTime=0;}).catch(function(){});}catch(e){}
   try{WD.play().then(function(){WD.pause();WD.currentTime=0;}).catch(function(){});}catch(e){}
+  try{NE.play().then(function(){NE.pause();NE.currentTime=0;}).catch(function(){});}catch(e){}
 }
 document.addEventListener('touchstart',unlock,{once:true,passive:true});
 document.addEventListener('click',unlock,{once:true});
@@ -113,6 +115,7 @@ function cheer(){
     try{var u=new SpeechSynthesisUtterance('Well done!');u.lang='en-GB';u.rate=0.95;speechSynthesis.speak(u);}catch(e){}
   }
 }
+function nope(){ try{NE.currentTime=0;NE.play().catch(function(){});}catch(e){} }
 function letterQ(it,key){
   var q=h('div','q'); if(it.img){var im=document.createElement('img');im.src=A+it.img+'.webp';im.alt='';q.appendChild(im);}
   var w=h('div','word'); w.appendChild(h('span',null,it.pre)); w.appendChild(h('span','blank','_')); w.appendChild(h('span',null,it.post)); q.appendChild(w);
@@ -128,7 +131,7 @@ function letterQ(it,key){
         b.className='chip no'; q.className='q no';
         [].forEach.call(ch.children,function(x){ if(x.textContent===it.ans) x.className='chip right'; });
         fb.className='fb on bad';
-        fb.innerHTML='<span class="key">✕ غلط</span><span class="en">الصح: '+it.ans+'</span>';
+        fb.innerHTML='<span class="key">✕ غلط</span><span class="en">الصح: '+it.ans+'</span>'; nope();
       }
     };
     ch.appendChild(b);
@@ -161,7 +164,7 @@ chk.onclick=function(){
       var v=(q._ta.value||'').trim().replace(/\\s+/g,' ').toLowerCase();
       var ok=(v===q._ans.toLowerCase());
       if(ok){right++;q.className='q ok';fb.className='fb on good';fb.innerHTML='<span class="key">✓ صح</span><span class="en">Well done!</span>';cheer();}
-      else{q.className='q no';fb.className='fb on bad';fb.innerHTML='<span class="key">✕ غلط</span><span class="en">الصح: '+q._ans+'</span>';}
+      else{q.className='q no';fb.className='fb on bad';fb.innerHTML='<span class="key">✕ غلط</span><span class="en">الصح: '+q._ans+'</span>';nope();}
     }else if(fb&&fb.classList.contains('on')){
       total++; if(fb.classList.contains('good'))right++;
     }
