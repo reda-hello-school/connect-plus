@@ -24,10 +24,10 @@
   var big=ls(K_FONT,0);
   function applyFont(){document.body.style.zoom=big?1.13:'';}
   function fab(){
-    var w=document.createElement('div');w.className='cp-fab';
-    var b=document.createElement('button');b.textContent=big?'خط أصغر':'خط أكبر';
+    var main=document.querySelector('main')||document.body;
+    var b=document.createElement('button');b.className='cp-fontbtn';b.textContent=big?'خط أصغر':'خط أكبر';
     b.onclick=function(){big=big?0:1;ss(K_FONT,big);applyFont();b.textContent=big?'خط أصغر':'خط أكبر';};
-    w.appendChild(b);document.body.appendChild(w);
+    main.insertBefore(b,main.firstChild);
   }
   if(document.body){applyFont();fab();}
   // progress: scan answer blocks and remember finished ones

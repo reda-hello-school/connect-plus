@@ -18,3 +18,5 @@
 .cp-go{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 14px 0;background:#14624F;color:#fff;text-decoration:none;border-radius:16px;padding:15px;font:800 15px/1 inherit;box-shadow:0 4px 14px rgba(20,98,79,.25)}
 .cp-go:active{background:#0F5342}
 .cp-seq{display:inline-flex;align-items:center;gap:7px;margin:10px 14px 0;background:#fff;border:1.5px solid #EFE6D2;border-radius:999px;padding:11px 16px;font:800 13.5px/1 inherit;color:#14624F}
+.cp-fontbtn{display:inline-flex;align-items:center;margin:12px 14px 0;border:none;background:#1F3A63;color:#fff;border-radius:999px;padding:12px 18px;font:800 13.5px/1 inherit;box-shadow:0 4px 12px rgba(31,58,99,.18)}
+.cp-fontbtn:active{opacity:.85}
