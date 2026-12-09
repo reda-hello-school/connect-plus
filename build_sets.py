@@ -47,8 +47,8 @@ main{padding:6px 14px 90px;max-width:760px;margin:0 auto}
 .q img{width:100%;max-height:96px;object-fit:contain}
 .word{font:800 17px/1.3 inherit;margin-top:6px;letter-spacing:.02em}
 .blank{display:inline-block;min-width:26px;border-bottom:2px solid var(--navy);margin:0 2px}
-.chips{display:flex;gap:5px;justify-content:center;margin-top:8px;flex-wrap:wrap}
-.chip{min-height:46px;min-width:44px;border:2px solid var(--line);background:#fff;border-radius:12px;font:800 17px/1 inherit;color:var(--navy);position:relative}
+.chips{display:flex;gap:4px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.chip{min-height:46px;min-width:40px;padding:0 4px;border:2px solid var(--line);background:#fff;border-radius:12px;font:800 17px/1 inherit;color:var(--navy);position:relative}
 .chip.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
 .q.ok{border-color:var(--green);background:#F1FBF6}
 .q.no{border-color:var(--red);background:#FDF4F3}
