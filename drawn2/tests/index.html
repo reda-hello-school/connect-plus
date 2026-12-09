@@ -67,7 +67,7 @@
 </header>
 <main id="main"></main>
 <footer>
-  <div class="score" id="score">—<small>of 24</small></div>
+  <div class="score" id="score">—<small>of 25</small></div>
   <button class="btn ghost" id="again">Clear</button>
   <button class="btn" id="check">Check</button>
 </footer>
@@ -86,7 +86,8 @@
     {n:3,en:'Read and circle.',ar:'اقرأ وضع دائرة',type:'choose',items:[
       {img:'greeneyes',pre:'I have',a:'green',b:'brown',post:'eyes.',ans:'green'},
       {img:'glasses',pre:'He wears',a:'glasses',b:'bags',post:'.',ans:'glasses'},
-      {img:'baby',pre:'Nader is a',a:'teenager',b:'baby',post:'.',ans:'baby'}]},
+      {img:'baby',pre:'Nader is a',a:'teenager',b:'baby',post:'.',ans:'baby'},
+      {img:'sharetoys',pre:'We',a:'share',b:'say',post:'toys.',ans:'share'}]},
     {n:4,en:'Read and tick or cross.',ar:'اقرأ وضع علامة صح ✓ أو خطأ ✗',type:'tf',items:[
       {s:'The Little Red Hen wants to grow some wheat.',ans:'tick'},
       {s:'The cat helps the Little Red Hen.',ans:'cross'}]},
@@ -327,7 +328,7 @@
     document.querySelectorAll('.chip[data-w]').forEach(function(c){c.style.visibility='visible';});
     document.querySelectorAll('.badge').forEach(function(b){b.textContent='';});
     document.getElementById('copyin').value='';
-    document.getElementById('score').innerHTML='—<small>of 24</small>';
+    document.getElementById('score').innerHTML='—<small>of 25</small>';
   });
 })();
 </script>
