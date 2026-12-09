@@ -53,6 +53,7 @@
 .fbpill{margin-top:7px;display:inline-block;font:800 13px/1.2 inherit;border-radius:10px;padding:6px 10px}
 .fbp{display:inline-block;margin-left:8px;font:800 12px/1.2 inherit;border-radius:9px;padding:4px 8px}
 .fbp.good{background:#E7F5F2;color:#14624F;border:2px solid #9BD9BC}
+.fbp.miss{background:#F4F1E8;color:#6b6558;border:2px solid #DED6C4}
 .fbp.bad{background:#FDEBE6;color:#B3261E;border:2px solid #EFB3AD}
 .qblock .stmt.ok{background:#F1FBF6;border-color:#14624F}
 .qblock .stmt.bad{background:#FDF4F3;border-color:#B3261E}
@@ -280,7 +281,13 @@ document.getElementById('check').onclick = function(){
       var key = bi + ':' + si;
       var row = document.querySelector('.stmt[data-key="' + key + '"]');
       row.classList.remove('ok','bad');
-      if(!(key in answers)){ missing++; total++; return; }
+      if(!(key in answers)){
+        missing++; total++;
+        var pm=row.querySelector('.fbp'); if(!pm){pm=document.createElement('span');pm.className='fbp';row.appendChild(pm);}
+        pm.className='fbp miss'; pm.textContent='ما جاوبتيش';
+        [].forEach.call(row.querySelectorAll('.tf button'), function(c){ if(c.dataset.v === (st[1]?'1':'0')) c.classList.add('right'); });
+        return;
+      }
       total++;
       var p=row.querySelector('.fbp'); if(!p){p=document.createElement('span');p.className='fbp';row.appendChild(p);}
       var right=(answers[key] === st[1]);
