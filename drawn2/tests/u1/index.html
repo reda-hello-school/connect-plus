@@ -348,6 +348,19 @@
     document.getElementById('score').innerHTML='—<small>of 25</small>';
   });
 })();
+
+/* link from exercise 4 to the story pages */
+(function(){
+  var ex4 = document.querySelector('.ex[data-ex="4"]');
+  if(ex4){
+    var a = document.createElement('a');
+    a.className = 'storylink';
+    a.href = '../../story/';
+    a.textContent = 'Read the story (pages 28-29)';
+    a.style.cssText = 'display:inline-block;margin-top:10px;font:700 13px/1 inherit;color:#1F3A63;text-decoration:none;background:#EAF6F3;border:1.5px solid #BFE3DC;padding:11px 14px;border-radius:12px';
+    ex4.appendChild(a);
+  }
+})();
 </script>
 </body>
 </html>

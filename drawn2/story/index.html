@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F3A63">
+<title>Connect Plus · The Little Red Hen · pages 28-29</title>
+<style>
+  :root{--navy:#1F3A63;--teal:#2A9D8F;--sand:#E9D8A6;--coral:#E76F51;--ink:#22303F;--page:#F7F2EA;--card:#FFFFFF;--line:#E4DCCD;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font:400 15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:120px}
+  header{background:var(--navy);color:#fff;padding:16px 16px 14px;border-radius:0 0 20px 20px}
+  .kicker{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#BBD3E6;margin:0 0 5px}
+  h1{margin:0;font-size:20px;font-weight:700}
+  .by{margin:5px 0 0;font-size:12px;color:#C9DCEA}
+  a.back{display:inline-block;margin-top:10px;color:#fff;text-decoration:none;font:700 12.5px/1 inherit;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);padding:9px 12px;border-radius:11px}
+  main{padding:12px 12px 0}
+  .ex{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 12px 14px;margin-bottom:12px}
+  .ex h2{margin:0;font-size:15px;color:var(--navy);display:flex;gap:8px;align-items:baseline}
+  .ex h2 .num{background:var(--coral);color:#fff;border-radius:8px;font-size:12px;padding:3px 7px;flex:0 0 auto}
+  .ar{margin:5px 0 10px;font-size:12px;color:#7A7263;direction:rtl;text-align:right}
+  .dict{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .tile{border:1.5px solid var(--line);border-radius:14px;background:#FCFAF6;padding:8px;text-align:center}
+  .tile img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+  .tile .en{font:700 15px/1.2 inherit;color:var(--navy);margin-top:4px}
+  .tile .arw{font:600 12px/1.3 inherit;color:#7A7263;direction:rtl}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .chipc{width:calc(50% - 5px);border:1.5px solid var(--line);border-radius:14px;background:#FCFAF6;padding:8px;text-align:center}
+  .chipc img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+  .chipc .en{font:700 13px/1.2 inherit;color:var(--navy);margin-top:4px}
+  .chipc .arw{font:600 11.5px/1.3 inherit;color:#7A7263;direction:rtl}
+  .plot{border:1.5px solid var(--line);border-radius:14px;background:#FCFAF6;padding:10px 12px;margin-top:8px}
+  .plot .lbl{font:700 12.5px/1.2 inherit;color:var(--coral);text-transform:uppercase;letter-spacing:.06em}
+  .plot .lbl span{color:#7A7263;font:600 11.5px/1.2 inherit;text-transform:none;letter-spacing:0;margin-left:6px;direction:rtl}
+  .plot p{margin:6px 0 0;font:600 13.5px/1.4 inherit}
+  .moral{margin-top:10px;background:#EAF6F3;border:1.5px solid #BFE3DC;border-radius:14px;padding:10px 12px}
+  .moral .lbl{font:700 12px/1.2 inherit;color:var(--teal);text-transform:uppercase;letter-spacing:.06em}
+  .moral p{margin:6px 0 0;font:700 15px/1.35 inherit;color:var(--navy)}
+  .moral .arw{font:600 12.5px/1.4 inherit;color:#4C6A63;direction:rtl;margin-top:3px}
+  .narr{display:flex;gap:8px;flex-wrap:wrap}
+  .nbtn{flex:1 1 46%;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font:700 14px/1 inherit;padding:13px 10px;border-radius:13px}
+  .nbtn.off{background:#EFE7DA;border-color:#DCD2C2;color:#8B8271}
+  .nnote{margin:8px 0 0;font:400 11.5px/1.4 inherit;color:#7A7263;direction:rtl;text-align:right}
+  .qblock{border:1.5px solid var(--line);border-radius:14px;padding:10px;background:#FCFAF6;margin-bottom:9px}
+  .qh{font:700 11px/1 inherit;color:#fff;background:#D6336C;display:inline-block;padding:3px 7px;border-radius:7px;margin-bottom:8px}
+  .stmt{display:flex;justify-content:space-between;gap:10px;align-items:center;font:600 13.5px/1.3 inherit;margin-bottom:7px}
+  .stmt:last-child{margin-bottom:0}
+  .stmt span.t{flex:1}
+  .tf{display:flex;gap:7px;flex:0 0 auto}
+  .tf button{border:1.5px solid var(--line);background:#fff;font:700 15px/1 inherit;padding:8px 12px;border-radius:11px;color:var(--navy)}
+  .tf button.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .qblock .stmt.ok span.t{color:var(--teal)}
+  .qblock .stmt.bad span.t{color:var(--coral)}
+  footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:10px 12px;display:flex;gap:10px;align-items:center}
+  .btn{flex:1;border:0;border-radius:14px;padding:14px 0;font:700 15px/1 inherit;background:var(--navy);color:#fff}
+  .btn.ghost{background:#EFE7DA;color:#6B6250;flex:0 0 96px}
+  .score{flex:0 0 auto;font:700 14px/1.1 inherit;color:var(--navy);text-align:center;min-width:66px}
+  .score small{display:block;font:600 10.5px/1.2 inherit;color:#7A7263}
+  .changelog{margin:6px 12px 24px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px}
+  .changelog h3{margin:0 0 8px;font:700 13px/1.2 inherit;color:var(--navy)}
+  .changelog ul{margin:0;padding-left:18px}
+  .changelog li{font:400 12.5px/1.45 inherit;color:#5B6472;margin-bottom:6px}
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">Connect Plus · Primary 1 · pages 28-29</p>
+  <h1>The Little Red Hen</h1>
+  <p class="by">Miss Reda · listen, look, then answer</p>
+  <a class="back" href="../">← Unit 1 words</a>
+  <a class="back" href="../tests/u1/" style="margin-left:8px">Sample Test 1</a>
+</header>
+<main id="main"></main>
+<div class="changelog">
+  <h3>Change log and notes</h3>
+  <ul>
+    <li>9 Dec 2026: built from the book's own pages 28-29, checked against the publisher PDF. Page 28 is the Picture Dictionary with its ten items and their Arabic; page 29 is the Story Map (who, where, the plot in three steps, and the moral).</li>
+    <li>The book prints no running story text on these two pages, so the narration reads exactly what is printed: the ten dictionary items, the Story Map lines and the moral. Nothing has been added to the story.</li>
+    <li>The story questions are the thirteen tick-or-cross blocks printed on the book's story-questions sheet, all of them, in the book's order, two statements in each block (twenty-six statements in all).</li>
+    <li>One box has no answer marked in the book: "The cat wants to eat the cake with the hen." This page marks it ✓, because the Story Map's End says the cat, the dog and the mouse want to help now.</li>
+    <li>The pictures are drawn for this app; the book's own artwork is not used.</li>
+  </ul>
+</div>
+<footer>
+  <div class="score" id="score">—<small>of 26</small></div>
+  <button class="btn ghost" id="again">Clear</button>
+  <button class="btn" id="check">Check</button>
+</footer>
+<script>
+var A = '../assets/';
+var DICT = [
+  ['grow','grow','نزرع'],['eat','eat','ياكل'],['cut','cut','يقطع / يحصد'],['flour','flour','دقيق'],
+  ['plant','plant','نبات'],['help','help','يساعد'],['make flour','makeflour','يصنع دقيق'],
+  ['water plants','waterplants','يروي النباتات'],['wheat','wheat','قمح'],['cake','cake','كيك']
+];
+var WHO = [['The Little Red Hen','hen','الدجاجة الحمراء الصغيرة'],['cat','cat','قطة'],['dog','dog','كلب'],['mouse','mouse','فأر']];
+var WHERE = [['on the farm','farm','في المزرعة'],["at the hen's house",'henhouse','في منزل الدجاجة']];
+var PLOT = [
+  ['Beginning','بداية القصة','The Little Red Hen asks the cat, the dog and the mouse for help to grow, cut the wheat and water the plants.'],
+  ['Middle','منتصف القصة','The cat, the dog and the mouse refuse to help the Red Hen.'],
+  ['End','نهاية القصة','The Little Red Hen makes a cake for herself. The cat, the dog and the mouse want to help now.']
+];
+var Q = [
+  [['The cat makes a cake.',false],['The Little Red Hen wants some help.',true]],
+  [['The Little Red Hen wants her friends to help her.',true],['The mouse waters the plants to help the hen.',false]],
+  [['The mouse and the cat grow some wheat to help the hen.',false],['The cat asks her friends to help her.',false]],
+  [['The Little Red Hen waters the plants.',true],['The dog cuts the wheat.',false]],
+  [['The cat asks the Little Red Hen for help.',false],['The Little Red Hen makes a cake for herself.',true]],
+  [['The Little Red Hen waters the plants.',true],['The cat helps the Little Red Hen make a cake.',false]],
+  [['The cat wants to eat the cake with the hen.',true],['The mouse cuts the wheat to help the Little Red Hen.',false]],
+  [['The cat and the mouse help the hen.',false],['The Little Red Hen makes a cake.',true]],
+  [['The dog and the cat grow some wheat to help the hen.',false],['The Little Red Hen asks her friends to help her.',true]],
+  [['The mouse waters the plants to help the hen.',false],['The cat and the dog make the flour.',false]],
+  [['The Little Red Hen asks the mouse to help her.',true],['The cat helps the Little Red Hen make the flour.',false]],
+  [['The mouse wants to help the Little Red Hen.',true],['The Little Red Hen waters the plants.',true]],
+  [['The Little Red Hen wants the mouse to help her.',true],['The cat and the Little Red Hen make the flour.',false]]
+];
+var EN_NARRATION = "Picture dictionary. grow. eat. cut. flour. plant. help. make flour. water plants. wheat. cake. " +
+  "Story map. Who? The main characters: The Little Red Hen, cat, dog, mouse. Where? The setting: on the farm, at the hen's house. " +
+  "Story plot. Beginning. The Little Red Hen asks the cat, the dog and the mouse for help to grow, cut the wheat and water the plants. " +
+  "Middle. The cat, the dog and the mouse refuse to help the Red Hen. " +
+  "End. The Little Red Hen makes a cake for herself. The cat, the dog and the mouse want to help now. " +
+  "The moral of the story. We should help each other.";
+
+function tts(text, rate, lang){
+  if(!('speechSynthesis' in window)) return false;
+  try{
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = lang || 'en-US'; u.rate = rate || 0.85; u.pitch = 1;
+    window.speechSynthesis.speak(u);
+    return true;
+  }catch(e){ return false; }
+}
+function say(key, text){
+  var a = new Audio(A + 'story-' + key + '.mp3');
+  var done = false;
+  a.addEventListener('error', function(){ if(!done){ done = true; tts(text, 0.8); } });
+  a.play().then(function(){ done = true; }).catch(function(){ if(!done){ done = true; tts(text, 0.8); } });
+}
+var EN_AUDIO = null;
+function narrateEN(){
+  if(!EN_AUDIO) EN_AUDIO = new Audio(A + 'story-en.mp3');
+  var fell = false;
+  EN_AUDIO.onerror = function(){ if(!fell){ fell = true; tts(EN_NARRATION, 0.82); } };
+  try{ EN_AUDIO.currentTime = 0; }catch(e){}
+  EN_AUDIO.play().catch(function(){ if(!fell){ fell = true; tts(EN_NARRATION, 0.82); } });
+}
+
+function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
+
+var main = document.getElementById('main');
+
+/* ---- narration card ---- */
+var narCard = el('div','ex');
+narCard.appendChild(el('h2',null,'<span class="num">▶</span> Listen to the story'));
+narCard.appendChild(el('p','ar','استمع إلى القصة'));
+var nrow = el('div','narr');
+var bEN = el('button','nbtn','English');
+bEN.onclick = narrateEN;
+var bAR = el('button','nbtn off','العربية');
+bAR.disabled = true;
+nrow.appendChild(bEN); nrow.appendChild(bAR);
+narCard.appendChild(nrow);
+narCard.appendChild(el('p','nnote','النسخة العربية بعد الموافقة على الصياغة'));
+main.appendChild(narCard);
+
+/* ---- picture dictionary ---- */
+var d = el('div','ex');
+d.appendChild(el('h2',null,'<span class="num">1</span> Picture Dictionary'));
+d.appendChild(el('p','ar','١. القاموس المصور'));
+var g = el('div','dict');
+DICT.forEach(function(it){
+  var t = el('div','tile');
+  var im = document.createElement('img'); im.src = A + 'story-' + it[1] + '.webp'; im.alt = '';
+  t.appendChild(im);
+  t.appendChild(el('div','en', it[0]));
+  t.appendChild(el('div','arw', it[2]));
+  t.onclick = function(){ say(it[1], it[0]); };
+  g.appendChild(t);
+});
+d.appendChild(g);
+main.appendChild(d);
+
+/* ---- story map ---- */
+var m = el('div','ex');
+m.appendChild(el('h2',null,'<span class="num">2</span> Story Map'));
+m.appendChild(el('p','ar','٢. خريطة القصة'));
+
+m.appendChild(el('div','lbl',''));
+var who = el('div','plot');
+who.appendChild(el('div','lbl','Who? <span>The main characters · الشخصيات الرئيسية</span>'));
+var wg = el('div','chips'); wg.style.marginTop = '8px';
+WHO.forEach(function(c){
+  var b = el('div','chipc');
+  var im = document.createElement('img'); im.src = A + 'story-' + c[1] + '.webp'; im.alt = '';
+  b.appendChild(im); b.appendChild(el('div','en', c[0])); b.appendChild(el('div','arw', c[2]));
+  b.onclick = function(){ say(c[1], c[0]); };
+  wg.appendChild(b);
+});
+who.appendChild(wg);
+m.appendChild(who);
+
+var whe = el('div','plot');
+whe.appendChild(el('div','lbl','Where? <span>The setting · المكان</span>'));
+var wg2 = el('div','chips'); wg2.style.marginTop = '8px';
+WHERE.forEach(function(c){
+  var b = el('div','chipc');
+  var im = document.createElement('img'); im.src = A + 'story-' + c[1] + '.webp'; im.alt = '';
+  b.appendChild(im); b.appendChild(el('div','en', c[0])); b.appendChild(el('div','arw', c[2]));
+  b.onclick = function(){ say(c[1], c[0]); };
+  wg2.appendChild(b);
+});
+whe.appendChild(wg2);
+m.appendChild(whe);
+
+PLOT.forEach(function(p){
+  var b = el('div','plot');
+  b.appendChild(el('div','lbl', p[0] + ' <span>' + p[1] + '</span>'));
+  b.appendChild(el('p',null,p[2]));
+  m.appendChild(b);
+});
+
+var mo = el('div','moral');
+mo.appendChild(el('div','lbl','The moral of the story · المغزى من القصة'));
+mo.appendChild(el('p',null,'We should help each other.'));
+mo.appendChild(el('div','arw','يُنبغي أن نساعد بعضنا البعض'));
+m.appendChild(mo);
+main.appendChild(m);
+
+/* ---- story questions ---- */
+var s = el('div','ex');
+s.appendChild(el('h2',null,'<span class="num">4</span> Read and tick (✓) or cross (✗)'));
+s.appendChild(el('p','ar','اقرأ وضع علامة (✓) أو (✗)'));
+var answers = {};
+Q.forEach(function(block, bi){
+  var box = el('div','qblock');
+  box.appendChild(el('div','qh','Block ' + (bi+1)));
+  block.forEach(function(st, si){
+    var row = el('div','stmt');
+    row.appendChild(el('span','t', (si+1) + '. ' + st[0]));
+    var tf = el('div','tf');
+    ['✓','✗'].forEach(function(sym){
+      var b = el('button',null,sym);
+      b.dataset.v = (sym === '✓') ? '1' : '0';
+      b.onclick = function(){
+        [].forEach.call(tf.children, function(x){ x.classList.remove('sel'); });
+        b.classList.add('sel');
+        answers[bi + ':' + si] = (sym === '✓');
+        row.classList.remove('ok','bad');
+      };
+      tf.appendChild(b);
+    });
+    row.appendChild(tf);
+    row.dataset.key = bi + ':' + si;
+    box.appendChild(row);
+  });
+  s.appendChild(box);
+});
+main.appendChild(s);
+
+var scoreEl = document.getElementById('score');
+document.getElementById('check').onclick = function(){
+  var ok = 0, total = 0, missing = 0;
+  Q.forEach(function(block, bi){
+    block.forEach(function(st, si){
+      var key = bi + ':' + si;
+      var row = document.querySelector('.stmt[data-key="' + key + '"]');
+      row.classList.remove('ok','bad');
+      if(!(key in answers)){ missing++; total++; return; }
+      total++;
+      if(answers[key] === st[1]){ ok++; row.classList.add('ok'); }
+      else row.classList.add('bad');
+    });
+  });
+  scoreEl.innerHTML = ok + '<small>of ' + total + '</small>';
+  window.__cpScore = {ok: ok, total: total, missing: missing};
+  return window.__cpScore;
+};
+document.getElementById('again').onclick = function(){
+  answers = {};
+  [].forEach.call(document.querySelectorAll('.tf button'), function(b){ b.classList.remove('sel'); });
+  [].forEach.call(document.querySelectorAll('.stmt'), function(r){ r.classList.remove('ok','bad'); });
+  scoreEl.innerHTML = '—<small>of 26</small>';
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  if(EN_AUDIO){ try{ EN_AUDIO.pause(); EN_AUDIO.currentTime = 0; }catch(e){} }
+};
+window.__cpStory = {blocks: Q.length, statements: Q.reduce(function(a,b){ return a + b.length; }, 0)};
+</script>
+</body>
+</html>
