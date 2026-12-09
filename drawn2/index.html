@@ -44,6 +44,9 @@
   .hcol{display:flex;flex-direction:column;gap:3px;background:#FCFAF6;border:1.5px solid var(--line);border-radius:12px;padding:8px}
   .hp{font:600 13.5px/1.3 inherit;color:var(--ink)}
   .hv{font:800 15px/1.3 inherit;color:var(--teal);margin-top:4px}
+  .navrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+  .navrow .pill{font:700 12.5px/1 inherit;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);padding:10px 12px;border-radius:11px}
+  .navrow .pill.on{background:#fff;color:#1F3A63;border-color:#fff}
 </style>
 </head>
 <body>
@@ -51,8 +54,13 @@
   <p class="kicker">Connect Plus · Primary 1 · pages 4-5</p>
   <h1>Unit 1 · This is me</h1>
   <p class="by">Miss Reda · drawn preview</p>
-  <a href="tests/" style="display:inline-block;margin-top:10px;color:#fff;text-decoration:none;font:700 13px/1 inherit;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);padding:10px 14px;border-radius:12px">Tests &rarr;</a>
-  <a href="story/" style="display:inline-block;margin-left:8px;margin-top:10px;color:#fff;text-decoration:none;font:700 13px/1 inherit;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);padding:10px 14px;border-radius:12px">Story &rarr;</a>
+  <div class="navrow">
+    <button class="pill on" id="nav-words">Words</button>
+    <button class="pill" id="nav-lang">Language</button>
+    <a class="pill" href="tests/">Tests</a>
+    <a class="pill" href="tests/u1/">Sample Test 1</a>
+    <a class="pill" href="story/">Story</a>
+  </div>
 </header>
 <div class="tabs" role="tablist">
   <button class="tab on" id="tab-words" role="tab">Words</button>
@@ -142,6 +150,18 @@
   tl.onclick=function(){tl.classList.add('on');tw.classList.remove('on');document.getElementById('view-lang').classList.remove('hidden');document.getElementById('view-words').classList.add('hidden');};
   var prim=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=');
   document.addEventListener('touchstart',function(){prim.play().catch(function(){});},{once:true});
+})();
+
+/* the header pills switch the same two views as the tabs */
+(function(){
+  var w=document.getElementById('nav-words'), l=document.getElementById('nav-lang');
+  var tw=document.getElementById('tab-words'), tl=document.getElementById('tab-lang');
+  function sync(){ if(!tw||!tl) return; w.classList.toggle('on', tw.classList.contains('on')); l.classList.toggle('on', tl.classList.contains('on')); }
+  if(w&&tw) w.onclick=function(){ tw.click(); sync(); };
+  if(l&&tl) l.onclick=function(){ tl.click(); sync(); };
+  if(tw) tw.addEventListener('click', function(){ setTimeout(sync,0); });
+  if(tl) tl.addEventListener('click', function(){ setTimeout(sync,0); });
+  sync();
 })();
 </script>
 </body>
