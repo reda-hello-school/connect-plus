@@ -379,5 +379,16 @@
   }
 })();
 </script>
+<script>(function(){
+function go(){ var m=document.getElementById('main'); if(!m) return;
+  var ex=[].slice.call(m.querySelectorAll(':scope > section.ex'));
+  ex.forEach(function(s,i){ if(!s.id) s.id='ex'+(i+1); });
+  var h=location.hash.slice(1); if(!h) return; var el=document.getElementById(h); if(!el) return;
+  window.scrollTo(0, el.getBoundingClientRect().top+window.scrollY-8);
+  el.style.transition='box-shadow .3s'; el.style.boxShadow='0 0 0 3px rgba(42,157,143,.38)';
+  setTimeout(function(){ el.style.boxShadow=''; },1500); }
+window.addEventListener('load',function(){ setTimeout(go,60); }); window.addEventListener('hashchange',go);
+})();</script>
+<a href="../../nav.html" style="position:fixed;left:14px;bottom:14px;z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ الأقسام</a>
 </body>
 </html>

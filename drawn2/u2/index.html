@@ -74,7 +74,7 @@
 </div>
 <main>
   <section id="view-words">
-    <div class="grid">
+    <div class="grid" id="words">
       <button class="card" data-k="mom" aria-label="mom"><img src="../assets/mom.webp" alt=""><span class="w">mom</span></button>
       <button class="card" data-k="dad" aria-label="dad"><img src="../assets/dad.webp" alt=""><span class="w">dad</span></button>
       <button class="card" data-k="grandma" aria-label="grandma"><img src="../assets/grandma.webp" alt=""><span class="w">grandma</span></button>
@@ -95,32 +95,32 @@
   </section>
   <section id="view-lang" class="hidden">
     <h2 class="grp">II · Phonics</h2>
-    <div class="letrow"><span class="letter">sh</span></div>
+    <div class="letrow" id="ph1"><span class="letter">sh</span></div>
     <div class="grid">
       <button class="card" data-k="short" aria-label="short"><img src="../assets/short.webp" alt=""><span class="w">short</span></button>
       <button class="card" data-k="shakehands" aria-label="shake hands"><img src="../assets/shakehands.webp" alt=""><span class="w">shake hands</span></button>
       <button class="card" data-k="ship" aria-label="ship"><img src="../assets/ship.webp" alt=""><span class="w">ship</span></button>
     </div>
-    <div class="letrow" style="margin-top:12px"><span class="letter">ch</span></div>
+    <div class="letrow" id="ph2" style="margin-top:12px"><span class="letter">ch</span></div>
     <div class="grid">
       <button class="card" data-k="teacher" aria-label="teacher"><img src="../assets/teacher.webp" alt=""><span class="w">teacher</span></button>
       <button class="card" data-k="child" aria-label="child"><img src="../assets/child.webp" alt=""><span class="w">child</span></button>
       <button class="card" data-k="chair" aria-label="chair"><img src="../assets/chair.webp" alt=""><span class="w">chair</span></button>
     </div>
     <h2 class="grp" style="margin-top:16px">III · Language</h2>
-    <div class="gbox">
+    <div class="gbox" id="lang1">
       <p class="gt">1 · To introduce one&rsquo;s family</p>
       <button class="row" data-k="whosthis" aria-label="Who's this?"><span class="s">Who's this?</span><span class="spk">&#128266;</span></button>
       <p class="gline">This is my &hellip;</p>
     </div>
-    <div class="gbox" style="margin-top:12px">
+    <div class="gbox" id="lang2" style="margin-top:12px">
       <p class="gt">2 · This / These</p>
       <button class="row" data-k="thisismysister" aria-label="This is my sister."><span class="s">This is my sister.</span><span class="spk">&#128266;</span></button>
       <p class="gline">This is &hellip; <span style="color:#7A7263">(اسم مفرد)</span></p>
       <button class="row" data-k="thesearemycousins" aria-label="These are my cousins."><span class="s">These are my cousins.</span><span class="spk">&#128266;</span></button>
       <p class="gline">These are &hellip; <span style="color:#7A7263">(اسم جمع)</span></p>
     </div>
-    <div class="gbox" style="margin-top:12px">
+    <div class="gbox" id="lang3" style="margin-top:12px">
       <p class="gt">3 · Do / Does + have</p>
       <p class="gline">Do (I / we / you / they / plural noun) + have &hellip; ?</p>
       <p class="gline">Does (he / she / it / singular noun) + have &hellip; ?</p>
@@ -174,5 +174,17 @@
   document.addEventListener('touchstart',function(){prim.play().catch(function(){});},{once:true});
 })();
 </script>
+<script>(function(){
+function mark(el){ if(!el) return; window.scrollTo(0, el.getBoundingClientRect().top+window.scrollY-8);
+  el.style.transition='box-shadow .3s'; el.style.boxShadow='0 0 0 3px rgba(42,157,143,.38)';
+  setTimeout(function(){ el.style.boxShadow=''; },1500); }
+function go(){ var h=location.hash.slice(1); if(!h) return;
+  var inLang=(h.indexOf('lang')===0||h.indexOf('ph')===0);
+  var t=document.getElementById(inLang?'tab-lang':'tab-words'); if(t) t.click();
+  setTimeout(function(){ mark(document.getElementById(h)); },140); }
+window.addEventListener('hashchange',go);
+window.addEventListener('load',function(){ setTimeout(go,120); });
+})();</script>
+<a href="../nav.html" style="position:fixed;left:14px;bottom:14px;z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ الأقسام</a>
 </body>
 </html>
