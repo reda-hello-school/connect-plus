@@ -40,6 +40,8 @@
   .gbox{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 10px 12px}
   .gt{margin:0 0 8px;font:700 13px/1.2 inherit;color:var(--navy)}
   .gline{margin:6px 0 10px;font:600 12.5px/1.3 inherit;color:#7A7263}
+  .arb{margin:2px 0 9px;font:600 12px/1.5 inherit;color:#5A6B62;direction:rtl;text-align:right}
+  .arg{color:#7A7263}
   .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .hcol{display:flex;flex-direction:column;gap:3px;background:#FCFAF6;border:1.5px solid var(--line);border-radius:12px;padding:8px}
   .hp{font:600 13.5px/1.3 inherit;color:var(--ink)}
@@ -112,19 +114,23 @@
     </div>
     <h2 class="grp" style="margin-top:16px">III · Language</h2>
     <div class="gbox" id="lang1">
-      <p class="gt">1 · To ask and answer about classroom items</p>
+      <p class="gt">1 · To ask and answer about classroom items :</p>
+      <p class="arb">١. أن يسأل ويجيب عن الأدوات الخاصة بحجرة الدراسة :</p>
       <button class="row" data-k="whatsthis" aria-label="What's this?"><span class="s">What's this?</span><span class="spk">&#128266;</span></button>
-      <p class="gline">It&rsquo;s a / an + <span style="color:#7A7263">(اسم مفرد)</span></p>
+      <p class="gline">What&rsquo;s this? <span class="arg">ما هذا / ماذا؟</span></p>
+      <p class="gline">It&rsquo;s a / an + singular noun &hellip; <span class="arg">إنه / إنها + اسم مفرد</span></p>
       <button class="row" data-k="itsaruler" aria-label="It's a ruler."><span class="s">It's a ruler.</span><span class="spk">&#128266;</span></button>
     </div>
     <div class="gbox" id="lang2" style="margin-top:12px">
-      <p class="gt">2 · Affirmative imperative</p>
-      <p class="gline">Verb + the rest of the sentence.</p>
+      <p class="gt">2 · Affirmative imperative :</p>
+      <p class="arb">٢. صيغة الأمر المثبت :</p>
+      <p class="gline">Inf. <span class="arg">مصدر الفعل</span> + <span class="arg">باقي الجملة</span> .</p>
       <button class="row" data-k="listentoyourteacher" aria-label="Listen to your teacher."><span class="s">Listen to your teacher.</span><span class="spk">&#128266;</span></button>
     </div>
     <div class="gbox" id="lang3" style="margin-top:12px">
-      <p class="gt">3 · Negative imperative</p>
-      <p class="gline">Don&rsquo;t + verb + the rest of the sentence.</p>
+      <p class="gt">3 · Negative imperative :</p>
+      <p class="arb">٣. صيغة الأمر المنفي :</p>
+      <p class="gline">Don&rsquo;t + Inf. <span class="arg">مصدر الفعل</span> + <span class="arg">باقي الجملة</span> .</p>
       <button class="row" data-k="donteatintheclassroom" aria-label="Don't eat in the classroom."><span class="s">Don't eat in the classroom.</span><span class="spk">&#128266;</span></button>
     </div>
   </section>
@@ -132,6 +138,7 @@
 <div class="changelog">
   <h3>Change log and notes</h3>
   <ul>
+    <li>9 Dec 2026, audit against page 13: the book&rsquo;s Arabic is now in the boxes. Box 1 title &laquo;أن يسأل ويجيب عن الأدوات الخاصة بحجرة الدراسة :&raquo;, with &laquo;ما هذا / ماذا؟&raquo; after &laquo;What&rsquo;s this?&raquo; and &laquo;إنه / إنها + اسم مفرد&raquo; after the pattern line. Box 2 &laquo;صيغة الأمر المثبت :&raquo; with the book&rsquo;s own wording &laquo;Inf. مصدر الفعل + باقي الجملة .&raquo; Box 3 &laquo;صيغة الأمر المنفي :&raquo; with &laquo;Don&rsquo;t + Inf. مصدر الفعل + باقي الجملة .&raquo; The English pattern wording is the book&rsquo;s now (&laquo;Inf.&raquo;), not the page&rsquo;s earlier paraphrase.</li>
     <li>9 Dec 2026: built from the book&rsquo;s own pages 12 and 13, checked item by item against the publisher PDF. Page 12 is the sixteen-word Vocabulary list; page 13 is the ow / oa / o-e phonics and the three Language boxes.</li>
     <li>The words, their order, the phonics groups and the language examples are the book&rsquo;s. Nothing has been added to them.</li>
     <li>The pictures are drawn for this app; the book&rsquo;s own artwork is not used.</li>

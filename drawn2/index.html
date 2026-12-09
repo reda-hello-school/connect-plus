@@ -40,6 +40,8 @@
   .gbox{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 10px 12px}
   .gt{margin:0 0 8px;font:700 13px/1.2 inherit;color:var(--navy)}
   .gline{margin:6px 0 10px;font:600 12.5px/1.3 inherit;color:#7A7263}
+  .arb{margin:2px 0 9px;font:600 12px/1.5 inherit;color:#5A6B62;direction:rtl;text-align:right}
+  .arg{color:#7A7263}
   .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .hcol{display:flex;flex-direction:column;gap:3px;background:#FCFAF6;border:1.5px solid var(--line);border-radius:12px;padding:8px}
   .hp{font:600 13.5px/1.3 inherit;color:var(--ink)}
@@ -114,17 +116,20 @@
     </div>
     <h2 class="grp" style="margin-top:16px">III · Language</h2>
     <div class="gbox" id="lang1">
-      <p class="gt">1 · Ask about name and age</p>
+      <p class="gt">1 · To ask others about themselves [name and age].</p>
+      <p class="arb">١. لسؤال الآخرين عن أنفسهم (الاسم والعمر)</p>
       <button class="row" data-k="whatsyourname" aria-label="What is your name?"><span class="s">What&rsquo;s your name?</span><span class="spk">&#128266;</span></button>
-      <p class="gline">I&rsquo;m &hellip; &nbsp;/&nbsp; My name&rsquo;s &hellip;</p>
+      <p class="gline">I&rsquo;m + <span class="arg">الاسم</span> . &nbsp;/&nbsp; My name&rsquo;s <span class="arg">الاسم</span> .</p>
       <button class="row" data-k="howoldareyou" aria-label="How old are you?"><span class="s">How old are you?</span><span class="spk">&#128266;</span></button>
-      <p class="gline">I&rsquo;m &hellip; years old.</p>
+      <p class="gline">I&rsquo;m + <span class="arg">العمر</span> . &nbsp;/&nbsp; I&rsquo;m <span class="arg">العمر</span> years old.</p>
+      <p class="gline">I&rsquo;m seven. &nbsp;/&nbsp; I&rsquo;m seven years old.</p>
     </div>
     <div class="gbox" id="lang2" style="margin-top:12px">
-      <p class="gt">2 · have / has</p>
+      <p class="gt">2 · Using [have / has] to describe yourself and others.</p>
+      <p class="arb">٢. استخدام الفعل [have / has] بمعنى [لديه] لوصف نفسك والآخرين.</p>
       <div class="hgrid">
-        <div class="hcol"><span class="hp">I</span><span class="hp">We</span><span class="hp">They</span><span class="hp">You</span><span class="hv">have</span></div>
-        <div class="hcol"><span class="hp">He</span><span class="hp">She</span><span class="hp">It</span><span class="hv">has</span></div>
+        <div class="hcol"><span class="hp">I</span><span class="hp">We</span><span class="hp">They</span><span class="hp">You</span><span class="hp" style="font-size:11px;color:#7A7263">اسم جمع</span><span class="hv">have</span></div>
+        <div class="hcol"><span class="hp">He</span><span class="hp">She</span><span class="hp">It</span><span class="hp" style="font-size:11px;color:#7A7263">اسم مفرد</span><span class="hv">has</span></div>
       </div>
       <button class="row" data-k="ihaveblueeyes" style="margin-top:10px" aria-label="I have blue eyes."><span class="s">I have blue eyes.</span><span class="spk">&#128266;</span></button>
       <button class="row" data-k="hehascurlyhair" style="margin-top:8px" aria-label="He has curly hair."><span class="s">He has curly hair.</span><span class="spk">&#128266;</span></button>

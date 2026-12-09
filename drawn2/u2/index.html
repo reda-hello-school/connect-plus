@@ -40,6 +40,8 @@
   .gbox{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 10px 12px}
   .gt{margin:0 0 8px;font:700 13px/1.2 inherit;color:var(--navy)}
   .gline{margin:6px 0 10px;font:600 12.5px/1.3 inherit;color:#7A7263}
+  .arb{margin:2px 0 9px;font:600 12px/1.5 inherit;color:#5A6B62;direction:rtl;text-align:right}
+  .arg{color:#7A7263}
   .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .hcol{display:flex;flex-direction:column;gap:3px;background:#FCFAF6;border:1.5px solid var(--line);border-radius:12px;padding:8px}
   .hp{font:600 13.5px/1.3 inherit;color:var(--ink)}
@@ -109,23 +111,26 @@
     </div>
     <h2 class="grp" style="margin-top:16px">III · Language</h2>
     <div class="gbox" id="lang1">
-      <p class="gt">1 · To introduce one&rsquo;s family</p>
+      <p class="gt">1 · To introduce one&rsquo;s family.</p>
+      <p class="arb">١. أن يقدم الشخص عائلته.</p>
       <button class="row" data-k="whosthis" aria-label="Who's this?"><span class="s">Who's this?</span><span class="spk">&#128266;</span></button>
-      <p class="gline">This is my &hellip;</p>
+      <p class="gline">This is my &hellip; <span class="arg">أحد أفراد العائلة</span></p>
+      <p class="arb">نسخدم [Who] للسؤال عن شخص ما.</p>
     </div>
     <div class="gbox" id="lang2" style="margin-top:12px">
-      <p class="gt">2 · This / These</p>
+      <p class="gt">2 · To introduce family members using demonstrative pronouns.</p>
+      <p class="arb">٢. تقديم أفراد العائلة باستخدام ضمائر الإشارة.</p>
       <button class="row" data-k="thisismysister" aria-label="This is my sister."><span class="s">This is my sister.</span><span class="spk">&#128266;</span></button>
-      <p class="gline">This is &hellip; <span style="color:#7A7263">(اسم مفرد)</span></p>
+      <p class="gline">This is &hellip; <span class="arg">اسم مفرد · هذا / هذه</span></p>
       <button class="row" data-k="thesearemycousins" aria-label="These are my cousins."><span class="s">These are my cousins.</span><span class="spk">&#128266;</span></button>
-      <p class="gline">These are &hellip; <span style="color:#7A7263">(اسم جمع)</span></p>
+      <p class="gline">These are &hellip; <span class="arg">اسم جمع · هؤلاء</span></p>
     </div>
     <div class="gbox" id="lang3" style="margin-top:12px">
-      <p class="gt">3 · Do / Does + have</p>
-      <p class="gline">Do (I / we / you / they / plural noun) + have &hellip; ?</p>
-      <p class="gline">Does (he / she / it / singular noun) + have &hellip; ?</p>
+      <p class="gt">3</p>
+      <p class="gline">Do [I / we / you / they / plural noun <span class="arg">اسم جمع</span>] + have &hellip; ?</p>
+      <p class="gline">Does [he / she / it / singular noun <span class="arg">اسم مفرد</span>] + have &hellip; ?</p>
       <button class="row" data-k="doyouhaveasister" aria-label="Do you have a sister?"><span class="s">Do you have a sister?</span><span class="spk">&#128266;</span></button>
-      <p class="gline">Yes, I do. &nbsp;/&nbsp; No, I don&rsquo;t. &nbsp;·&nbsp; Yes, he does. &nbsp;/&nbsp; No, she doesn&rsquo;t.</p>
+      <p class="gline"><span class="arg">الإجابة: الإثبات</span> Yes, [subj. <span class="arg">الفاعل</span>] do/does. &nbsp;/&nbsp; <span class="arg">النفي</span> No, [subj. <span class="arg">الفاعل</span>] don&rsquo;t/doesn&rsquo;t.</p>
       <button class="row" data-k="yesido" aria-label="Yes, I do."><span class="s">Yes, I do.</span><span class="spk">&#128266;</span></button>
     </div>
   </section>
@@ -133,6 +138,7 @@
 <div class="changelog">
   <h3>Change log and notes</h3>
   <ul>
+    <li>9 Dec 2026, audit against page 9: the book&rsquo;s Arabic is now in the boxes. Box 1 title &laquo;أن يقدم الشخص عائلته.&raquo;, the gloss &laquo;أحد أفراد العائلة&raquo; after &laquo;This is my &hellip;&raquo;, and the note &laquo;نسخدم [Who] للسؤال عن شخص ما.&raquo;. Box 2 title replaced with the book&rsquo;s own wording &laquo;To introduce family members using demonstrative pronouns.&raquo; and its Arabic &laquo;تقديم أفراد العائلة باستخدام ضمائر الإشارة.&raquo;, with &laquo;اسم مفرد &middot; هذا / هذه&raquo; and &laquo;اسم جمع &middot; هؤلاء&raquo;. Box 3 now carries the book&rsquo;s pattern lines with &laquo;اسم جمع&raquo; and &laquo;اسم مفرد&raquo; inside the brackets, and the answer line with &laquo;الإجابة: الإثبات&raquo;, &laquo;الفاعل&raquo; and &laquo;النفي&raquo;. The invented title &laquo;Do / Does + have&raquo; is gone; the book prints no title for that box, only its number and the pattern.</li>
     <li>9 Dec 2026: built from the book&rsquo;s own pages 8 and 9, checked item by item against the publisher PDF. Page 8 is the sixteen-word Vocabulary list; page 9 is the sh / ch phonics and the three Language boxes.</li>
     <li>The words, their order, the phonics groups and the language examples are the book&rsquo;s. Nothing has been added to them.</li>
     <li>The pictures are drawn for this app; the book&rsquo;s own artwork is not used.</li>
