@@ -50,6 +50,13 @@
   .tf{display:flex;gap:7px;flex:0 0 auto}
   .tf button{border:1.5px solid var(--line);background:#fff;font:700 15px/1 inherit;padding:8px 12px;border-radius:11px;color:var(--navy)}
   .tf button.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fbpill{margin-top:7px;display:inline-block;font:800 13px/1.2 inherit;border-radius:10px;padding:6px 10px}
+.fbp{display:inline-block;margin-left:8px;font:800 12px/1.2 inherit;border-radius:9px;padding:4px 8px}
+.fbp.good{background:#E7F5F2;color:#14624F;border:2px solid #9BD9BC}
+.fbp.bad{background:#FDEBE6;color:#B3261E;border:2px solid #EFB3AD}
+.qblock .stmt.ok{background:#F1FBF6;border-color:#14624F}
+.qblock .stmt.bad{background:#FDF4F3;border-color:#B3261E}
+.tf button.right{border:3px solid #14624F;color:#14624F;background:#fff;box-shadow:0 0 0 2px #D6EFE3}
   .qblock .stmt.ok span.t{color:var(--teal)}
   .qblock .stmt.bad span.t{color:var(--coral)}
   footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:10px 12px;display:flex;gap:10px;align-items:center}
@@ -275,11 +282,22 @@ document.getElementById('check').onclick = function(){
       row.classList.remove('ok','bad');
       if(!(key in answers)){ missing++; total++; return; }
       total++;
-      if(answers[key] === st[1]){ ok++; row.classList.add('ok'); }
-      else row.classList.add('bad');
+      var p=row.querySelector('.fbp'); if(!p){p=document.createElement('span');p.className='fbp';row.appendChild(p);}
+      var right=(answers[key] === st[1]);
+      if(right){ ok++; row.classList.add('ok'); p.className='fbp good'; p.textContent='صح ✓'; }
+      else { row.classList.add('bad'); p.className='fbp bad'; p.textContent='غلط ✕';
+        [].forEach.call(row.querySelectorAll('.tf button'), function(c){ if(c.dataset.v === (st[1]?'1':'0')) c.classList.add('right'); }); }
     });
   });
   scoreEl.innerHTML = ok + '<small>of ' + total + '</small>';
+  try{
+    if(ok===total && total>0){
+      var pa=new Audio(A+'applause.mp3'); pa.play().catch(function(){});
+      var pw=new Audio(A+'well-done.wav'); pw.play().catch(function(){});
+    } else {
+      var pn=new Audio(A+'soft-no.mp3'); pn.play().catch(function(){});
+    }
+  }catch(e){}
   window.__cpScore = {ok: ok, total: total, missing: missing};
   return window.__cpScore;
 };
@@ -287,6 +305,8 @@ document.getElementById('again').onclick = function(){
   answers = {};
   [].forEach.call(document.querySelectorAll('.tf button'), function(b){ b.classList.remove('sel'); });
   [].forEach.call(document.querySelectorAll('.stmt'), function(r){ r.classList.remove('ok','bad'); });
+  [].forEach.call(document.querySelectorAll('.fbp'), function(p){ p.remove(); });
+  [].forEach.call(document.querySelectorAll('.tf button.right'), function(c){ c.classList.remove('right'); });
   scoreEl.innerHTML = '—<small>of 26</small>';
   if(window.speechSynthesis) window.speechSynthesis.cancel();
   if(EN_AUDIO){ try{ EN_AUDIO.pause(); EN_AUDIO.currentTime = 0; }catch(e){} }
