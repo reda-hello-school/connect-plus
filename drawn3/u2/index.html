@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F3A63">
+<title>Connect Plus · Unit 2 · Meet my family</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--navy:#1F3A63;--coral:#E76F51;--teal:#2A9D8F;--sand:#F4EBD9;--ink:#2B2B2B;--line:#E4DCCB}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 16px 16px;border-radius:0 0 22px 22px}
+.kicker{margin:0;font:700 11.5px/1 inherit;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+h1{margin:6px 0 0;font-size:23px;line-height:1.2}
+.by{margin:4px 0 0;font-size:12.5px;opacity:.7}
+a.back{display:inline-block;margin-top:10px;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);padding:9px 12px;border-radius:11px;font:700 12.5px/1 inherit}
+main{padding:14px 14px 40px;max-width:760px;margin:0 auto}
+.lesson{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px;margin-bottom:16px}
+.lk{font:700 11px/1 inherit;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin:0}
+h2{margin:6px 0 2px;font-size:19px}
+.sub{margin:0 0 10px;font-size:13.5px;color:#6b6558}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:520px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#FCFAF6;border:1.5px solid var(--line);border-radius:14px;padding:7px 5px 9px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.card.on{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,157,143,.18)}
+.card img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+.card .w{font:700 11.5px/1.15 inherit;text-align:center;color:var(--navy)}
+.talk{display:flex;flex-direction:column;gap:8px}
+.line{display:flex;gap:8px;align-items:flex-start;background:#FCFAF6;border:1.5px solid var(--line);border-radius:14px;padding:9px 10px;cursor:pointer}
+.line .who{font:700 11.5px/1.2 inherit;color:var(--teal);flex:0 0 auto;min-width:44px}
+.line .tx{font:600 14px/1.35 inherit}
+.letter{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.letter .L{font:800 44px/1 inherit;color:var(--coral)}
+.letter .ph{font:700 16px/1 inherit;color:var(--navy)}
+.tip{margin:8px 0 0;font-size:13px;color:#6b6558}
+.practice{margin-top:14px;border-top:1.5px dashed var(--line);padding-top:12px}
+.pt{margin:0 0 9px;font:700 12px/1 inherit;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
+.q{font:600 15px/1.35 inherit;margin:0 0 10px}
+.spk{background:var(--navy);color:#fff;border:0;border-radius:14px;padding:13px 18px;font:700 15px/1 inherit;display:inline-flex;gap:9px;align-items:center;cursor:pointer}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.opts.pics{grid-template-columns:repeat(4,1fr)}
+.opt{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px 8px;font:700 14px/1.2 inherit;color:var(--navy);cursor:pointer;text-align:center}
+.opt.pic{padding:5px}
+.opt.pic img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+.opt.ok{background:#E7F5F2;border-color:var(--teal);color:var(--teal)}
+.opt.no{background:#FDEBE6;border-color:var(--coral);color:var(--coral)}
+.opt[disabled]{cursor:default}
+.prow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:700 12.5px/1 inherit;color:#6b6558}
+.done{margin-top:10px;background:#E7F5F2;border:1.5px solid var(--teal);border-radius:13px;padding:10px 12px;font:700 14px/1.3 inherit;color:#1d6f64}
+.hidden{display:none}
+footer{padding:0 16px 30px;text-align:center;font:600 12px/1.5 inherit;color:#8a8272}
+.hub{display:grid;gap:10px}
+.hub a{display:block;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;text-decoration:none;color:var(--navy)}
+.hub a .t{font:700 16px/1.2 inherit}
+.hub a .m{font:600 12.5px/1.3 inherit;color:#6b6558;margin-top:3px}
+.hub a.soon{opacity:.55;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(31,58,99,.94);color:#fff;padding:10px 16px;border-radius:12px;font:700 13px/1 inherit;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">Connect Plus · Primary 1 · pages 8-9</p>
+  <h1>Unit 2 · Meet my family</h1>
+  <p class="by">Miss Reda · 5 lessons · 24 practice items</p>
+  <a class="back" href="../">← كل الوحدات</a>
+</header>
+<main>
+<section class="lesson">
+  <p class="lk">Lesson 1 · Vocabulary</p>
+  <h2>Meet my family</h2>
+  <p class="sub">Look, listen and repeat. 16 words.</p>
+  <div class="grid"><button class="card" data-k="mom"><img src="../../drawn2/assets/mom.webp" alt=""><span class="w">mom</span></button><button class="card" data-k="dad"><img src="../../drawn2/assets/dad.webp" alt=""><span class="w">dad</span></button><button class="card" data-k="grandma"><img src="../../drawn2/assets/grandma.webp" alt=""><span class="w">grandma</span></button><button class="card" data-k="grandpa"><img src="../../drawn2/assets/grandpa.webp" alt=""><span class="w">grandpa</span></button><button class="card" data-k="brother"><img src="../../drawn2/assets/brother.webp" alt=""><span class="w">brother</span></button><button class="card" data-k="sister"><img src="../../drawn2/assets/sister.webp" alt=""><span class="w">sister</span></button><button class="card" data-k="me"><img src="../../drawn2/assets/me.webp" alt=""><span class="w">me</span></button><button class="card" data-k="baby"><img src="../../drawn2/assets/baby.webp" alt=""><span class="w">baby</span></button><button class="card" data-k="play"><img src="../../drawn2/assets/play.webp" alt=""><span class="w">play</span></button><button class="card" data-k="tidy"><img src="../../drawn2/assets/tidy.webp" alt=""><span class="w">tidy</span></button><button class="card" data-k="help"><img src="../../drawn2/assets/help.webp" alt=""><span class="w">help</span></button><button class="card" data-k="makemybed"><img src="../../drawn2/assets/makemybed.webp" alt=""><span class="w">make my bed</span></button><button class="card" data-k="pull"><img src="../../drawn2/assets/pull.webp" alt=""><span class="w">pull</span></button><button class="card" data-k="big"><img src="../../drawn2/assets/big.webp" alt=""><span class="w">big</span></button><button class="card" data-k="small"><img src="../../drawn2/assets/small.webp" alt=""><span class="w">small</span></button><button class="card" data-k="turnip"><img src="../../drawn2/assets/turnip.webp" alt=""><span class="w">turnip</span></button></div>
+  <div class="practice" data-rounds="[{&quot;type&quot;: &quot;pic&quot;, &quot;q&quot;: &quot;grandma&quot;, &quot;a&quot;: &quot;grandma&quot;, &quot;opts&quot;: [&quot;grandma&quot;, &quot;mom&quot;, &quot;sister&quot;, &quot;baby&quot;]}, {&quot;type&quot;: &quot;pic&quot;, &quot;q&quot;: &quot;grandpa&quot;, &quot;a&quot;: &quot;grandpa&quot;, &quot;opts&quot;: [&quot;grandpa&quot;, &quot;dad&quot;, &quot;brother&quot;, &quot;me&quot;]}, {&quot;type&quot;: &quot;word&quot;, &quot;q&quot;: &quot;tidy&quot;, &quot;a&quot;: &quot;tidy&quot;, &quot;opts&quot;: [&quot;tidy&quot;, &quot;help&quot;, &quot;pull&quot;, &quot;play&quot;]}, {&quot;type&quot;: &quot;word&quot;, &quot;q&quot;: &quot;makemybed&quot;, &quot;a&quot;: &quot;make my bed&quot;, &quot;opts&quot;: [&quot;make my bed&quot;, &quot;tidy&quot;, &quot;help&quot;, &quot;play&quot;]}, {&quot;type&quot;: &quot;read&quot;, &quot;img&quot;: &quot;turnip&quot;, &quot;a&quot;: &quot;turnip&quot;, &quot;opts&quot;: [&quot;turnip&quot;, &quot;big&quot;, &quot;small&quot;]}, {&quot;type&quot;: &quot;read&quot;, &quot;img&quot;: &quot;baby&quot;, &quot;a&quot;: &quot;baby&quot;, &quot;opts&quot;: [&quot;baby&quot;, &quot;me&quot;, &quot;sister&quot;]}]">
+      <p class="pt">Practice · 6 items</p>
+      <p class="q"></p>
+      <button class="spk">🔊 <span>اسمع</span></button>
+      <div class="opts"></div>
+      <div class="prow"><span class="pcount"></span><span>Miss Reda · Connect Plus</span></div>
+      <div class="done hidden"></div>
+      <p style="margin:10px 0 0"><button class="again" style="background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:9px 13px;font:700 12.5px/1 inherit;color:var(--navy)">أعد التمرين</button></p>
+    </div>
+</section><section class="lesson">
+  <p class="lk">Lesson 2 · Phonics</p>
+  <h2>sh · /ʃ/</h2>
+  <p class="sub">short · shake hands · ship</p>
+  <div class="grid"><button class="card" data-k="short"><img src="../../drawn2/assets/short.webp" alt=""><span class="w">short</span></button><button class="card" data-k="shakehands"><img src="../../drawn2/assets/shakehands.webp" alt=""><span class="w">shake hands</span></button><button class="card" data-k="ship"><img src="../../drawn2/assets/ship.webp" alt=""><span class="w">ship</span></button></div>
+  <div class="practice" data-rounds="[{&quot;type&quot;: &quot;pic&quot;, &quot;q&quot;: &quot;ship&quot;, &quot;a&quot;: &quot;ship&quot;, &quot;opts&quot;: [&quot;ship&quot;, &quot;chair&quot;, &quot;child&quot;, &quot;teacher&quot;]}, {&quot;type&quot;: &quot;word&quot;, &quot;q&quot;: &quot;short&quot;, &quot;a&quot;: &quot;short&quot;, &quot;opts&quot;: [&quot;short&quot;, &quot;ship&quot;, &quot;shake hands&quot;, &quot;child&quot;]}, {&quot;type&quot;: &quot;pic&quot;, &quot;q&quot;: &quot;shakehands&quot;, &quot;a&quot;: &quot;shakehands&quot;, &quot;opts&quot;: [&quot;shakehands&quot;, &quot;ship&quot;, &quot;chair&quot;, &quot;child&quot;]}, {&quot;type&quot;: &quot;read&quot;, &quot;img&quot;: &quot;ship&quot;, &quot;a&quot;: &quot;ship&quot;, &quot;opts&quot;: [&quot;ship&quot;, &quot;chair&quot;, &quot;child&quot;]}, {&quot;type&quot;: &quot;read&quot;, &quot;img&quot;: &quot;shorthair&quot;, &quot;a&quot;: &quot;short&quot;, &quot;opts&quot;: [&quot;short&quot;, &quot;chair&quot;, &quot;teacher&quot;]}]">
+      <p class="pt">Practice · 5 items</p>
+      <p class="q"></p>
+      <button class="spk">🔊 <span>اسمع</span></button>
+      <div class="opts"></div>
+      <div class="prow"><span class="pcount"></span><span>Miss Reda · Connect Plus</span></div>
+      <div class="done hidden"></div>
+      <p style="margin:10px 0 0"><button class="again" style="background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:9px 13px;font:700 12.5px/1 inherit;color:var(--navy)">أعد التمرين</button></p>
+    </div>
+</section><section class="lesson">
+  <p class="lk">Lesson 3 · Phonics</p>
+  <h2>ch · /tʃ/</h2>
+  <p class="sub">teacher · child · chair</p>
+  <div class="grid"><button class="card" data-k="teacher"><img src="../../drawn2/assets/teacher.webp" alt=""><span class="w">teacher</span></button><button class="card" data-k="child"><img src="../../drawn2/assets/child.webp" alt=""><span class="w">child</span></button><button class="card" data-k="chair"><img src="../../drawn2/assets/chair.webp" alt=""><span class="w">chair</span></button></div>
+  <div class="practice" data-rounds="[{&quot;type&quot;: &quot;pic&quot;, &quot;q&quot;: &quot;teacher&quot;, &quot;a&quot;: &quot;teacher&quot;, &quot;opts&quot;: [&quot;teacher&quot;, &quot;child&quot;, &quot;chair&quot;, &quot;ship&quot;]}, {&quot;type&quot;: &quot;pic&quot;, &quot;q&quot;: &quot;child&quot;, &quot;a&quot;: &quot;child&quot;, &quot;opts&quot;: [&quot;child&quot;, &quot;chair&quot;, &quot;teacher&quot;, &quot;short&quot;]}, {&quot;type&quot;: &quot;word&quot;, &quot;q&quot;: &quot;chair&quot;, &quot;a&quot;: &quot;chair&quot;, &quot;opts&quot;: [&quot;chair&quot;, &quot;child&quot;, &quot;teacher&quot;, &quot;ship&quot;]}, {&quot;type&quot;: &quot;read&quot;, &quot;img&quot;: &quot;teacher&quot;, &quot;a&quot;: &quot;teacher&quot;, &quot;opts&quot;: [&quot;teacher&quot;, &quot;child&quot;, &quot;chair&quot;]}, {&quot;type&quot;: &quot;read&quot;, &quot;img&quot;: &quot;chair&quot;, &quot;a&quot;: &quot;chair&quot;, &quot;opts&quot;: [&quot;chair&quot;, &quot;child&quot;, &quot;ship&quot;]}]">
+      <p class="pt">Practice · 5 items</p>
+      <p class="q"></p>
+      <button class="spk">🔊 <span>اسمع</span></button>
+      <div class="opts"></div>
+      <div class="prow"><span class="pcount"></span><span>Miss Reda · Connect Plus</span></div>
+      <div class="done hidden"></div>
+      <p style="margin:10px 0 0"><button class="again" style="background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:9px 13px;font:700 12.5px/1 inherit;color:var(--navy)">أعد التمرين</button></p>
+    </div>
+</section><section class="lesson">
+  <p class="lk">Lesson 4 · Language</p>
+  <h2>Who is this?</h2>
+  <p class="sub">This is my ... · These are my ...</p>
+  <div class="talk"><div class="line" data-k="whosthis"><span class="who">Maya</span><span class="tx">Who's this?</span></div><div class="line" data-k="thisismysister"><span class="who">Hana</span><span class="tx">This is my sister.</span></div><div class="line" data-k="thesearemycousins"><span class="who">Maya</span><span class="tx">These are my cousins.</span></div></div>
+  <div class="practice" data-rounds="[{&quot;type&quot;: &quot;qa&quot;, &quot;q&quot;: &quot;whosthis&quot;, &quot;a&quot;: &quot;This is my sister.&quot;, &quot;opts&quot;: [&quot;This is my sister.&quot;, &quot;These are my cousins.&quot;, &quot;Yes, I do.&quot;]}, {&quot;type&quot;: &quot;qa&quot;, &quot;q&quot;: &quot;thisismysister&quot;, &quot;a&quot;: &quot;These are my cousins.&quot;, &quot;opts&quot;: [&quot;These are my cousins.&quot;, &quot;This is my sister.&quot;, &quot;No, I do not.&quot;]}, {&quot;type&quot;: &quot;gram&quot;, &quot;s&quot;: &quot;___ is my sister.&quot;, &quot;a&quot;: &quot;This&quot;, &quot;opts&quot;: [&quot;This&quot;, &quot;These&quot;]}, {&quot;type&quot;: &quot;gram&quot;, &quot;s&quot;: &quot;___ are my cousins.&quot;, &quot;a&quot;: &quot;These&quot;, &quot;opts&quot;: [&quot;These&quot;, &quot;This&quot;]}]">
+      <p class="pt">Practice · 4 items</p>
+      <p class="q"></p>
+      <button class="spk">🔊 <span>اسمع</span></button>
+      <div class="opts"></div>
+      <div class="prow"><span class="pcount"></span><span>Miss Reda · Connect Plus</span></div>
+      <div class="done hidden"></div>
+      <p style="margin:10px 0 0"><button class="again" style="background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:9px 13px;font:700 12.5px/1 inherit;color:var(--navy)">أعد التمرين</button></p>
+    </div>
+</section><section class="lesson">
+  <p class="lk">Lesson 5 · Language</p>
+  <h2>Do you have ...?</h2>
+  <p class="sub">Yes, I do. · No, I don't.</p>
+  <div class="talk"><div class="line" data-k="doyouhaveasister"><span class="who">Maya</span><span class="tx">Do you have a sister?</span></div><div class="line" data-k="yesido"><span class="who">Hana</span><span class="tx">Yes, I do.</span></div></div>
+  <div class="practice" data-rounds="[{&quot;type&quot;: &quot;qa&quot;, &quot;q&quot;: &quot;doyouhaveasister&quot;, &quot;a&quot;: &quot;Yes, I do.&quot;, &quot;opts&quot;: [&quot;Yes, I do.&quot;, &quot;This is my sister.&quot;, &quot;These are my cousins.&quot;]}, {&quot;type&quot;: &quot;gram&quot;, &quot;s&quot;: &quot;Do you ___ a sister?&quot;, &quot;a&quot;: &quot;have&quot;, &quot;opts&quot;: [&quot;have&quot;, &quot;has&quot;]}, {&quot;type&quot;: &quot;gram&quot;, &quot;s&quot;: &quot;Does she ___ a sister?&quot;, &quot;a&quot;: &quot;have&quot;, &quot;opts&quot;: [&quot;have&quot;, &quot;has&quot;]}, {&quot;type&quot;: &quot;gram&quot;, &quot;s&quot;: &quot;Yes, I ___.&quot;, &quot;a&quot;: &quot;do&quot;, &quot;opts&quot;: [&quot;do&quot;, &quot;does&quot;]}]">
+      <p class="pt">Practice · 4 items</p>
+      <p class="q"></p>
+      <button class="spk">🔊 <span>اسمع</span></button>
+      <div class="opts"></div>
+      <div class="prow"><span class="pcount"></span><span>Miss Reda · Connect Plus</span></div>
+      <div class="done hidden"></div>
+      <p style="margin:10px 0 0"><button class="again" style="background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:9px 13px;font:700 12.5px/1 inherit;color:var(--navy)">أعد التمرين</button></p>
+    </div>
+</section>
+</main>
+<footer>Miss Reda · Connect Plus · Primary 1 · كل الكلمات والجمل من كتاب الطالب</footer>
+<div class="toast" id="toast">الصوت مش جاهز</div>
+<script>var A="../../drawn2/assets/";
+(function(){
+  var audio=new Audio(); audio.preload='auto';
+  var cur=null, toast=document.getElementById('toast'), tt=null;
+  function say(src, el){
+    if(cur) cur.classList.remove('on');
+    cur=el||null; if(el) el.classList.add('on');
+    audio.pause(); audio.currentTime=0; audio.src=src;
+    var pr=audio.play();
+    if(pr&&pr.catch) pr.catch(function(){ if(el) el.classList.remove('on'); toast.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('show');},1600); });
+  }
+  audio.addEventListener('ended',function(){ if(cur) cur.classList.remove('on'); });
+  document.querySelectorAll('.card[data-k]').forEach(function(el){
+    el.addEventListener('click',function(){ say(A+el.dataset.k+'.mp3', el); });
+  });
+  document.querySelectorAll('.line[data-k]').forEach(function(el){
+    el.addEventListener('click',function(){ say(A+'s-'+el.dataset.k+'.mp3', el); });
+  });
+
+  document.querySelectorAll('.practice').forEach(function(box){
+    var rounds=JSON.parse(box.dataset.rounds);
+    var i=0, right=0, locked=false;
+    var qEl=box.querySelector('.q'), optsEl=box.querySelector('.opts'), spkEl=box.querySelector('.spk');
+    var nEl=box.querySelector('.pcount'), doneEl=box.querySelector('.done');
+    function finish(){
+      box.querySelector('.prow').classList.add('hidden');
+      doneEl.classList.remove('hidden');
+      doneEl.textContent='خلصت التمرين · '+right+' من '+rounds.length;
+      if(right===rounds.length){
+        var pick=Math.random()<0.5?'praise-1':'praise-2';
+        var a1=new Audio(A+'applause.mp3'); a1.play().catch(function(){});
+        setTimeout(function(){ var a2=new Audio(A+pick+'.mp3'); a2.play().catch(function(){}); },250);
+      }
+    }
+    function show(){
+      if(i>=rounds.length){ finish(); return; }
+      var r=rounds[i]; locked=false;
+      nEl.textContent=(i+1)+' / '+rounds.length;
+      optsEl.className='opts'+(r.type==='pic'?' pics':'');
+      optsEl.innerHTML='';
+      if(r.type==='pic'||r.type==='read'){
+        if(r.type==='pic'){ qEl.textContent='اسمع واختار الصورة الصح'; spkEl.classList.remove('hidden'); spkEl.dataset.k=r.q; }
+        else { qEl.textContent='اقرا الكلمة واختار الصورة'; spkEl.classList.add('hidden'); }
+      } else if(r.type==='qa'){ qEl.textContent='اسمع السؤال واختار الرد الصح'; spkEl.classList.remove('hidden'); spkEl.dataset.k='s-'+r.q; }
+      else if(r.type==='gram'){ qEl.textContent=r.s; spkEl.classList.add('hidden'); }
+      else { qEl.textContent='اسمع الكلمة واختار الصح'; spkEl.classList.remove('hidden'); spkEl.dataset.k=r.q; }
+      r.opts.forEach(function(o){
+        var b=document.createElement('button');
+        b.className='opt'+(r.type==='pic'||r.type==='read'?' pic':'');
+        if(r.type==='pic'||r.type==='read'){ var k2=(r.type==='read')?o.toLowerCase().replace(/[^a-z]/g,''):o; var im=document.createElement('img'); im.src=A+k2+'.webp'; im.alt=''; b.appendChild(im); }
+        else { b.textContent=o; }
+        b.dataset.v=o;
+        b.onclick=function(){
+          if(locked) return;
+          var ok=(o===r.a);
+          if(ok){ b.classList.add('ok'); locked=true; right++; setTimeout(function(){ i++; show(); }, 620); }
+          else { b.classList.add('no'); b.disabled=true; }
+        };
+        optsEl.appendChild(b);
+      });
+    }
+    spkEl.onclick=function(){ say(A+spkEl.dataset.k+'.mp3', null); };
+    box.querySelector('.again').onclick=function(){ i=0; right=0; doneEl.classList.add('hidden'); box.querySelector('.prow').classList.remove('hidden'); show(); };
+    show();
+  });
+  var prim=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=');
+  document.addEventListener('touchstart',function(){prim.play().catch(function(){});},{once:true});
+})();
+</script>
+</body>
+</html>
