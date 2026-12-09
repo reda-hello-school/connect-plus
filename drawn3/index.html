@@ -124,7 +124,7 @@ footer{padding:0 16px 30px;text-align:center;font:600 12px/1.5 inherit;color:#8a
       r.opts.forEach(function(o){
         var b=document.createElement('button');
         b.className='opt'+(r.type==='pic'||r.type==='read'?' pic':'');
-        if(r.type==='pic'||r.type==='read'){ var im=document.createElement('img'); im.src=A+o+'.webp'; im.alt=''; b.appendChild(im); }
+        if(r.type==='pic'||r.type==='read'){ var k2=(r.type==='read')?o.toLowerCase().replace(/[^a-z]/g,''):o; var im=document.createElement('img'); im.src=A+k2+'.webp'; im.alt=''; b.appendChild(im); }
         else { b.textContent=o; }
         b.dataset.v=o;
         b.onclick=function(){
