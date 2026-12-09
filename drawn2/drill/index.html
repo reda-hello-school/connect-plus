@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FBF6E9">
+<title>تدريب عشوائي · Connect Plus</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--navy:#1F3A63;--gold:#C79A2E;--green:#14624F;--line:#EFE6D2;--page:#FBF6E9;--meta:#6b6558;--red:#B3261E}
+body{margin:0;background:var(--page);color:var(--navy);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 6px;text-align:center}
+h1{margin:0;font:800 20px/1.25 inherit;color:var(--gold)}
+.sub{margin:6px 0 0;font:700 13px/1.4 inherit;direction:rtl;color:var(--meta)}
+main{padding:8px 14px 100px;max-width:620px;margin:0 auto}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 14px rgba(31,58,99,.08)}
+.count{font:800 13px/1 inherit;color:var(--meta);text-align:center}
+.bar{height:10px;background:#F0E7D2;border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.fill{height:100%;background:linear-gradient(90deg,#14624F,#2A9D8F);border-radius:999px;transition:width .3s}
+.qtext{font:800 15px/1.35 inherit;text-align:center;direction:rtl;margin:0 0 10px}
+.pic{text-align:center}
+.pic img{max-width:190px;max-height:170px;object-fit:contain}
+.word{font:800 22px/1.3 inherit;text-align:center;margin:10px 0 4px;letter-spacing:.02em}
+.blank{display:inline-block;min-width:30px;border-bottom:3px solid var(--navy);margin:0 3px}
+.opts{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:10px}
+.opt{min-height:54px;flex:1 1 44%;border:2px solid var(--line);background:#fff;border-radius:14px;font:800 17px/1.15 inherit;color:var(--navy);padding:10px 8px;position:relative}
+.opt.ok{background:var(--green);border-color:var(--green);color:#fff}
+.opt.no{background:var(--red);border-color:var(--red);color:#fff}
+.opt.right{background:#fff;border:3px solid var(--green);color:var(--green);box-shadow:0 0 0 2px #D6EFE3}
+.opt.ok:after,.opt.no:after{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:#fff;font:800 14px/22px inherit}
+.opt.ok:after{content:"✓";color:var(--green)}
+.opt.no:after{content:"✕";color:var(--red)}
+.fb{margin-top:12px;font:800 15px/1.25 inherit;border-radius:12px;padding:9px 12px;display:none;text-align:center}
+.fb.on{display:block}
+.fb.good{background:#E4F6EC;color:var(--green);border:2px solid #9BD9BC}
+.fb.bad{background:#FCE9E7;color:var(--red);border:2px solid #EFB3AD}
+.fb .en{display:block;font:800 13px/1.2 inherit;margin-top:3px}
+.end{text-align:center}
+.end .big{font:800 34px/1 inherit;color:var(--green);margin:6px 0 2px}
+.btn{display:block;width:100%;margin-top:12px;background:var(--green);color:#fff;border:none;border-radius:14px;padding:16px;font:800 16px/1 inherit}
+.btn.alt{background:#fff;color:var(--green);border:2px solid var(--green)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,180%);background:#14624F;color:#fff;font:800 20px/1 inherit;padding:14px 22px;border-radius:16px;box-shadow:0 8px 24px rgba(20,98,79,.35);z-index:99;transition:transform .22s ease;pointer-events:none}
+#toast.on{transform:translate(-50%,0)}
+footer{padding:0 16px 26px;text-align:center;font:600 12px/1.5 inherit;color:#8a8272}
+</style>
+<link rel="stylesheet" href="../cp/cp.css">
+</head>
+<body>
+<div id="toast">Well done! 🎉</div>
+<header>
+  <h1>تدريب عشوائي</h1>
+  <p class="sub">١٠ أسئلة من الوحدات ١ و٢ و٣ · في كل مرة ترتيب جديد</p>
+</header>
+<main id="main"></main>
+<footer>Miss Reda · Connect Plus · Primary 1</footer>
+<script src="../cp/cp.js"></script>
+<script>
+var WORDS={"u1": [{"k": "browneyes", "img": "browneyes", "w": "brown eyes"}, {"k": "blueeyes", "img": "blueeyes", "w": "blue eyes"}, {"k": "greeneyes", "img": "greeneyes", "w": "green eyes"}, {"k": "brownhair", "img": "brownhair", "w": "brown hair"}, {"k": "blondhair", "img": "blondhair", "w": "blond hair"}, {"k": "blackhair", "img": "blackhair", "w": "black hair"}, {"k": "longhair", "img": "longhair", "w": "long hair"}, {"k": "shorthair", "img": "shorthair", "w": "short hair"}, {"k": "glasses", "img": "glasses", "w": "glasses"}, {"k": "curlyhair", "img": "curlyhair", "w": "curly hair"}, {"k": "straighthair", "img": "straighthair", "w": "straight hair"}, {"k": "redhair", "img": "redhair", "w": "red hair"}, {"k": "sharetoys", "img": "sharetoys", "w": "share toys"}, {"k": "smile", "img": "smile", "w": "smile"}, {"k": "shakehands", "img": "shakehands", "w": "shake hands"}, {"k": "playtogether", "img": "playtogether", "w": "play together"}, {"k": "saygoodbye", "img": "saygoodbye", "w": "Say goodbye."}, {"k": "sayhello", "img": "sayhello", "w": "Say hello."}, {"k": "makefriends", "img": "makefriends", "w": "make friends"}, {"k": "adult", "img": "adult", "w": "adult"}], "u2": [{"k": "mom", "img": "mom", "w": "mom"}, {"k": "dad", "img": "dad", "w": "dad"}, {"k": "grandma", "img": "grandma", "w": "grandma"}, {"k": "grandpa", "img": "grandpa", "w": "grandpa"}, {"k": "brother", "img": "brother", "w": "brother"}, {"k": "sister", "img": "sister", "w": "sister"}, {"k": "me", "img": "me", "w": "me"}, {"k": "baby", "img": "baby", "w": "baby"}, {"k": "play", "img": "play", "w": "play"}, {"k": "tidy", "img": "tidy", "w": "tidy"}, {"k": "help", "img": "help", "w": "help"}, {"k": "makemybed", "img": "makemybed", "w": "make my bed"}, {"k": "pull", "img": "pull", "w": "pull"}, {"k": "big", "img": "big", "w": "big"}, {"k": "small", "img": "small", "w": "small"}, {"k": "turnip", "img": "turnip", "w": "turnip"}], "u3": [{"k": "eraser", "img": "eraser", "w": "eraser"}, {"k": "ruler", "img": "ruler", "w": "ruler"}, {"k": "pencil", "img": "pencil", "w": "pencil"}, {"k": "sharpener", "img": "sharpener", "w": "sharpener"}, {"k": "pen", "img": "pen", "w": "pen"}, {"k": "table", "img": "table", "w": "table"}, {"k": "listen", "img": "listen", "w": "listen"}, {"k": "look", "img": "look", "w": "look"}, {"k": "read", "img": "read", "w": "read"}, {"k": "write", "img": "write", "w": "write"}, {"k": "sleep", "img": "sleep", "w": "sleep"}, {"k": "sing", "img": "sing", "w": "sing"}, {"k": "eat", "img": "eat", "w": "eat"}, {"k": "park", "img": "park", "w": "park"}, {"k": "butchers", "img": "butchers", "w": "butcher's"}, {"k": "bakery", "img": "bakery", "w": "bakery"}]};
+var LETTER=[{"img": "bag", "pre": "b", "post": "g", "ans": "a", "chips": ["a", "e", "i"], "src": "من المراجعة ص٣٢", "unit": "u1"}, {"img": "pencil", "pre": "penc", "post": "l", "ans": "i", "chips": ["e", "a", "i"], "src": "من المراجعة ص٣٨", "unit": "u1"}, {"img": "boy", "pre": "b", "post": "y", "ans": "o", "chips": ["u", "o", "a"], "src": "من المراجعة ص٣٤", "unit": "u1"}, {"img": "redhair", "pre": "r", "post": "d", "ans": "e", "chips": ["e", "a", "i"], "src": "من المراجعة ص٣٧", "unit": "u1"}, {"img": "greeneyes", "pre": "gr", "post": "en", "ans": "e", "chips": ["a", "i", "e"], "src": "من المراجعة ص٤٠", "unit": "u1"}, {"img": "blueeyes", "pre": "blu", "post": "", "ans": "e", "chips": ["i", "e", "a"], "src": "من المراجعة ص٤٦", "unit": "u1"}, {"img": "makefriends", "pre": "frie", "post": "ds", "ans": "n", "chips": ["n", "m", "r"], "src": "من المراجعة ص٤٢", "unit": "u1"}, {"img": "brownhair", "pre": "h", "post": "ir", "ans": "a", "chips": ["e", "i", "a"], "src": "من المراجعة ص٤٧", "unit": "u1"}, {"img": "", "pre": "b", "post": "rd", "ans": "i", "chips": ["a", "i", "e"], "src": "من المراجعة ص٤٧", "unit": "u1"}, {"img": "brother", "pre": "brot", "post": "er", "ans": "h", "chips": ["h", "n", "r"], "src": "من المراجعة ص٣١", "unit": "u2"}, {"img": "sister", "pre": "sis", "post": "er", "ans": "t", "chips": ["d", "r", "t"], "src": "من المراجعة ص٤١", "unit": "u2"}, {"img": "big", "pre": "b", "post": "g", "ans": "i", "chips": ["e", "i", "a"], "src": "من المراجعة ص٣٩", "unit": "u2"}, {"img": "chair", "pre": "ch", "post": "ir", "ans": "a", "chips": ["a", "e", "i"], "src": "من المراجعة ص٣٩", "unit": "u2"}, {"img": "small", "pre": "sm", "post": "ll", "ans": "a", "chips": ["e", "o", "a"], "src": "من المراجعة ص٤٨", "unit": "u2"}, {"img": "play", "pre": "pl", "post": "y", "ans": "a", "chips": ["i", "a", "e"], "src": "من المراجعة ص٥٤", "unit": "u2"}, {"img": "", "pre": "s", "post": "ake", "ans": "n", "chips": ["n", "m", "r"], "src": "من المراجعة ص٤٦", "unit": "u2"}, {"img": "", "pre": "sp", "post": "der", "ans": "i", "chips": ["a", "e", "i"], "src": "من المراجعة ص٤٣", "unit": "u2"}, {"img": "", "pre": "s", "post": "y", "ans": "k", "chips": ["g", "k", "c"], "src": "من المراجعة ص٤٥", "unit": "u2"}, {"img": "yellow", "pre": "ye", "post": "ow", "ans": "l", "chips": ["l", "r", "n"], "src": "من المراجعة ص٥٢", "unit": "u3"}, {"img": "table", "pre": "tab", "post": "e", "ans": "l", "chips": ["r", "n", "l"], "src": "من المراجعة ص٥٢", "unit": "u3"}, {"img": "", "pre": "flo", "post": "er", "ans": "w", "chips": ["n", "w", "r"], "src": "من المراجعة ص٣٩", "unit": "u3"}, {"img": "mouse", "pre": "mo", "post": "se", "ans": "u", "chips": ["u", "a", "e"], "src": "من المراجعة ص٢٩", "unit": "story"}, {"img": "story-cake", "pre": "ca", "post": "e", "ans": "k", "chips": ["t", "n", "k"], "src": "من المراجعة ص٣٤", "unit": "story"}, {"img": "story-hen", "pre": "h", "post": "n", "ans": "e", "chips": ["i", "e", "a"], "src": "من المراجعة ص٥٧", "unit": "story"}, {"img": "", "pre": "d", "post": "g", "ans": "o", "chips": ["o", "a", "e"], "src": "من المراجعة ص٤٥", "unit": "story"}];
+var A='../assets/';
+var main=document.getElementById('main');
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var AP=new Audio(A+'applause.mp3'); AP.preload='auto'; AP.volume=.85;
+var WD=new Audio(A+'well-done.wav'); WD.preload='auto'; WD.volume=1;
+var NE=new Audio(A+'soft-no.mp3'); NE.preload='auto'; NE.volume=.8;
+var toast=document.getElementById('toast'),tT=null;
+function play(a){try{a.currentTime=0;a.play().catch(function(){});}catch(e){}}
+function unlock(){play(AP);play(WD);play(NE);}
+document.addEventListener('touchstart',unlock,{once:true,passive:true});
+document.addEventListener('click',unlock,{once:true});
+function cheer(){ toast.classList.add('on'); clearTimeout(tT); tT=setTimeout(function(){toast.classList.remove('on');},1300); play(AP); play(WD); }
+function nope(){ play(NE); }
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+function picPool(){
+  var pool=[];
+  ['u1','u2','u3'].forEach(function(u){
+    var ws=WORDS[u]||[];
+    ws.forEach(function(w){
+      var others=shuffle(ws.filter(function(x){return x.w!==w.w;})).slice(0,3).map(function(x){return x.w;});
+      pool.push({type:'pic',img:w.img,ans:w.w,opts:shuffle([w.w].concat(others)),unit:u});
+    });
+  });
+  return pool;
+}
+function letterPool(){
+  return LETTER.map(function(it){
+    return {type:'let',img:it.img,pre:it.pre,post:it.post,ans:it.ans,opts:shuffle(it.chips),unit:it.unit,src:it.src};
+  });
+}
+function buildSet(){
+  var pics=shuffle(picPool()).slice(0,6);
+  var lets=shuffle(letterPool()).slice(0,4);
+  return shuffle(pics.concat(lets)).slice(0,10);
+}
+var items=[], idx=0, right=0, wrongs=[], locked=false;
+
+function renderEnd(){
+  main.innerHTML='';
+  var c=h('div','card end');
+  c.appendChild(h('p','count','خلصتي التدريب'));
+  c.appendChild(h('p','big',right+' / '+items.length));
+  var msg = right===items.length ? 'كل الإجابات صح! 🎉' : (right>=items.length*0.7?'شغل حلو، كمّلي كده':'يلا نجرب تاني');
+  c.appendChild(h('p','qtext',msg));
+  var again=h('button','btn','أعيدي التدريب'); again.onclick=start; c.appendChild(again);
+  if(wrongs.length){ var re=h('button','btn alt','جرّبي الأسئلة اللي غلطتي فيها'); re.onclick=function(){ retryWrong(); }; c.appendChild(re); }
+  main.appendChild(c);
+  if(right===items.length){ play(AP); play(WD); cheer(); } else { nope(); }
+}
+function retryWrong(){
+  items=wrongs.slice(); wrongs=[]; idx=0; right=0; show();
+}
+function show(){
+  if(idx>=items.length){ renderEnd(); return; }
+  locked=false;
+  var it=items[idx];
+  main.innerHTML='';
+  var c=h('div','card');
+  c.appendChild(h('p','count','سؤال '+(idx+1)+' من '+items.length));
+  var bar=h('div','bar'); var fill=h('div','fill'); fill.style.width=(idx/items.length*100)+'%'; bar.appendChild(fill); c.appendChild(bar);
+  if(it.type==='pic'){
+    c.appendChild(h('p','qtext','اختار الكلمة اللي في الصورة'));
+    var pic=h('div','pic'); var im=document.createElement('img'); im.src=A+it.img+'.webp'; im.alt=''; pic.appendChild(im); c.appendChild(pic);
+  } else {
+    c.appendChild(h('p','qtext','أكمل الحرف الناقص'));
+    if(it.img){ var p2=h('div','pic'); var im2=document.createElement('img'); im2.src=A+it.img+'.webp'; im2.alt=''; p2.appendChild(im2); c.appendChild(p2); }
+    var w=h('div','word'); w.appendChild(document.createTextNode(it.pre)); w.appendChild(h('span','blank','_')); w.appendChild(document.createTextNode(it.post)); c.appendChild(w);
+  }
+  var opts=h('div','opts'); var fb=h('div','fb');
+  it.opts.forEach(function(o){
+    var b=h('button','opt',o);
+    b.onclick=function(){
+      if(locked) return; locked=true;
+      var ok=(o===it.ans);
+      if(ok){ b.className='opt ok'; right++; fb.className='fb on good'; fb.innerHTML='<span>✓ صح</span><span class="en">Well done!</span>'; cheer(); setTimeout(function(){ idx++; show(); },1000); }
+      else {
+        b.className='opt no';
+        [].forEach.call(opts.children,function(x){ if(x.textContent===it.ans) x.className='opt right'; });
+        fb.className='fb on bad'; fb.innerHTML='<span>✕ غلط</span><span class="en">الصح: '+it.ans+'</span>'; nope();
+        wrongs.push(it);
+        setTimeout(function(){ idx++; show(); },1600);
+      }
+    };
+    opts.appendChild(b);
+  });
+  c.appendChild(opts); c.appendChild(fb);
+  main.appendChild(c);
+}
+function start(){ items=buildSet(); idx=0; right=0; wrongs=[]; show(); }
+start();
+</script>
+</body></html>
