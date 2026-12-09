@@ -1,0 +1,90 @@
+(function(){
+  var K_DONE='cp.done', K_LAST='cp.last', K_FONT='cp.font';
+  function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+  function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  var path=location.pathname;
+  function unitKey(){
+    var m=path.match(/\/(drawn2|drawn3)\/(u[123]|tests\/u[123])\//);
+    if(m){var u=m[2].replace('tests/','');return u;}
+    return null;
+  }
+  var unit=unitKey();
+  var done=ls(K_DONE,{});
+  function markDone(key,i){
+    if(!done[key])done[key]=[];
+    if(done[key].indexOf(i)<0){done[key].push(i);ss(K_DONE,done);}
+  }
+  // record last visited page (not the main pages)
+  if(!/\/(nav\.html|drawn3\/|\/drawn2\/|\/drawn3\/index\.html)$/.test(path)){
+    ss(K_LAST,{url:location.pathname+location.search+location.hash,t:Date.now()});
+  }
+  // font toggle
+  var big=ls(K_FONT,0);
+  function applyFont(){document.body.style.zoom=big?1.13:'';}
+  function fab(){
+    var w=document.createElement('div');w.className='cp-fab';
+    var b=document.createElement('button');b.textContent=big?'خط أصغر':'خط أكبر';
+    b.onclick=function(){big=big?0:1;ss(K_FONT,big);applyFont();b.textContent=big?'خط أصغر':'خط أكبر';};
+    w.appendChild(b);document.body.appendChild(w);
+  }
+  if(document.body){applyFont();fab();}
+  // progress: scan answer blocks and remember finished ones
+  function scan(){
+    if(!unit)return;
+    var blocks=document.querySelectorAll('.ex, .practice');
+    var list=done[unit]||[];
+    for(var i=0;i<blocks.length;i++){
+      var el=blocks[i];
+      var id=el.dataset.ex||(el.id||'').replace('practice-','')||String(i+1);
+      var finished=el.querySelector('.ok,.bad,.done:not(.hidden),.sel,canvas');
+      var typed=el.querySelector('input');
+      var typedOk=typed&&typed.value&&typed.value.trim().length>0;
+      if((finished||typedOk)&&list.indexOf(id)<0){markDone(unit,id);list=done[unit];}
+    }
+  }
+  if(unit)setInterval(scan,1200);
+  // progress bar + listen-and-repeat on unit pages
+  function bar(){
+    var total=/\/drawn2\/(nav-u[123]\.html)/.test(path)?8:(/\/drawn3\/u[123]\/index\.html/.test(path)?5:0);
+    if(!total)return;
+    var n=(done[unit]||[]).length; if(n>total)n=total;
+    var d=document.createElement('div');d.className='cp-bar';
+    d.innerHTML='<div class="t"><span>خلصتي '+n+' من '+total+' تدريب</span><span class="s">'+new Array(n+1).join('⭐')+'</span></div>'+
+      '<div class="cp-track"><div class="cp-fill" style="width:'+Math.round(100*n/total)+'%"></div></div>';
+    var main=document.querySelector('main')||document.body;
+    main.insertBefore(d,main.firstChild);
+  }
+  function listenRepeat(){
+    var cards=document.querySelectorAll('.card[data-k]');
+    if(!cards.length)return;
+    var b=document.createElement('button');b.className='cp-seq';b.textContent='🎧 اسمع وكرر';
+    var audio=new Audio();var i=0;
+    b.onclick=function(){
+      i=0;b.textContent='⏹ وقف';
+      function next(){
+        if(i>=cards.length){b.textContent='🎧 اسمع وكرر';return;}
+        var k=cards[i].dataset.k;i++;
+        audio.src='assets/'+k+'.mp3';
+        audio.onended=function(){setTimeout(next,450);};
+        audio.onerror=function(){setTimeout(next,120);};
+        audio.play().catch(function(){setTimeout(next,120);});
+      }
+      next();
+    };
+    var main=document.querySelector('main')||document.body;
+    main.insertBefore(b,main.firstChild);
+  }
+  function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f);}
+
+  ready(function(){
+    var main=document.querySelector('main'); if(!main) return;
+    var last=ls(K_LAST,null);
+    var isMain=/\/(drawn2\/nav\.html|drawn3\/|drawn3\/index\.html)$/.test(path);
+    if(isMain&&last&&last.url){
+      var a=document.createElement('a');a.className='cp-go';a.href=last.url;
+      a.textContent='كمّلي من اللي وقفتي عنده';
+      main.insertBefore(a,main.firstChild);
+    }
+  });
+  ready(function(){bar();listenRepeat();});
+})();
