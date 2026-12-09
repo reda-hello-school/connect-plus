@@ -2,23 +2,23 @@
 import os, json
 os.chdir('/tmp/cpr30')
 SETS = {
- 'u1': dict(title='Extra practice · Unit 1', sub='تمارين زيادة على الوحدة الأولى · من مراجعة الكتاب',
+ 'u1': dict(title='Extra practice · Unit 1', sub='Unit 1 extra practice · from the Final Revision',
    items=[('bag','b','g','a',['e','i'],'من المراجعة ص٣٢'),('pencil','penc','l','i',['e','a'],'من المراجعة ص٣٨'),
           ('boy','b','y','o',['a','u'],'من المراجعة ص٣٤'),('redhair','r','d','e',['a','i'],'من المراجعة ص٣٧'),
           ('greeneyes','gr','en','e',['a','i'],'من المراجعة ص٤٠'),('blueeyes','blu','','e',['a','i'],'من المراجعة ص٤٦'),
           ('makefriends','frie','ds','n',['m','r'],'من المراجعة ص٤٢'),('brownhair','h','ir','a',['e','i'],'من المراجعة ص٤٧'),
           ('','b','rd','i',['e','a'],'من المراجعة ص٤٧')],
    copy=[('I have 2 eyes.','من المراجعة ص١٩'),("What's your name?",'من المراجعة ص٥٤')]),
- 'u2': dict(title='Extra practice · Unit 2', sub='تمارين زيادة على الوحدة الثانية · من مراجعة الكتاب',
+ 'u2': dict(title='Extra practice · Unit 2', sub='Unit 2 extra practice · from the Final Revision',
    items=[('brother','brot','er','h',['n','r'],'من المراجعة ص٣١'),('sister','sis','er','t',['d','r'],'من المراجعة ص٤١'),
           ('big','b','g','i',['a','e'],'من المراجعة ص٣٩'),('chair','ch','ir','a',['e','i'],'من المراجعة ص٣٩'),
           ('small','sm','ll','a',['e','o'],'من المراجعة ص٤٨'),('play','pl','y','a',['e','i'],'من المراجعة ص٥٤'),
           ('','s','ake','n',['m','r'],'من المراجعة ص٤٦'),('','sp','der','i',['a','e'],'من المراجعة ص٤٣'),
           ('','s','y','k',['c','g'],'من المراجعة ص٤٥')], copy=[]),
- 'u3': dict(title='Extra practice · Unit 3', sub='تمارين زيادة على الوحدة الثالثة · من مراجعة الكتاب',
+ 'u3': dict(title='Extra practice · Unit 3', sub='Unit 3 extra practice · from the Final Revision',
    items=[('yellow','ye','ow','l',['r','n'],'من المراجعة ص٥٢'),('table','tab','e','l',['r','n'],'من المراجعة ص٥٢'),
           ('','flo','er','w',['r','n'],'من المراجعة ص٣٩')], copy=[]),
- 'story': dict(title='Extra practice · The Little Red Hen', sub='تمارين زيادة على القصة · من مراجعة الكتاب',
+ 'story': dict(title='Extra practice · The Little Red Hen', sub='Story extra practice · from the Final Revision',
    items=[('mouse','mo','se','u',['a','e'],'من المراجعة ص٢٩'),('story-cake','ca','e','k',['t','n'],'من المراجعة ص٣٤'),
           ('story-hen','h','n','e',['a','i'],'من المراجعة ص٥٧'),('','d','g','o',['a','e'],'من المراجعة ص٤٥')], copy=[]),
 }
@@ -36,12 +36,12 @@ HEAD = '''<!doctype html>
 body{margin:0;background:var(--page);color:var(--navy);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 header{padding:20px 16px 10px;text-align:center}
 h1{margin:0;font:800 20px/1.2 inherit;color:var(--gold)}
-.sub{margin:6px 0 0;font:700 13px/1.4 inherit;direction:rtl}
+.sub{margin:6px 0 0;font:700 13px/1.4 inherit}
 main{padding:6px 14px 90px;max-width:760px;margin:0 auto}
 .ex{background:#fff;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 4px 12px rgba(31,58,99,.07)}
 .ex h2{margin:0;font:800 15px/1.25 inherit;display:flex;gap:8px;align-items:baseline}
 .ex h2 .num{color:var(--gold)}
-.ex .ar{margin:5px 0 10px;font:700 12.5px/1.4 inherit;color:var(--meta);direction:rtl;text-align:right}
+.ex .ar{margin:5px 0 10px;font:700 12.5px/1.4 inherit;color:var(--meta)}
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .q{background:#FCFAF6;border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center;transition:border-color .15s,background .15s}
 .q img{width:100%;max-height:96px;object-fit:contain}
@@ -126,12 +126,12 @@ function letterQ(it,key){
       unlock(); if(done)return; done=true;
       var right=(c===it.ans);
       if(right){ b.className='chip ok'; q.className='q ok';
-        fb.className='fb on good'; fb.innerHTML='<span class="key">✓ صح</span><span class="en">Well done!</span>'; cheer();
+        fb.className='fb on good'; fb.innerHTML='<span class="key">✓ Correct</span><span class="en">Well done!</span>'; cheer();
       }else{
         b.className='chip no'; q.className='q no';
         [].forEach.call(ch.children,function(x){ if(x.textContent===it.ans) x.className='chip right'; });
         fb.className='fb on bad';
-        fb.innerHTML='<span class="key">✕ غلط</span><span class="en">الصح: '+it.ans+'</span>'; nope();
+        fb.innerHTML='<span class="key">✕ Try again</span><span class="en">Answer: '+it.ans+'</span>'; nope();
       }
     };
     ch.appendChild(b);
@@ -146,14 +146,14 @@ D.forEach(function(ex){
   if(ex.type==='copy'){
     ex.items.forEach(function(it){
       var q=h('div','q'); q.appendChild(h('div','word',it.text));
-      var ta=h('textarea','copybox'); ta.placeholder='اكتبي الجملة هنا'; q.appendChild(ta);
+      var ta=h('textarea','copybox'); ta.placeholder='Write the sentence here'; q.appendChild(ta);
       var fb=h('div','fb'); q.appendChild(fb); q.appendChild(h('p','src',it.src));
       q._ta=ta; q._fb=fb; q._ans=it.text; box.appendChild(q);
     });
   }
   main.appendChild(box);
 });
-var chk=h('button','btn','تحقق'); var out=h('p','score','');
+var chk=h('button','btn','Check'); var out=h('p','score','');
 chk.onclick=function(){
   unlock();
   var right=0,total=0;
@@ -163,8 +163,8 @@ chk.onclick=function(){
       total++;
       var v=(q._ta.value||'').trim().replace(/\\s+/g,' ').toLowerCase();
       var ok=(v===q._ans.toLowerCase());
-      if(ok){right++;q.className='q ok';fb.className='fb on good';fb.innerHTML='<span class="key">✓ صح</span><span class="en">Well done!</span>';cheer();}
-      else{q.className='q no';fb.className='fb on bad';fb.innerHTML='<span class="key">✕ غلط</span><span class="en">الصح: '+q._ans+'</span>';nope();}
+      if(ok){right++;q.className='q ok';fb.className='fb on good';fb.innerHTML='<span class="key">✓ Correct</span><span class="en">Well done!</span>';cheer();}
+      else{q.className='q no';fb.className='fb on bad';fb.innerHTML='<span class="key">✕ Try again</span><span class="en">Answer: '+q._ans+'</span>';nope();}
     }else if(fb&&fb.classList.contains('on')){
       total++; if(fb.classList.contains('good'))right++;
     }
@@ -186,14 +186,17 @@ def build(key,d):
     for i,(img,pre,post,ans,others,src) in enumerate(d['items']):
         opts=[ans]+list(others); r=i%len(opts); opts=opts[r:]+opts[:r]
         rows.append("   {img:%s,pre:%s,post:%s,ans:%s,chips:[%s],src:%s}"%(q(img),q(pre),q(post),q(ans),",".join(q(o) for o in opts),q(src)))
-    js=" {n:1,en:'Complete the missing letter.',ar:'أكمل الحرف الناقص',type:'letter',items:[\n"+",\n".join(rows)+"]}"
+    js=" {n:1,en:'Complete the missing letter.',ar:'Write the missing letter.',type:'letter',items:[\n"+",\n".join(rows)+"]}"
     if d['copy']:
         cs=[("   {text:%s,src:%s}"%(q(t),q(s))) for t,s in d['copy']]
-        js+=",\n {n:2,en:'Copy the following sentence.',ar:'انسخ الجملة',type:'copy',items:[\n"+",\n".join(cs)+"]}"
+        js+=",\n {n:2,en:'Copy the following sentence.',ar:'Copy the sentence.',type:'copy',items:[\n"+",\n".join(cs)+"]}"
     js+="\n];"
     html=HEAD.replace('__TITLE__',d['title']).replace('__SUB__',d['sub'])+js+TAIL
     out='drawn2/practice/%s'%key
     os.makedirs(out,exist_ok=True)
     open(out+'/index.html','w',encoding='utf-8').write(html)
     print('built',key,len(d['items']),'letter items',len(d['copy']),'copy items')
-for k,v in SETS.items(): build(k,v)
+import sys
+for k,v in SETS.items():
+    if len(sys.argv)>1 and k not in sys.argv[1:]: continue
+    build(k,v)

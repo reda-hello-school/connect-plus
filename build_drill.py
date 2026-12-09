@@ -67,8 +67,8 @@ footer{padding:0 16px 26px;text-align:center;font:600 12px/1.5 inherit;color:#8a
 <body>
 <div id="toast">Well done! 🎉</div>
 <header>
-  <h1>تدريب عشوائي</h1>
-  <p class="sub">١٠ أسئلة من الوحدات ١ و٢ و٣ · في كل مرة ترتيب جديد</p>
+  <h1>Random practice</h1>
+  <p class="sub">10 questions from Units 1, 2 and 3 · a new order every time</p>
 </header>
 <main id="main"></main>
 <footer>Miss Reda · Connect Plus · Primary 1</footer>
@@ -117,12 +117,12 @@ var items=[], idx=0, right=0, wrongs=[], locked=false;
 function renderEnd(){
   main.innerHTML='';
   var c=h('div','card end');
-  c.appendChild(h('p','count','خلصتي التدريب'));
+  c.appendChild(h('p','count','You finished'));
   c.appendChild(h('p','big',right+' / '+items.length));
-  var msg = right===items.length ? 'كل الإجابات صح! 🎉' : (right>=items.length*0.7?'شغل حلو، كمّلي كده':'يلا نجرب تاني');
+  var msg = right===items.length ? 'All correct! 🎉' : (right>=items.length*0.7?'Good work, keep going':'Let us try again');
   c.appendChild(h('p','qtext',msg));
-  var again=h('button','btn','أعيدي التدريب'); again.onclick=start; c.appendChild(again);
-  if(wrongs.length){ var re=h('button','btn alt','جرّبي الأسئلة اللي غلطتي فيها'); re.onclick=function(){ retryWrong(); }; c.appendChild(re); }
+  var again=h('button','btn','Practice again'); again.onclick=start; c.appendChild(again);
+  if(wrongs.length){ var re=h('button','btn alt','Try the ones you missed'); re.onclick=function(){ retryWrong(); }; c.appendChild(re); }
   main.appendChild(c);
   if(right===items.length){ play(AP); play(WD); cheer(); } else { nope(); }
 }
@@ -135,13 +135,13 @@ function show(){
   var it=items[idx];
   main.innerHTML='';
   var c=h('div','card');
-  c.appendChild(h('p','count','سؤال '+(idx+1)+' من '+items.length));
+  c.appendChild(h('p','count','Question '+(idx+1)+' of '+items.length));
   var bar=h('div','bar'); var fill=h('div','fill'); fill.style.width=(idx/items.length*100)+'%'; bar.appendChild(fill); c.appendChild(bar);
   if(it.type==='pic'){
-    c.appendChild(h('p','qtext','اختار الكلمة اللي في الصورة'));
+    c.appendChild(h('p','qtext','Choose the word in the picture.'));
     var pic=h('div','pic'); var im=document.createElement('img'); im.src=A+it.img+'.webp'; im.alt=''; pic.appendChild(im); c.appendChild(pic);
   } else {
-    c.appendChild(h('p','qtext','أكمل الحرف الناقص'));
+    c.appendChild(h('p','qtext','Write the missing letter.'));
     if(it.img){ var p2=h('div','pic'); var im2=document.createElement('img'); im2.src=A+it.img+'.webp'; im2.alt=''; p2.appendChild(im2); c.appendChild(p2); }
     var w=h('div','word'); w.appendChild(document.createTextNode(it.pre)); w.appendChild(h('span','blank','_')); w.appendChild(document.createTextNode(it.post)); c.appendChild(w);
   }
@@ -151,11 +151,11 @@ function show(){
     b.onclick=function(){
       if(locked) return; locked=true;
       var ok=(o===it.ans);
-      if(ok){ b.className='opt ok'; right++; fb.className='fb on good'; fb.innerHTML='<span>✓ صح</span><span class="en">Well done!</span>'; cheer(); setTimeout(function(){ idx++; show(); },1000); }
+      if(ok){ b.className='opt ok'; right++; fb.className='fb on good'; fb.innerHTML='<span>✓ Correct</span><span class="en">Well done!</span>'; cheer(); setTimeout(function(){ idx++; show(); },1000); }
       else {
         b.className='opt no';
         [].forEach.call(opts.children,function(x){ if(x.textContent===it.ans) x.className='opt right'; });
-        fb.className='fb on bad'; fb.innerHTML='<span>✕ غلط</span><span class="en">الصح: '+it.ans+'</span>'; nope();
+        fb.className='fb on bad'; fb.innerHTML='<span>✕ Try again</span><span class="en">Answer: '+it.ans+'</span>'; nope();
         wrongs.push(it);
         setTimeout(function(){ idx++; show(); },1600);
       }
