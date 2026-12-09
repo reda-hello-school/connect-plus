@@ -176,8 +176,6 @@ chk.onclick=function(){
     if(!rb){ rb=h('button','btn alt',''); rb.id='retryMissed'; rb.onclick=function(){ [].forEach.call(document.querySelectorAll('.q'),function(q){ var f=q.querySelector('.fb'); if(f&&f.classList.contains('bad')&&q._reset) q._reset(); }); rb.style.display='none'; window.scrollTo({top:0,behavior:'smooth'}); }; main.insertBefore(rb,chk); }
     rb.textContent='Try the ones you missed ('+missed.length+')'; rb.style.display='block';
   } else if(rb){ rb.style.display='none'; }
-  var sc=document.getElementById('cp-score'); if(!sc){sc=h('div','score');sc.id='cp-score';main.appendChild(sc);}
-  sc.textContent=right+' / '+total;
 };
 main.appendChild(chk); main.appendChild(out);
 </script>
