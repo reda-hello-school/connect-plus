@@ -5,8 +5,12 @@
   .grid .card img{width:100%;height:auto}
 }
 .opt,.chip,.tf button,.sent,.picbtn{min-height:54px!important;font-size:17px!important;padding:12px 14px!important;border-radius:14px!important}
-.opts{display:flex;flex-wrap:wrap;gap:10px}
-.opts .opt{flex:1 1 44%}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opts .opt{flex:none;min-width:0;overflow-wrap:anywhere}
+.opts:has(> .opt:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chips:has(> .chip:nth-child(3):last-child){flex-wrap:nowrap}
+.chips:has(> .chip:nth-child(3):last-child) .chip{min-width:0;padding:12px 7px!important}
 .cp-fab{position:fixed;right:12px;bottom:14px;z-index:60;display:flex;gap:8px}
 .cp-fab button{border:none;background:#1F3A63;color:#fff;border-radius:999px;padding:11px 15px;font:800 13px/1 inherit;box-shadow:0 6px 16px rgba(31,58,99,.28)}
 .cp-fab button:active{opacity:.85}

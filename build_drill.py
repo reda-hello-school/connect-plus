@@ -28,7 +28,7 @@ HTML = r'''<!doctype html>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--navy:#1F3A63;--gold:#C79A2E;--green:#14624F;--line:#EFE6D2;--page:#FBF6E9;--meta:#6b6558;--red:#B3261E}
 body{margin:0;background:var(--page);color:var(--navy);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-header{padding:18px 16px 6px;text-align:center}
+header{position:sticky;top:0;z-index:6;background:var(--page);padding:14px 16px 6px;text-align:center}
 h1{margin:0;font:800 20px/1.25 inherit;color:var(--gold)}
 .sub{margin:6px 0 0;font:700 13px/1.4 inherit;color:var(--meta)}
 main{padding:8px 14px 100px;max-width:620px;margin:0 auto}
@@ -37,12 +37,13 @@ main{padding:8px 14px 100px;max-width:620px;margin:0 auto}
 .bar{height:10px;background:#F0E7D2;border-radius:999px;overflow:hidden;margin:8px 0 14px}
 .fill{height:100%;background:linear-gradient(90deg,#14624F,#2A9D8F);border-radius:999px;transition:width .3s}
 .qtext{font:800 15px/1.35 inherit;text-align:center;margin:0 0 10px}
+.qar{font:700 12.5px/1.4 inherit;color:var(--meta);text-align:center;margin:-4px 0 10px}
 .pic{text-align:center}
 .pic img{max-width:190px;max-height:170px;object-fit:contain}
 .word{font:800 22px/1.3 inherit;text-align:center;margin:10px 0 4px;letter-spacing:.02em}
 .blank{display:inline-block;min-width:30px;border-bottom:3px solid var(--navy);margin:0 3px}
-.opts{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:10px}
-.opt{min-height:54px;flex:1 1 44%;border:2px solid var(--line);background:#fff;border-radius:14px;font:800 17px/1.15 inherit;color:var(--navy);padding:10px 8px;position:relative}
+.opts{display:grid;gap:9px;justify-content:center;margin-top:10px}
+.opt{min-height:54px;min-width:0;border:2px solid var(--line);background:#fff;border-radius:14px;font:800 17px/1.15 inherit;color:var(--navy);padding:10px 8px;position:relative}
 .opt.ok{background:var(--green);border-color:var(--green);color:#fff}
 .opt.no{background:var(--red);border-color:var(--red);color:#fff}
 .opt.right{background:#fff;border:3px solid var(--green);color:var(--green);box-shadow:0 0 0 2px #D6EFE3}
@@ -133,6 +134,7 @@ function retryWrong(){
 function show(){
   if(idx>=items.length){ renderEnd(); return; }
   locked=false;
+  try{toast.classList.remove('on');}catch(e){}
   var it=items[idx];
   main.innerHTML='';
   var c=h('div','card');
@@ -140,13 +142,15 @@ function show(){
   var bar=h('div','bar'); var fill=h('div','fill'); fill.style.width=(idx/items.length*100)+'%'; bar.appendChild(fill); c.appendChild(bar);
   if(it.type==='pic'){
     c.appendChild(h('p','qtext','Choose the word in the picture.'));
+    var arp1=h('p','qar','اختر الإجابة الصحيحة'); arp1.setAttribute('dir','rtl'); c.appendChild(arp1);
     var pic=h('div','pic'); var im=document.createElement('img'); im.src=A+it.img+'.webp'; im.alt=''; pic.appendChild(im); c.appendChild(pic);
   } else {
     c.appendChild(h('p','qtext','Write the missing letter.'));
+    var arp2=h('p','qar','اكتب الحرف الناقص'); arp2.setAttribute('dir','rtl'); c.appendChild(arp2);
     if(it.img){ var p2=h('div','pic'); var im2=document.createElement('img'); im2.src=A+it.img+'.webp'; im2.alt=''; p2.appendChild(im2); c.appendChild(p2); }
     var w=h('div','word'); w.appendChild(document.createTextNode(it.pre)); w.appendChild(h('span','blank','_')); w.appendChild(document.createTextNode(it.post)); c.appendChild(w);
   }
-  var opts=h('div','opts'); var fb=h('div','fb');
+  var opts=h('div','opts'); opts.style.gridTemplateColumns='repeat('+(it.opts.length===3?3:2)+',1fr)'; var fb=h('div','fb');
   it.opts.forEach(function(o){
     var b=h('button','opt',o);
     b.onclick=function(){
