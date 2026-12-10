@@ -32,6 +32,8 @@
   +'.cpp-tab .i{font-size:19px;line-height:1}'
   +'.cpp-tab.on{color:#14624F;background:#EDF6F1}'
   +'.cpp-tab.on .l{font-weight:900}'
+   /* transient toasts ride above the bar, never behind it */
+  +'#toast,.toast{bottom:calc(86px + env(safe-area-inset-bottom))!important;z-index:9200!important}'
    /* start screen */
   +'.cpp-splash{position:fixed;inset:0;z-index:9500;background:radial-gradient(120% 90% at 50% 0%,#FFFDF7 0%,#FBF6E9 55%,#F6EDD9 100%);'
   +'display:flex;align-items:center;justify-content:center;padding:24px 22px calc(24px + env(safe-area-inset-bottom));animation:cppFade .25s ease-out both;direction:rtl}'
@@ -65,8 +67,9 @@
     });
     document.body.appendChild(nav);
     /* keep the bar off the content, including the Check button at the end of an exercise */
-    /* anything else pinned to the bottom (page action bars, floating links) moves above the bar */
-    var vh=window.innerHeight;
+    /* anything else pinned to the bottom moves above the bar: full-width action bars first,
+       then the small floating links above those bars so the two never overlap */
+    var vh=window.innerHeight, wideH=0, smalls=[];
     var all=document.querySelectorAll('body *');
     for(var i=0;i<all.length;i++){
       var e=all[i];
@@ -74,13 +77,19 @@
       var cs=null; try{ cs=getComputedStyle(e); }catch(err){ continue; }
       if(!cs||cs.position!=='fixed') continue;
       var r=e.getBoundingClientRect();
-      if(!r.height) continue;
-      if(r.bottom>vh-58){
-        var off=Math.round(vh-r.bottom)+72;
-        e.style.bottom='calc('+off+'px + env(safe-area-inset-bottom))';
+      if(!r.height||r.bottom<=vh-58) continue;
+      if(r.width>=innerWidth*0.6){
+        wideH=Math.max(wideH,r.height);
+        e.style.bottom='calc(72px + env(safe-area-inset-bottom))';
+      }else{
+        smalls.push(e);
       }
     }
-    var extra=document.createElement('div'); extra.style.height='calc(64px + env(safe-area-inset-bottom))'; extra.setAttribute('aria-hidden','true');
+    var smallOff=72+(wideH?wideH+10:0);
+    for(var j=0;j<smalls.length;j++){
+      smalls[j].style.bottom='calc('+smallOff+'px + env(safe-area-inset-bottom))';
+    }
+    var extra=document.createElement('div'); extra.style.height='calc(76px + env(safe-area-inset-bottom))'; extra.setAttribute('aria-hidden','true');
     document.body.appendChild(extra);
   }
 

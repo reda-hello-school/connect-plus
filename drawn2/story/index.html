@@ -60,7 +60,7 @@
 .tf button.right{border:3px solid #14624F;color:#14624F;background:#fff;box-shadow:0 0 0 2px #D6EFE3}
   .qblock .stmt.ok span.t{color:var(--teal)}
   .qblock .stmt.bad span.t{color:var(--coral)}
-  footer{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));background:#fff;border-top:1.5px solid var(--line);padding:10px 12px;display:flex;gap:10px;align-items:center}
+  footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:10px 12px;display:flex;gap:10px;align-items:center}
   .btn{flex:1;border:0;border-radius:14px;padding:14px 0;font:700 15px/1 inherit;background:var(--navy);color:#fff}
   .btn.ghost{background:#EFE7DA;color:#6B6250;flex:0 0 96px}
   .score{flex:0 0 auto;font:700 14px/1.1 inherit;color:var(--navy);text-align:center;min-width:66px}
@@ -304,7 +304,7 @@ document.getElementById('again').onclick = function(){
 };
 window.__cpStory = {blocks: Q.length, statements: Q.reduce(function(a,b){ return a + b.length; }, 0)};
 </script>
-<a href="../nav.html" style="position:fixed;left:14px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ الأقسام</a>
+<a href="../nav.html" style="position:fixed;left:14px;bottom:14px;z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ الأقسام</a>
 <script src="../../drawn2/cp/cp.js"></script>
 <script src="../cp/ui.js"></script>
 </body>
