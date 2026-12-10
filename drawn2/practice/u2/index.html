@@ -77,7 +77,7 @@ footer{padding:0 16px 30px;text-align:center;font:600 12px/1.5 inherit;color:#8a
 <script>
 var A='../../assets/';
 var D=[
- {n:1,en:'Complete the missing letter.',ar:'Write the missing letter.',type:'letter',items:[
+ {n:1,en:'Complete the missing letter.',ar:'اكتب الحرف الناقص',type:'letter',items:[
    {img:'brother',pre:'brot',post:'er',ans:'h',chips:['h','n','r'],src:'من المراجعة ص٣١'},
    {img:'sister',pre:'sis',post:'er',ans:'t',chips:['d','r','t'],src:'من المراجعة ص٤١'},
    {img:'big',pre:'b',post:'g',ans:'i',chips:['e','i','a'],src:'من المراجعة ص٣٩'},
@@ -153,7 +153,7 @@ function letterQ(it,key){
 }
 D.forEach(function(ex){
   var box=h('section','ex'); var t=h('h2'); t.appendChild(h('span','num',String(ex.n))); t.appendChild(h('span',null,ex.en)); box.appendChild(t);
-  box.appendChild(h('p','ar',ex.ar));
+  var arp=h('p','ar',ex.ar); arp.setAttribute('dir','rtl'); arp.style.textAlign='right'; box.appendChild(arp);
   if(ex.type==='letter'){ var g=h('div','grid4'); ex.items.forEach(function(it){ g.appendChild(letterQ(it)); }); box.appendChild(g); }
   if(ex.type==='copy'){
     ex.items.forEach(function(it){
