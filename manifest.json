@@ -1,6 +1,6 @@
 {
-  "name": "Hello English G1",
-  "short_name": "Hello English",
+  "name": "Connect Plus G1",
+  "short_name": "Connect Plus",
   "description": "Miss Reda's English practice app for Primary 1, Connect Plus Units 1-3.",
   "start_url": "/connect-plus/drawn2/nav.html",
   "scope": "/connect-plus/",
