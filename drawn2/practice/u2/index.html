@@ -23,6 +23,8 @@ main{padding:6px 14px 90px;max-width:760px;margin:0 auto}
 .word{font:800 17px/1.3 inherit;margin-top:6px;letter-spacing:.02em}
 .blank{display:inline-block;min-width:26px;border-bottom:2px solid var(--navy);margin:0 2px}
 .chips{display:flex;gap:4px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.chips:has(> .chip:nth-child(3):last-child){flex-wrap:nowrap}
+.chips:has(> .chip:nth-child(3):last-child) .chip{flex:1 1 0;min-width:0;padding:0 2px}
 .chip{min-height:46px;min-width:40px;padding:0 4px;border:2px solid var(--line);background:#fff;border-radius:12px;font:800 17px/1 inherit;color:var(--navy);position:relative}
 .chip.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
 .q.ok{border-color:var(--green);background:#F1FBF6}
@@ -59,8 +61,8 @@ main{padding:6px 14px 90px;max-width:760px;margin:0 auto}
 .btn{display:block;width:100%;margin-top:12px;background:var(--green);color:#fff;border:none;border-radius:14px;padding:16px;font:800 16px/1 inherit}
 .btn.alt{background:#fff;color:var(--green);border:2px solid var(--green)}
 .score{margin:14px 0 0;text-align:center;font:800 15px/1.2 inherit;color:var(--navy)}
-#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,180%);background:#14624F;color:#fff;font:800 20px/1 inherit;padding:14px 22px;border-radius:16px;box-shadow:0 8px 24px rgba(20,98,79,.35);z-index:99;transition:transform .22s ease;pointer-events:none}
-#toast.on{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,180%);opacity:0;visibility:hidden;background:#14624F;color:#fff;font:800 20px/1 inherit;padding:14px 22px;border-radius:16px;box-shadow:0 8px 24px rgba(20,98,79,.35);z-index:99;transition:transform .22s ease;pointer-events:none}
+#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 footer{padding:0 16px 30px;text-align:center;font:600 12px/1.5 inherit;color:#8a8272}
 </style>
 <script src="../../cp/prog.js"></script>
@@ -110,9 +112,13 @@ WD.addEventListener('error',function(){wdReady=false;wdTried=true;});
 var unlocked=false;
 function unlock(){
   if(unlocked)return; unlocked=true;
-  try{AP.play().then(function(){AP.pause();AP.currentTime=0;}).catch(function(){});}catch(e){}
-  try{WD.play().then(function(){WD.pause();WD.currentTime=0;}).catch(function(){});}catch(e){}
-  try{NE.play().then(function(){NE.pause();NE.currentTime=0;}).catch(function(){});}catch(e){}
+  [AP,WD,NE].forEach(function(a){
+    try{var v=a.volume;a.volume=0;
+      var pr=a.play();
+      var done=function(){try{a.pause();a.currentTime=0;}catch(e){}a.volume=v;};
+      if(pr&&pr.then)pr.then(done).catch(function(){a.volume=v;});else done();
+    }catch(e){}
+  });
 }
 document.addEventListener('touchstart',unlock,{once:true,passive:true});
 document.addEventListener('click',unlock,{once:true});
