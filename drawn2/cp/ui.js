@@ -143,6 +143,89 @@
       navigator.storage.persisted().then(function(p){ if(!p) return navigator.storage.persist(); }).catch(function(){});
     }catch(e){}
   }
-  function start(){ keepOffline(); inject(); bar(); splash(); tools(); }
+  function appShell(){
+  (function(){
+    if(!('serviceWorker' in navigator)) return;
+    var REG=root+'sw.js', SCOPE=root;
+    var reg=null, btn=null, reloading=false;
+
+    /* ---- update button ---- */
+    function showUpdate(){
+      if(btn || !document.body) return;
+      btn=document.createElement('button');
+      btn.type='button';
+      btn.setAttribute('dir','rtl');
+      btn.textContent='في تحديث جديد';
+      btn.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:78px;z-index:2147483001;'
+        +'background:#C79A2E;color:#fff;border:0;border-radius:999px;padding:13px 22px;'
+        +'font:800 14.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;'
+        +'box-shadow:0 8px 22px rgba(31,58,99,.25);direction:rtl;cursor:pointer';
+      btn.addEventListener('click',applyUpdate);
+      document.body.appendChild(btn);
+    }
+    function applyUpdate(){
+      if(reloading) return;
+      reloading=true;
+      if(btn){ btn.textContent='بيتحدّث…'; btn.disabled=true; }
+      navigator.serviceWorker.addEventListener('controllerchange',function(){ location.reload(); });
+      var w=reg&&reg.waiting;
+      if(w){ w.postMessage({type:'SKIP_WAITING'}); setTimeout(function(){ location.reload(); },4000); }
+      else { location.reload(); }
+    }
+    function watch(r){
+      reg=r;
+      if(r.waiting && navigator.serviceWorker.controller) showUpdate();
+      r.addEventListener('updatefound',function(){
+        var nw=r.installing;
+        if(!nw) return;
+        nw.addEventListener('statechange',function(){
+          if(nw.state==='installed' && navigator.serviceWorker.controller) showUpdate();
+        });
+      });
+    }
+    function check(){
+      if(!reg){ return; }
+      try{ reg.update().catch(function(){}); }catch(e){}
+    }
+    function boot(){
+      navigator.serviceWorker.register(REG,{scope:SCOPE,updateViaCache:'none'}).then(function(r){
+        watch(r); check();
+      }).catch(function(){});
+      document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') check(); });
+      window.addEventListener('focus',check);
+    }
+    if(document.readyState==='complete') boot(); else window.addEventListener('load',boot);
+
+    /* ---- download progress pill ---- */
+    var box=null;
+    function paint(s){
+      if(!box){
+        box=document.createElement('div');
+        box.setAttribute('dir','rtl');
+        box.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:0;z-index:2147483000;'
+          +'background:#FFF9EE;border:1px solid #EFE6D2;border-top:0;border-radius:0 0 14px 14px;'
+          +'box-shadow:0 4px 14px rgba(31,58,99,.12);padding:7px 14px 9px;display:flex;align-items:center;gap:10px;'
+          +'font:800 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1F3A63;direction:rtl';
+        box.innerHTML='<span id="dl-t">بيتنزّل الكتاب</span>'
+          +'<span style="width:92px;height:6px;background:#EFE6D2;border-radius:99px;overflow:hidden;display:block">'
+          +'<i id="dl-f" style="display:block;height:100%;width:0;background:#C79A2E"></i></span>'
+          +'<span id="dl-p" style="color:#8a8272">0%</span>';
+        document.body.appendChild(box);
+      }
+      var pct=s.total?Math.round(s.done/s.total*100):0;
+      document.getElementById('dl-f').style.width=pct+'%';
+      document.getElementById('dl-p').textContent=pct+'%';
+      document.getElementById('dl-t').textContent=(s.state==='paused')?'هيكمّل لما النت يرجع':'بيتنزّل الكتاب';
+      if(s.state==='done'){ setTimeout(function(){ if(box&&box.parentNode){box.parentNode.removeChild(box);} box=null; },2500); }
+    }
+    navigator.serviceWorker.addEventListener('message',function(e){
+      if(e.data&&e.data.type==='fill-progress') paint(e.data);
+    });
+    function askFill(){ try{ var sw=navigator.serviceWorker.controller; if(sw) sw.postMessage({type:'fill-progress'}); }catch(e){} }
+    navigator.serviceWorker.ready.then(askFill).catch(function(){});
+    setTimeout(askFill,1500);
+  })();
+  }
+  function start(){ keepOffline(); appShell(); inject(); bar(); splash(); tools(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
