@@ -1,6 +1,9 @@
 /* saved names + per-name progress. Loaded by the main pages, the progress page and the practice sets. */
 (function(){
-  var DEF='مس رضا';
+  var DEF='';                     /* no name is pre-filled any more */
+  var PROMPT='اسم الطالب';        /* what the pill shows while there is no name */
+  var OLD_DEF='مس رضا';           /* the name this app used to pre-fill */
+  var K_SEEN='cp.namesV3';
   var K_NAME='connectplus.name';   /* old single-name key, kept in sync */
   var K_NAMES='cp.names';
   var K_CUR='cp.current';
@@ -16,8 +19,7 @@
   function name(){
     var n=clean(ls(K_CUR,''));
     if(!n) n=clean(raw(K_NAME));
-    if(!n) n=DEF;
-    return n;
+    return n;                      /* '' means: no name yet */
   }
   function names(){
     var a=ls(K_NAMES,[]); if(!Array.isArray(a)) a=[];
@@ -29,9 +31,17 @@
   function saveNames(a){ ss(K_NAMES,a); }
   function remember(n){
     n=clean(n); if(!n) return;
+    var was=name();
     var a=names(); if(a.indexOf(n)<0){ a.push(n); saveNames(a); }
     ss(K_CUR,n);
     try{ localStorage.setItem(K_NAME,n); }catch(e){}
+    /* work done before any name was typed belongs to the first name typed */
+    if(!was){
+      var all=ls(K_P2,null);
+      if(all && typeof all==='object' && all[''] && !all[n]){
+        all[n]=all['']; delete all['']; ss(K_P2,all);
+      }
+    }
   }
   function add(n){
     n=clean(n); if(!n) return name();
@@ -44,10 +54,9 @@
   function remove(n){
     n=clean(n); if(!n) return;
     var a=names().filter(function(x){return x!==n;});
-    if(!a.length) return;                 /* never leave zero names */
     saveNames(a);
     var all=migrate(); if(all[n]){ delete all[n]; ss(K_P2,all); }
-    if(name()===n) set(a[0]);
+    if(name()===n){ ss(K_CUR,''); try{ localStorage.setItem(K_NAME,''); }catch(e){} }
   }
 
   /* the flat old record moves under the name that was in use */
@@ -61,19 +70,18 @@
     if(legacy && typeof legacy==='object' && !Array.isArray(legacy)){
       var flat=false;
       for(var k in legacy){ if(legacy[k] && typeof legacy[k]==='object' && ('tries' in legacy[k])){ flat=true; break; } }
-      if(flat) out[name()]=legacy;
+      if(flat) out[name()||'']=legacy;
     }
     ss(K_P2,out);
-    remember(name());
     return out;
   }
   function all(){ return migrate(); }
-  function forName(n){ var a=all(); return a[clean(n)||name()]||{}; }
+  function forName(n){ var a=all(); return a[clean(n)||name()||'']||{}; }
 
   function record(key,right,total){
     if(!key) return;
     right=+right||0; total=+total||0;
-    var a=all(), n=name();
+    var a=all(), n=name()||'';
     if(!a[n]) a[n]={};
     var u=a[n][key]||{tries:0,right:0,total:0,wrong:0,last:null};
     u.tries++; u.right+=right; u.total+=total; u.wrong+=Math.max(0,total-right); u.last=new Date().toISOString();
@@ -92,6 +100,8 @@
    +'.cpp-row .cpp-x{flex:0 0 auto;color:#B3261E;font:800 16px/1 inherit;padding:6px 8px;border-radius:9px;background:#FBEFED}'
    +'.cpp-row.cpp-new{border-style:dashed;color:#14624F}'
    +'.cpp-row.cpp-cur{border-color:#14624F;box-shadow:0 0 0 2px rgba(20,98,79,.14)}'
+   +'.pill-empty{border-style:dashed;color:#8a8272}'
+   +'.cpp-empty{margin:2px 4px 10px;font:700 13px/1.5 inherit;color:#8a8272}'
    +'.cpp-cancel{display:block;width:100%;text-align:center;background:#F1EBDD;color:#1F3A63;border:0;border-radius:14px;padding:14px;font:800 15px/1 inherit;margin-top:2px;cursor:pointer}';
   function inject(){
     if(document.getElementById('cpp-css')) return;
@@ -106,7 +116,8 @@
     sh.appendChild(el('div','cpp-grab'));
     sh.appendChild(el('p','cpp-h','الاسم · مين اللي بيلعب؟'));
     var list=names(); var cur=name();
-    if(list.indexOf(cur)<0) list.unshift(cur);
+    if(cur&&list.indexOf(cur)<0) list.unshift(cur);
+    if(!list.length) sh.appendChild(el('p','cpp-empty','مفيش اسم محفوظ لسه · اكتبي اسم الطالب'));
     list.forEach(function(n){
       var r=el('div','cpp-row'+(n===cur?' cpp-cur':''));
       r.appendChild(el('span','cpp-nm',n));
@@ -145,12 +156,23 @@
     if(!btn) return;
     inject();
     var nm=btn.querySelector('.nm')||btn;
-    function paint(){ nm.textContent=name(); btn.setAttribute('aria-label','الاسم: '+name()); }
+    function paint(){
+      var n=name();
+      nm.textContent=n||PROMPT;
+      btn.className='pill'+(n?'':' pill-empty');
+      btn.setAttribute('aria-label', n?('الاسم: '+n):'اكتبي اسم الطالب');
+    }
     paint();
     btn.addEventListener('click',function(ev){ ev.preventDefault(); picker(paint); });
     return paint;
   }
 
   try{ all(); }catch(e){}
+  try{
+    if(!ls(K_SEEN,0)){
+      if(name()===OLD_DEF){ ss(K_CUR,''); try{ localStorage.setItem(K_NAME,''); }catch(e){} }
+      ss(K_SEEN,1);
+    }
+  }catch(e){}
   window.CPProg={name:name,names:names,set:set,add:add,remove:remove,all:all,forName:forName,record:record,mountPill:mountPill,picker:picker};
 })();
