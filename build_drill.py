@@ -59,8 +59,8 @@ main{padding:8px 14px 100px;max-width:620px;margin:0 auto}
 .end .big{font:800 34px/1 inherit;color:var(--green);margin:6px 0 2px}
 .btn{display:block;width:100%;margin-top:12px;background:var(--green);color:#fff;border:none;border-radius:14px;padding:16px;font:800 16px/1 inherit}
 .btn.alt{background:#fff;color:var(--green);border:2px solid var(--green)}
-#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,180%);background:#14624F;color:#fff;font:800 20px/1 inherit;padding:14px 22px;border-radius:16px;box-shadow:0 8px 24px rgba(20,98,79,.35);z-index:99;transition:transform .22s ease;pointer-events:none}
-#toast.on{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,180%);opacity:0;visibility:hidden;background:#14624F;color:#fff;font:800 20px/1 inherit;padding:14px 22px;border-radius:16px;box-shadow:0 8px 24px rgba(20,98,79,.35);z-index:99;transition:transform .22s ease;pointer-events:none}
+#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 footer{padding:0 16px 26px;text-align:center;font:600 12px/1.5 inherit;color:#8a8272}
 </style>
 <link rel="stylesheet" href="../cp/cp.css">
@@ -81,11 +81,19 @@ var A='../assets/';
 var main=document.getElementById('main');
 function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 var AP=new Audio(A+'applause.mp3'); AP.preload='auto'; AP.volume=.85;
-var WD=new Audio(A+'well-done.wav'); WD.preload='auto'; WD.volume=1;
+var WD=new Audio(A+'well-done-112.mp3'); WD.preload='auto'; WD.volume=1;
 var NE=new Audio(A+'soft-no.mp3'); NE.preload='auto'; NE.volume=.8;
 var toast=document.getElementById('toast'),tT=null;
 function play(a){try{a.currentTime=0;a.play().catch(function(){});}catch(e){}}
-function unlock(){play(AP);play(WD);play(NE);}
+function unlock(){
+  [AP,WD,NE].forEach(function(a){
+    try{var v=a.volume;a.volume=0;
+      var pr=a.play();
+      var done=function(){try{a.pause();a.currentTime=0;}catch(e){}a.volume=v;};
+      if(pr&&pr.then)pr.then(done).catch(function(){a.volume=v;});else done();
+    }catch(e){}
+  });
+}
 document.addEventListener('touchstart',unlock,{once:true,passive:true});
 document.addEventListener('click',unlock,{once:true});
 function cheer(){ toast.classList.add('on'); clearTimeout(tT); tT=setTimeout(function(){toast.classList.remove('on');},1300); play(AP); play(WD); }
@@ -145,10 +153,10 @@ function show(){
     var arp1=h('p','qar','اختر الإجابة الصحيحة'); arp1.setAttribute('dir','rtl'); c.appendChild(arp1);
     var pic=h('div','pic'); var im=document.createElement('img'); im.src=A+it.img+'.webp'; im.alt=''; pic.appendChild(im); c.appendChild(pic);
   } else {
-    c.appendChild(h('p','qtext','Write the missing letter.'));
-    var arp2=h('p','qar','اكتب الحرف الناقص'); arp2.setAttribute('dir','rtl'); c.appendChild(arp2);
+    c.appendChild(h('p','qtext',it.ans.length>1?'Write the missing letters.':'Write the missing letter.'));
+    var arp2=h('p','qar',it.ans.length>1?'اكتب الحروف الناقصة':'اكتب الحرف الناقص'); arp2.setAttribute('dir','rtl'); c.appendChild(arp2);
     if(it.img){ var p2=h('div','pic'); var im2=document.createElement('img'); im2.src=A+it.img+'.webp'; im2.alt=''; p2.appendChild(im2); c.appendChild(p2); }
-    var w=h('div','word'); w.appendChild(document.createTextNode(it.pre)); w.appendChild(h('span','blank','_')); w.appendChild(document.createTextNode(it.post)); c.appendChild(w);
+    var w=h('div','word'); w.appendChild(document.createTextNode(it.pre)); for(var bi=0;bi<it.ans.length;bi++) w.appendChild(h('span','blank','_')); w.appendChild(document.createTextNode(it.post)); c.appendChild(w);
   }
   var opts=h('div','opts'); opts.style.gridTemplateColumns='repeat('+(it.opts.length===3?3:2)+',1fr)'; var fb=h('div','fb');
   it.opts.forEach(function(o){
@@ -173,6 +181,7 @@ function show(){
 function start(){ items=buildSet(); idx=0; right=0; wrongs=[]; show(); }
 start();
 </script>
+<script src="../cp/ui.js"></script>
 </body></html>
 '''
 

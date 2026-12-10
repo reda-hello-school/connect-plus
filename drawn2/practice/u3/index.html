@@ -80,7 +80,7 @@ footer{padding:0 16px 30px;text-align:center;font:600 12px/1.5 inherit;color:#8a
 var A='../../assets/';
 var D=[
  {n:1,en:'Complete the missing letter.',ar:'اكتب الحرف الناقص',type:'letter',items:[
-   {img:'yellow',pre:'ye',post:'ow',ans:'l',chips:['l','r','n'],src:'من المراجعة ص٥٢'},
+   {img:'yellow',pre:'ye',post:'ow',ans:'ll',chips:['ll','rr','nn'],src:'من المراجعة ص٥٢'},
    {img:'table',pre:'tab',post:'e',ans:'l',chips:['r','n','l'],src:'من المراجعة ص٥٢'},
    {img:'flower',pre:'flo',post:'er',ans:'w',chips:['n','w','r'],src:'من المراجعة ص٣٩'}]}
 ];
@@ -129,7 +129,7 @@ function cheer(){
 function nope(){ try{NE.currentTime=0;NE.play().catch(function(){});}catch(e){} }
 function letterQ(it,key){
   var q=h('div','q'); if(it.img){var im=document.createElement('img');im.src=A+it.img+'.webp';im.alt='';q.appendChild(im);}
-  var w=h('div','word'); w.appendChild(h('span',null,it.pre)); w.appendChild(h('span','blank','_')); w.appendChild(h('span',null,it.post)); q.appendChild(w);
+  var w=h('div','word'); w.appendChild(h('span',null,it.pre)); for(var bi=0;bi<it.ans.length;bi++) w.appendChild(h('span','blank','_')); w.appendChild(h('span',null,it.post)); q.appendChild(w);
   var ch=h('div','chips'); var fb=h('div','fb'); var done=false;
   it.chips.forEach(function(c){
     var b=h('button','chip',c);
