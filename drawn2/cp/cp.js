@@ -133,6 +133,15 @@
   }
 
 
+  /* saved names + per-name progress live in prog.js, loaded next to this file */
+  function ensureProg(cb){
+    if(window.CPProg){cb();return;}
+    var src=null, ss2=document.getElementsByTagName('script');
+    for(var i=0;i<ss2.length;i++){var s=ss2[i].getAttribute('src')||'';if(/cp\/cp\.js/.test(s)){src=s.replace(/cp\.js(\?.*)?$/,'prog.js');break;}}
+    if(!src){cb();return;}
+    var e=document.createElement('script');e.src=src;e.onload=function(){cb();};e.onerror=function(){cb();};
+    document.head.appendChild(e);
+  }
   /* progress: one record per unit, written whenever an exercise is checked */
   function record(right,total){
     var key=null, m;
@@ -140,9 +149,12 @@
     else if((m=path.match(/\/(?:drawn2|drawn3)\/(u[123])\//))) key=m[1];
     else if(/\/drill\//.test(path)) key='drill';
     if(!key) return;
-    var prog=ls(K_PROG,{}); var u=prog[key]||{tries:0,right:0,total:0,wrong:0,last:null};
-    u.tries++; u.right+=right; u.total+=total; u.wrong+=Math.max(0,total-right); u.last=new Date().toISOString();
-    prog[key]=u; ss(K_PROG,prog);
+    ensureProg(function(){
+      if(window.CPProg){ CPProg.record(key,right,total); return; }
+      var prog=ls(K_PROG,{}); var u=prog[key]||{tries:0,right:0,total:0,wrong:0,last:null};
+      u.tries++; u.right+=right; u.total+=total; u.wrong+=Math.max(0,total-right); u.last=new Date().toISOString();
+      prog[key]=u; ss(K_PROG,prog);
+    });
   }
   window.CP={record:record};
   ready(function(){

@@ -102,18 +102,11 @@ footer{padding:6px 16px 34px;text-align:center;font:600 12px/1.6 inherit;color:#
 <footer>Miss Reda · Connect Plus · Primary 1 · كل الكلمات والجمل من كتاب الطالب</footer>
 <script>
 (function(){
-  var K='connectplus.name', DEF='مس رضا';
-  var el=document.getElementById('namepill'), nm=el.querySelector('.nm');
-  try{ var s=localStorage.getItem(K); if(s&&s.trim()) nm.textContent=s; }catch(e){}
-  el.addEventListener('click',function(){
-    var v=window.prompt('اكتبي الاسم', nm.textContent);
-    if(v===null) return;
-    v=v.trim(); if(!v) v=DEF;
-    nm.textContent=v;
-    try{ localStorage.setItem(K,v); }catch(e){}
-  });
+  function go(){ if(window.CPProg) CPProg.mountPill(document.getElementById('namepill')); }
+  if(document.readyState==='complete') go(); else window.addEventListener('load',go);
 })();
 </script>
+<script src="../drawn2/cp/prog.js"></script>
 <script src="../drawn2/cp/cp.js"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){});});}</script>
 </body></html>

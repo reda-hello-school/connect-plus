@@ -29,6 +29,9 @@ main{padding:8px 14px 90px;max-width:620px;margin:0 auto}
 .total .row{color:#F3E7C8}
 .total .n{color:#fff}
 .total .bar{background:rgba(255,255,255,.22)}
+.who{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 2px;direction:rtl}
+.who .chip{background:#fff;border:1.5px solid #F0E4C8;border-radius:999px;padding:9px 15px;font:800 14px/1 inherit;color:var(--navy);cursor:pointer}
+.who .chip.on{background:var(--green);border-color:var(--green);color:#fff}
 a.btn{display:block;text-align:center;text-decoration:none;background:var(--green);color:#fff;border-radius:14px;padding:15px;font:800 15px/1 inherit;margin-top:6px}
 footer{padding:0 16px 26px;text-align:center;font:600 12px/1.5 inherit;color:#8a8272}
 </style>
@@ -38,19 +41,37 @@ footer{padding:0 16px 26px;text-align:center;font:600 12px/1.5 inherit;color:#8a
 <header>
   <h1>تقدمي</h1>
   <p class="sub">My progress · what she has finished and what needs another try</p>
+  <div class="who" id="who"></div>
 </header>
 <main id="main"></main>
 <footer>Miss Reda · Hello English G1 · Primary 1</footer>
+<script src="../cp/prog.js"></script>
 <script src="../cp/cp.js"></script>
 <script>
 var UNITS=[['u1','Unit 1','This is me'],['u2','Unit 2','Meet my family'],['u3','Unit 3','In my community'],['story','The story','The Little Red Hen'],['drill','Random practice','All units']];
 function read(){
+  try{ if(window.CPProg) return CPProg.forName(CPProg.name())||{}; }catch(e){}
   try{ return JSON.parse(localStorage.getItem('cp.progress')||'{}'); }catch(e){ return {}; }
 }
+function chips(){
+  var box=document.getElementById('who');
+  if(!box||!window.CPProg) return;
+  var list=CPProg.names(), cur=CPProg.name();
+  if(list.indexOf(cur)<0) list.unshift(cur);
+  box.innerHTML='';
+  list.forEach(function(n){
+    var b=el('button','chip'+(n===cur?' on':''),n);
+    b.onclick=function(){ if(n===cur) return; CPProg.set(n); render(); };
+    box.appendChild(b);
+  });
+}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-var prog=read();
-var main=document.getElementById('main');
-var any=false, tTries=0,tRight=0,tTotal=0,tWrong=0;
+function render(){
+  chips();
+  var prog=read();
+  var main=document.getElementById('main');
+  main.innerHTML='';
+  any=false; tTries=0;tRight=0;tTotal=0;tWrong=0;
 UNITS.forEach(function(u){
   var d=prog[u[0]];
   var card=el('div','card');
@@ -83,5 +104,7 @@ if(any){
   main.appendChild(tot);
 }
 var go=el('a','btn','Go to the units'); go.href='../nav.html'; main.appendChild(go);
+}
+render();
 </script>
 </body></html>

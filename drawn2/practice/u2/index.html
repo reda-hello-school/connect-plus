@@ -63,6 +63,7 @@ main{padding:6px 14px 90px;max-width:760px;margin:0 auto}
 #toast.on{transform:translate(-50%,0)}
 footer{padding:0 16px 30px;text-align:center;font:600 12px/1.5 inherit;color:#8a8272}
 </style>
+<script src="../../cp/prog.js"></script>
 </head>
 <body>
 <div id="toast">Well done! 🎉</div>
@@ -90,6 +91,7 @@ var D=[
 function rec(right,total){
   try{
     var m=location.pathname.match(/\/(?:practice|tests)\/(u[123]|story)\//); if(!m) return;
+    if(window.CPProg){ CPProg.record(m[1],right,total); return; }
     var K='cp.progress'; var p={}; try{p=JSON.parse(localStorage.getItem(K)||'{}');}catch(e){}
     var u=p[m[1]]||{tries:0,right:0,total:0,wrong:0,last:null};
     u.tries++; u.right+=right; u.total+=total; u.wrong+=Math.max(0,total-right); u.last=new Date().toISOString();
