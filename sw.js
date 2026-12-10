@@ -5,7 +5,7 @@
    is skipped, so a download cut off by a closed tab or a dead connection continues next
    open. Every reply we hand back while offline is a 200 (a real offline page for a page
    request), so an installed Android app (TWA) never sees a 5xx. Bump CACHE every build. */
-var CACHE = 'connect-plus-g1-v10';
+var CACHE = 'connect-plus-g1-v11';
 var OFFLINE = '/connect-plus/offline.html';
 var CORE = [
 "/connect-plus/offline.html",
