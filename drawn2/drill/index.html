@@ -134,8 +134,8 @@ function show(){
     var arp1=h('p','qar','اختر الإجابة الصحيحة'); arp1.setAttribute('dir','rtl'); c.appendChild(arp1);
     var pic=h('div','pic'); var im=document.createElement('img'); im.src=A+it.img+'.webp'; im.alt=''; pic.appendChild(im); c.appendChild(pic);
   } else {
-    c.appendChild(h('p','qtext',it.ans.length>1?'Write the missing letters.':'Write the missing letter.'));
-    var arp2=h('p','qar',it.ans.length>1?'اكتب الحروف الناقصة':'اكتب الحرف الناقص'); arp2.setAttribute('dir','rtl'); c.appendChild(arp2);
+    c.appendChild(h('p','qtext','Write the missing letters.'));
+    var arp2=h('p','qar','اكتب الحروف الناقصة'); arp2.setAttribute('dir','rtl'); c.appendChild(arp2);
     if(it.img){ var p2=h('div','pic'); var im2=document.createElement('img'); im2.src=A+it.img+'.webp'; im2.alt=''; p2.appendChild(im2); c.appendChild(p2); }
     var w=h('div','word'); w.appendChild(document.createTextNode(it.pre)); for(var bi=0;bi<it.ans.length;bi++) w.appendChild(h('span','blank','_')); w.appendChild(document.createTextNode(it.post)); c.appendChild(w);
   }

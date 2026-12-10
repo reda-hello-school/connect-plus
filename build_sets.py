@@ -221,7 +221,7 @@ def build(key,d):
     for i,(img,pre,post,ans,others,src) in enumerate(d['items']):
         opts=[ans]+list(others); r=i%len(opts); opts=opts[r:]+opts[:r]
         rows.append("   {img:%s,pre:%s,post:%s,ans:%s,chips:[%s],src:%s}"%(q(img),q(pre),q(post),q(ans),",".join(q(o) for o in opts),q(src)))
-    js=" {n:1,en:'Complete the missing letter.',ar:'Write the missing letter.',type:'letter',items:[\n"+",\n".join(rows)+"]}"
+    js=" {n:1,en:'Complete the missing letters.',ar:'اكتب الحروف الناقصة',type:'letter',items:[\n"+",\n".join(rows)+"]}"
     if d['copy']:
         cs=[("   {text:%s,src:%s}"%(q(t),q(s))) for t,s in d['copy']]
         js+=",\n {n:2,en:'Copy the following sentence.',ar:'Copy the sentence.',type:'copy',items:[\n"+",\n".join(cs)+"]}"
