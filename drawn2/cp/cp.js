@@ -160,6 +160,8 @@
   ready(function(){
     var main=document.querySelector('main'); if(!main) return;
     var last=ls(K_LAST,null);
+    var gone=/\/progress\//;                 /* pages that were removed from the app */
+    if(last&&last.url&&gone.test(last.url)){ last=null; ss(K_LAST,null); }
     var isMain=/\/(drawn2\/nav\.html|drawn3\/|drawn3\/index\.html)$/.test(path);
     if(isMain&&last&&last.url){
       var a=document.createElement('a');a.className='cp-go';a.href=last.url;
