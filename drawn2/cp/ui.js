@@ -65,6 +65,21 @@
     });
     document.body.appendChild(nav);
     /* keep the bar off the content, including the Check button at the end of an exercise */
+    /* anything else pinned to the bottom (page action bars, floating links) moves above the bar */
+    var vh=window.innerHeight;
+    var all=document.querySelectorAll('body *');
+    for(var i=0;i<all.length;i++){
+      var e=all[i];
+      if(e===nav||e.classList.contains('cpp-bar')||e.classList.contains('cpp-splash')) continue;
+      var cs=null; try{ cs=getComputedStyle(e); }catch(err){ continue; }
+      if(!cs||cs.position!=='fixed') continue;
+      var r=e.getBoundingClientRect();
+      if(!r.height) continue;
+      if(r.bottom>vh-58){
+        var off=Math.round(vh-r.bottom)+72;
+        e.style.bottom='calc('+off+'px + env(safe-area-inset-bottom))';
+      }
+    }
     var extra=document.createElement('div'); extra.style.height='calc(64px + env(safe-area-inset-bottom))'; extra.setAttribute('aria-hidden','true');
     document.body.appendChild(extra);
   }

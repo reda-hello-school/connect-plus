@@ -60,15 +60,11 @@
 .tf button.right{border:3px solid #14624F;color:#14624F;background:#fff;box-shadow:0 0 0 2px #D6EFE3}
   .qblock .stmt.ok span.t{color:var(--teal)}
   .qblock .stmt.bad span.t{color:var(--coral)}
-  footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:10px 12px;display:flex;gap:10px;align-items:center}
+  footer{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));background:#fff;border-top:1.5px solid var(--line);padding:10px 12px;display:flex;gap:10px;align-items:center}
   .btn{flex:1;border:0;border-radius:14px;padding:14px 0;font:700 15px/1 inherit;background:var(--navy);color:#fff}
   .btn.ghost{background:#EFE7DA;color:#6B6250;flex:0 0 96px}
   .score{flex:0 0 auto;font:700 14px/1.1 inherit;color:var(--navy);text-align:center;min-width:66px}
   .score small{display:block;font:600 10.5px/1.2 inherit;color:#7A7263}
-  .changelog{margin:6px 12px 24px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px}
-  .changelog h3{margin:0 0 8px;font:700 13px/1.2 inherit;color:var(--navy)}
-  .changelog ul{margin:0;padding-left:18px}
-  .changelog li{font:400 12.5px/1.45 inherit;color:#5B6472;margin-bottom:6px}
 </style>
 <link rel="stylesheet" href="../../drawn2/cp/cp.css">
 </head>
@@ -82,19 +78,7 @@
   <a class="back" href="../tests/" style="margin-left:8px">All tests</a>
 </header>
 <main id="main"></main>
-<div class="changelog">
-  <h3>Change log and notes</h3>
-  <ul>
-    <li>9 Dec 2026: built from the book's own pages 28-29, checked against the publisher PDF. Page 28 is the Picture Dictionary with its ten items and their Arabic; page 29 is the Story Map (who, where, the plot in three steps, and the moral).</li>
-    <li>The book prints no running story text on these two pages, so the narration reads exactly what is printed: the ten dictionary items, the Story Map lines and the moral. Nothing has been added to the story.</li>
-    <li>The story questions are the thirteen tick-or-cross blocks printed on the book's story-questions sheet, all of them, in the book's order, two statements in each block (twenty-six statements in all).</li>
-    <li>9 Dec 2026, audit against the book: two Arabic meanings on page 28 were wrong. "grow" read نزرع ("we plant") and now reads زرع, as the book prints it; "eat" read ياكل without the hamza and now reads يأكل. Every other one of the ten items matched the book word for word.</li>
-    <li>9 Dec 2026, audit against the story-questions sheet: three statements had been rewritten away from the book's own words and are now printed exactly as the book prints them. Block 7 item 1 is "The cat wants to eat the cake with the hen." (the page had "The cat wants to help now."). Block 10 item 1 is "The mouse waters the plants to help the hen." (the page had "The Little Red Hen grows the wheat."). Block 12 item 2 is "The Little Red Hen waters the plants." (the page had "The cat, the dog and the mouse refuse to help."). Still thirteen blocks and twenty-six statements, in the book's order.</li>
-    <li>9 Dec 2026, audit against page 29: the moral's Arabic now reads يجب أن نساعد بعضنا البعض. exactly as the book prints it (it read يُنبغي أن نساعد بعضنا البعض).</li>
-    <li>The book prints the statements with empty boxes and marks no answer, so the answers are this page's own reading of the printed story. One of them can be read either way: "The cat wants to eat the cake with the hen." is marked ✗ here, because the Story Map's End says the hen makes the cake for herself and the others only want to help now. It is the one answer on this page worth a second look.</li>
-    <li>The pictures are drawn for this app; the book's own artwork is not used.</li>
-  </ul>
-</div>
+
 <footer>
   <div class="score" id="score">—<small>of 26</small></div>
   <button class="btn ghost" id="again">Clear</button>
@@ -320,7 +304,8 @@ document.getElementById('again').onclick = function(){
 };
 window.__cpStory = {blocks: Q.length, statements: Q.reduce(function(a,b){ return a + b.length; }, 0)};
 </script>
-<a href="../nav.html" style="position:fixed;left:14px;bottom:14px;z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ الأقسام</a>
+<a href="../nav.html" style="position:fixed;left:14px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ الأقسام</a>
 <script src="../../drawn2/cp/cp.js"></script>
+<script src="../cp/ui.js"></script>
 </body>
 </html>

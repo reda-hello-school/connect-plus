@@ -187,7 +187,7 @@ function go(){ var h=location.hash.slice(1); if(!h) return;
 window.addEventListener('hashchange',go);
 window.addEventListener('load',function(){ setTimeout(go,120); });
 })();</script>
-<a href="nav.html" style="position:fixed;left:14px;bottom:14px;z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ الأقسام</a>
+<a href="nav.html" style="position:fixed;left:14px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:9;background:#1F3A63;color:#fff;text-decoration:none;font:700 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22)">☰ الأقسام</a>
 <script src="../drawn2/cp/cp.js"></script>
 <script src="cp/ui.js"></script>
 </body>
