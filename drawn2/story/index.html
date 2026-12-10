@@ -87,7 +87,7 @@
 <script>
 var A = '../assets/';
 var DICT = [
-  ['grow','grow','زرع'],['eat','eat','يأكل'],['cut','cut','يقطع / يحصد'],['flour','flour','دقيق'],
+  ['grow','grow','بزرع'],['eat','eat','بأكل'],['cut','cut','يقطع / يحصد'],['flour','flour','دقيق'],
   ['plant','plant','نبات'],['help','help','يساعد'],['make flour','makeflour','يصنع دقيق'],
   ['water plants','waterplants','يروي النباتات'],['wheat','wheat','قمح'],['cake','cake','كيك']
 ];
@@ -156,11 +156,8 @@ narCard.appendChild(el('p','ar','استمع إلى القصة'));
 var nrow = el('div','narr');
 var bEN = el('button','nbtn','English');
 bEN.onclick = narrateEN;
-var bAR = el('button','nbtn off','العربية');
-bAR.disabled = true;
-nrow.appendChild(bEN); nrow.appendChild(bAR);
+nrow.appendChild(bEN);
 narCard.appendChild(nrow);
-narCard.appendChild(el('p','nnote','النسخة العربية بعد الموافقة على الصياغة'));
 main.appendChild(narCard);
 
 /* ---- picture dictionary ---- */
@@ -228,12 +225,11 @@ main.appendChild(m);
 
 /* ---- story questions ---- */
 var s = el('div','ex');
-s.appendChild(el('h2',null,'<span class="num">4</span> Read and tick (✓) or cross (✗)'));
+s.appendChild(el('h2',null,'<span class="num">3</span> Read and tick (✓) or cross (✗)'));
 s.appendChild(el('p','ar','اقرأ وضع علامة (✓) أو (✗)'));
 var answers = {};
 Q.forEach(function(block, bi){
   var box = el('div','qblock');
-  box.appendChild(el('div','qh','Block ' + (bi+1)));
   block.forEach(function(st, si){
     var row = el('div','stmt');
     row.appendChild(el('span','t', (si+1) + '. ' + st[0]));
