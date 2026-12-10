@@ -41,7 +41,8 @@
   +'.cpp-splash-in{text-align:center;max-width:420px;width:100%}'
   +'.cpp-splash .pic{display:inline-block;background:#fff;border-radius:24px;padding:10px 10px 6px;box-shadow:0 6px 18px rgba(31,58,99,.08)}'
   +'.cpp-splash .pic img{display:block;width:auto;max-width:100%;max-height:40vh;object-fit:contain;border-radius:16px}'
-  +'.cpp-splash .hi{margin:14px 0 2px;font:800 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#8a8272}'
+  +'.cpp-splash .brand2{margin:16px 0 0;font:900 20px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#C79A2E;letter-spacing:.01em}'
+  +'.cpp-splash .hi{margin:4px 0 2px;font:800 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#8a8272}'
   +'.cpp-splash .nm{margin:0;font:900 27px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1F3A63;overflow-wrap:anywhere}'
   +'.cpp-splash .sub2{margin:6px 0 0;font:700 13.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#C79A2E}'
   +'.cpp-start{display:block;width:100%;margin:18px 0 0;background:#14624F;color:#fff;border:0;border-radius:16px;padding:17px;'
@@ -103,9 +104,10 @@
     var box=el('div','cpp-splash-in');
     var pic=el('div','pic');
     var img=document.createElement('img'); img.src=COVER; img.alt=''; pic.appendChild(img); box.appendChild(pic);
-    box.appendChild(el('p','hi','أهلاً بيكي في Connect Plus G1'));
-    box.appendChild(el('p','nm',nm));
-    box.appendChild(el('p','sub2','Primary 1 · Units 1–3'));
+    var brand=el('p','brand2','Connect Plus G1'); brand.setAttribute('dir','ltr'); box.appendChild(brand);
+    var hi=el('p','hi','أهلاً بيكي'); hi.setAttribute('dir','rtl'); box.appendChild(hi);
+    var nmEl=el('p','nm',nm); nmEl.setAttribute('dir','auto'); box.appendChild(nmEl);
+    var sub=el('p','sub2','Primary 1 · Units 1–3'); sub.setAttribute('dir','ltr'); box.appendChild(sub);
     var go=el('button','cpp-start','يلا نبدأ');
     box.appendChild(go);
     ov.appendChild(box);
@@ -115,6 +117,26 @@
     document.body.appendChild(ov);
   }
 
-  function start(){ inject(); bar(); splash(); }
+  function tools(){
+    var main=document.querySelector('main')||document.body;
+    var fab=document.querySelector('.cp-fontbtn');
+    var floats=[].slice.call(document.querySelectorAll('a')).filter(function(a){
+      try{ return getComputedStyle(a).position==='fixed'; }catch(e){ return false; }
+    });
+    if(!fab&&!floats.length) return;
+    var row=el('div','cpp-tools');
+    row.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 12px 4px;grid-column:1 / -1;justify-self:center;direction:rtl';
+    if(fab){
+      fab.style.cssText='display:inline-flex;align-items:center;margin:0;position:static;box-shadow:none;border:none;background:#1F3A63;color:#fff;border-radius:999px;padding:11px 16px;font:800 13px/1 inherit';
+      row.appendChild(fab);
+    }
+    floats.forEach(function(a){
+      a.style.cssText='position:static;display:inline-flex;align-items:center;gap:6px;margin:0;padding:11px 14px;border-radius:999px;'
+        +'background:#F1EBDD;color:#1F3A63;text-decoration:none;font:800 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:none';
+      row.appendChild(a);
+    });
+    main.insertBefore(row,main.firstChild);
+  }
+  function start(){ inject(); bar(); splash(); tools(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
