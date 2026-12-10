@@ -1,0 +1,96 @@
+/* Shared app chrome: bottom bar, entrance animation, press states, start screen.
+   Loaded by every page the design touches. Links are worked out from this script's own URL. */
+(function(){
+  var me=document.currentScript&&document.currentScript.src||'';
+  var root=me.replace(/drawn2\/cp\/ui\.js.*$/,'');            /* .../connect-plus/ */
+  var d3=/\/drawn3\//.test(location.pathname);
+  var UNITS=root+(d3?'drawn3/':'drawn2/nav.html');
+  var DICT=root+'drawn2/dictionary/';
+  var STORY=root+'drawn2/story/';
+  var COVER=root+'drawn2/assets/book-cover.webp';
+
+  var CSS=
+   /* light entrance */
+   '@keyframes cppIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}'
+  +'@keyframes cppFade{from{opacity:0}to{opacity:1}}'
+  +'header{animation:cppFade .3s ease-out both}'
+  +'main{animation:cppIn .34s cubic-bezier(.22,.9,.3,1) both}'
+  +'main>*{animation:cppIn .34s cubic-bezier(.22,.9,.3,1) both}'
+  +'main>*:nth-child(2){animation-delay:.04s}'
+  +'main>*:nth-child(3){animation-delay:.08s}'
+  +'main>*:nth-child(4){animation-delay:.12s}'
+  +'main>*:nth-child(n+5){animation-delay:.16s}'
+   /* press states */
+  +'.btn,.row,.chip,.cpp-tab,.pill,button,a.btn,.cpp-start{transition:transform .12s ease,background .15s ease,box-shadow .15s ease}'
+  +'.btn:active,.row:active,.chip:active,.cpp-tab:active,.pill:active,button:active,a.btn:active{transform:scale(.975)}'
+  +'@media (prefers-reduced-motion:reduce){header,main,main>*{animation:none!important}.btn,.row,.chip,.cpp-tab,.pill,button,a.btn{transition:none!important}}'
+   /* bottom bar */
+  +'.cpp-bar{position:fixed;left:0;right:0;bottom:0;z-index:9000;display:flex;gap:4px;background:rgba(255,253,247,.97);border-top:1.5px solid #EFE6D2;'
+  +'padding:7px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -3px 14px rgba(31,58,99,.07);backdrop-filter:saturate(1.2) blur(6px)}'
+  +'.cpp-tab{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;'
+  +'color:#8a8272;border-radius:14px;padding:7px 4px;font:800 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}'
+  +'.cpp-tab .i{font-size:19px;line-height:1}'
+  +'.cpp-tab.on{color:#14624F;background:#EDF6F1}'
+  +'.cpp-tab.on .l{font-weight:900}'
+   /* start screen */
+  +'.cpp-splash{position:fixed;inset:0;z-index:9500;background:radial-gradient(120% 90% at 50% 0%,#FFFDF7 0%,#FBF6E9 55%,#F6EDD9 100%);'
+  +'display:flex;align-items:center;justify-content:center;padding:24px 22px calc(24px + env(safe-area-inset-bottom));animation:cppFade .25s ease-out both;direction:rtl}'
+  +'.cpp-splash.out{opacity:0;transition:opacity .28s ease}'
+  +'.cpp-splash-in{text-align:center;max-width:420px;width:100%}'
+  +'.cpp-splash .pic{display:inline-block;background:#fff;border-radius:24px;padding:10px 10px 6px;box-shadow:0 6px 18px rgba(31,58,99,.08)}'
+  +'.cpp-splash .pic img{display:block;width:auto;max-width:100%;max-height:40vh;object-fit:contain;border-radius:16px}'
+  +'.cpp-splash .hi{margin:14px 0 2px;font:800 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#8a8272}'
+  +'.cpp-splash .nm{margin:0;font:900 27px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1F3A63;overflow-wrap:anywhere}'
+  +'.cpp-splash .sub2{margin:6px 0 0;font:700 13.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#C79A2E}'
+  +'.cpp-start{display:block;width:100%;margin:18px 0 0;background:#14624F;color:#fff;border:0;border-radius:16px;padding:17px;'
+  +'font:900 16.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 3px 0 #0F5342}';
+
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function inject(){ if(document.getElementById('cpp-ui-css'))return; var s=document.createElement('style'); s.id='cpp-ui-css'; s.textContent=CSS; (document.head||document.documentElement).appendChild(s); }
+
+  function bar(){
+    if(document.querySelector('.cpp-bar')) return;
+    var nav=el('nav','cpp-bar'); nav.setAttribute('role','navigation'); nav.setAttribute('aria-label','التنقل');
+    var here=location.pathname;
+    var tabs=[['الوحدات','🏠',UNITS,/\/drawn2\/nav\.html$|\/drawn3\/$|\/drawn3\/index\.html$/],
+              ['القاموس','📚',DICT,/\/dictionary\//],
+              ['القصة','📖',STORY,/\/story\//]];
+    tabs.forEach(function(t){
+      var a=el('a','cpp-tab'+(t[3].test(here)?' on':''));
+      a.href=t[2];
+      a.appendChild(el('span','i',t[1]));
+      a.appendChild(el('span','l',t[0]));
+      if(t[3].test(here)) a.setAttribute('aria-current','page');
+      nav.appendChild(a);
+    });
+    document.body.appendChild(nav);
+    /* keep the bar off the content, including the Check button at the end of an exercise */
+    var extra=document.createElement('div'); extra.style.height='calc(64px + env(safe-area-inset-bottom))'; extra.setAttribute('aria-hidden','true');
+    document.body.appendChild(extra);
+  }
+
+  function splash(){
+    var main=/\/(drawn2\/nav\.html|drawn3\/|drawn3\/index\.html)$/.test(location.pathname);
+    if(!main) return;
+    try{ if(sessionStorage.getItem('cpp.splash'))return; sessionStorage.setItem('cpp.splash','1'); }catch(e){}
+    var nm='اسم الطالب';
+    try{ if(window.CPProg){ var n=CPProg.name(); if(n) nm=n; } }catch(e){}
+    var ov=el('div','cpp-splash'); ov.id='cpp-splash';
+    var box=el('div','cpp-splash-in');
+    var pic=el('div','pic');
+    var img=document.createElement('img'); img.src=COVER; img.alt=''; pic.appendChild(img); box.appendChild(pic);
+    box.appendChild(el('p','hi','أهلاً بيكي في Connect Plus G1'));
+    box.appendChild(el('p','nm',nm));
+    box.appendChild(el('p','sub2','Primary 1 · Units 1–3'));
+    var go=el('button','cpp-start','يلا نبدأ');
+    box.appendChild(go);
+    ov.appendChild(box);
+    function close(){ ov.className='cpp-splash out'; setTimeout(function(){ if(ov.parentNode)ov.parentNode.removeChild(ov); },300); }
+    go.addEventListener('click',close);
+    ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+    document.body.appendChild(ov);
+  }
+
+  function start(){ inject(); bar(); splash(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
