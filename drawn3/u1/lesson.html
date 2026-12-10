@@ -138,7 +138,7 @@ footer{padding:0 16px 30px;text-align:center;font:600 12px/1.5 inherit;color:#8a
   });
 
   var FB_AP=new Audio(A+'applause.mp3'); FB_AP.preload='auto'; FB_AP.volume=.85;
-  var FB_WD=new Audio(A+'well-done.wav'); FB_WD.preload='auto'; FB_WD.volume=1;
+  var FB_WD=new Audio(A+'well-done-112.mp3'); FB_WD.preload='auto'; FB_WD.volume=1;
   var FB_NE=new Audio(A+'soft-no.mp3'); FB_NE.preload='auto'; FB_NE.volume=.8;
   function fbPlay(a){ try{a.currentTime=0;a.play().catch(function(){});}catch(e){} }
   function fbPill(el,txt,good){ var p=document.createElement('span'); p.className='fbp '+(good?'good':'bad'); p.textContent=txt; el.appendChild(p); }
