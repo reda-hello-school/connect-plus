@@ -7,7 +7,7 @@
   var UNITS=root+(d3?'drawn3/':'drawn2/nav.html');
   var DICT=root+'drawn2/dictionary/';
   var STORY=root+'drawn2/story/';
-  var COVER=root+'drawn2/assets/book-cover-light.webp';
+  var COVER=root+'drawn2/assets/book-cover-fair.webp';
 
   var CSS=
    /* light entrance */

@@ -1,7 +1,7 @@
 /* Connect Plus G1 - offline shell.
    Pages are fetched from the network first so a new deploy shows up straight away;
    the cache is only used when the phone is offline. */
-var CACHE = 'connect-plus-g1-v4';
+var CACHE = 'connect-plus-g1-v5';
 var SHELL = ['/connect-plus/drawn2/nav.html', '/connect-plus/drawn2/cp/cp.css', '/connect-plus/drawn2/cp/cp.js', '/connect-plus/icons/icon-192.png'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(SHELL).catch(function(){}); }).then(function(){ return self.skipWaiting(); }));
