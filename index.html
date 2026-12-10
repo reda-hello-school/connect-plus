@@ -5203,6 +5203,6 @@ body {
 <script src="./i.js"></script>
 <script src="./a.js"></script>
 <script src="./s.js"></script>
-</script>
+<script>if(navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(function(p){if(!p)return navigator.storage.persist();}).catch(function(){})}</script>
 </body>
 </html>

@@ -137,6 +137,12 @@
     });
     main.insertBefore(row,main.firstChild);
   }
-  function start(){ inject(); bar(); splash(); tools(); }
+  function keepOffline(){
+    try{
+      if(!navigator.storage||!navigator.storage.persist) return;
+      navigator.storage.persisted().then(function(p){ if(!p) return navigator.storage.persist(); }).catch(function(){});
+    }catch(e){}
+  }
+  function start(){ keepOffline(); inject(); bar(); splash(); tools(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
