@@ -5,7 +5,7 @@
    where it stopped if the tab is closed or the connection dies.
    Every reply while offline is a 200, so the Android app never sees a 5xx.
    Bump CACHE (or the file list) with every publish. */
-const CACHE = 'connect-plus-v2';
+const CACHE = 'connect-plus-v3';
 const CORE = [
 "./drawn2/dictionary/index.html",
 "./drawn2/drill/index.html",
@@ -488,6 +488,8 @@ async function fill(){
       }));
       if (out.some(function(r){ return r.failed; })) {
         post({type:'fill-progress', state:'paused', done:done, total:ALL.length, bytes:bytes});
+        /* a single blip must not stop the download for good: try again on its own */
+        setTimeout(function(){ if (!self.navigator || self.navigator.onLine !== false) fill(); }, 15000);
         return;
       }
       out.forEach(function(r){ bytes += r.size; if (r.skip) skipped.push(r.u); });
