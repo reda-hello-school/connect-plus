@@ -5,7 +5,7 @@
    where it stopped if the tab is closed or the connection dies.
    Every reply while offline is a 200, so the Android app never sees a 5xx.
    Bump CACHE (or the file list) with every publish. */
-const CACHE = 'connect-plus-vd0bf8a1a';
+const CACHE = 'connect-plus-v2';
 const CORE = [
 "./drawn2/dictionary/index.html",
 "./drawn2/drill/index.html",
@@ -567,11 +567,18 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
+      /* a folder URL (".../tests/u1/") is cached as its index.html */
+      const clean = url.pathname.replace(/\/$/, '');
+      const candidates = [req, url.origin + url.pathname, url.origin + clean + '/index.html', url.origin + url.pathname + 'index.html', url.origin + clean];
+      const lookup = async () => {
+        for (const c of candidates) {
+          const hit = await cache.match(c, {ignoreSearch:true});
+          if (hit) return hit;
+        }
+        return null;
+      };
       if (self.navigator && self.navigator.onLine === false) {
-        const hit0 = await cache.match(req, {ignoreSearch:true});
-        if (hit0) return hit0;
-        const p0 = await cache.match(url.origin + url.pathname);
-        return p0 || offlinePage();
+        return (await lookup()) || offlinePage();
       }
       try {
         const ctrl = new AbortController();
@@ -581,8 +588,7 @@ self.addEventListener('fetch', (event) => {
         if (fresh && fresh.ok) { cache.put(req, fresh.clone()); return fresh; }
         throw new Error('status ' + (fresh && fresh.status));
       } catch (e) {
-        const hit = await cache.match(req, {ignoreSearch:true}) || await cache.match(url.origin + url.pathname);
-        return hit || offlinePage();
+        return (await lookup()) || offlinePage();
       }
     })());
     return;
