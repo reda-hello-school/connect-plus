@@ -124,4 +124,5 @@ document.querySelectorAll('.dcard').forEach(function(c){
 </script>
 <script src="../../drawn2/cp/cp.js"></script>
 <script src="../cp/ui.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/connect-plus/sw.js',{scope:'/connect-plus/'}).catch(function(){});});}</script>
 </body></html>

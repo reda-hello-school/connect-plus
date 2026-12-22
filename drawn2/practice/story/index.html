@@ -197,4 +197,5 @@ main.appendChild(chk); main.appendChild(out);
 document.getElementById('printBtn').onclick=function(){window.print();};
 </script>
 <script src="../../cp/ui.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/connect-plus/sw.js',{scope:'/connect-plus/'}).catch(function(){});});}</script>
 </body></html>
