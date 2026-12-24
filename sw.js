@@ -5,7 +5,7 @@
    where it stopped if the tab is closed or the connection dies.
    Every reply while offline is a 200, so the Android app never sees a 5xx.
    Bump CACHE (or the file list) with every publish. */
-const CACHE = 'connect-plus-v4';
+const CACHE = 'connect-plus-v5';
 const CORE = [
 "./drawn2/dictionary/index.html",
 "./drawn2/drill/index.html",
