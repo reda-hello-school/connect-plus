@@ -156,7 +156,7 @@
       btn.type='button';
       btn.setAttribute('dir','rtl');
       btn.textContent='في تحديث جديد';
-      btn.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:78px;z-index:2147483001;'
+      btn.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:118px;z-index:2147483001;'
         +'background:#C79A2E;color:#fff;border:0;border-radius:999px;padding:13px 22px;'
         +'font:800 14.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;'
         +'box-shadow:0 8px 22px rgba(31,58,99,.25);direction:rtl;cursor:pointer';
@@ -202,14 +202,14 @@
       if(!box){
         box=document.createElement('div');
         box.setAttribute('dir','rtl');
-        box.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:0;z-index:2147483000;'
-          +'background:#FFF9EE;border:1px solid #EFE6D2;border-top:0;border-radius:0 0 14px 14px;'
-          +'box-shadow:0 4px 14px rgba(31,58,99,.12);padding:7px 14px 9px;display:flex;align-items:center;gap:10px;'
-          +'font:800 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1F3A63;direction:rtl';
-        box.innerHTML='<span id="dl-t">بيتنزّل الكتاب</span>'
-          +'<span style="width:92px;height:6px;background:#EFE6D2;border-radius:99px;overflow:hidden;display:block">'
-          +'<i id="dl-f" style="display:block;height:100%;width:0;background:#C79A2E"></i></span>'
-          +'<span id="dl-p" style="color:#8a8272">0%</span>';
+        box.style.cssText='position:fixed;top:8px;right:8px;z-index:2147483000;'
+          +'background:#FFF9EE;border:1px solid #EFE6D2;border-radius:12px;'
+          +'box-shadow:0 3px 12px rgba(31,58,99,.14);padding:5px 9px 6px;display:flex;flex-direction:column;gap:4px;'
+          +'font:800 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1F3A63;direction:rtl;max-width:104px';
+        box.innerHTML='<span style="display:flex;align-items:center;gap:5px;justify-content:space-between">'
+          +'<span id="dl-t">بيتنزّل الكتاب</span><span id="dl-p" style="color:#8a8272">0%</span></span>'
+          +'<span style="height:5px;background:#EFE6D2;border-radius:99px;overflow:hidden;display:block">'
+          +'<i id="dl-f" style="display:block;height:100%;width:0;background:#C79A2E"></i></span>';
         document.body.appendChild(box);
       }
       var pct=s.total?Math.round(s.done/s.total*100):0;
